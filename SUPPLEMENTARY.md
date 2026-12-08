@@ -48,7 +48,7 @@ Every tracked run is indexed in `data/runs_manifest.csv` (`432` rows), and all `
 
 ---
 
-## 3. Epistemic Hygiene & Honest Disclosure Highlights
+## 3. Audit Checks & Documented Failure Modes
 
 Every frozen cross-lab audit report in `data/audit_reports/` preserves both verified gains and every bug, confound, or negative boundary surfaced during development:
 
