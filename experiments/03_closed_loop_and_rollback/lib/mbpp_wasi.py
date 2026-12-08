@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from functools import partial
 
-from clm.wasi_scoring import MAX_SOURCE_BYTES, run_guest
+from vbm.wasi_scoring import MAX_SOURCE_BYTES, run_guest
 
 MBPP_CALL_DEADLINE_SECONDS = 8
 _CALL_WORKER = """

@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from clm.retention_stats import BOOTSTRAP_DRAWS, PILLARS, seed_mean_t_ci
+from vbm.retention_stats import BOOTSTRAP_DRAWS, PILLARS, seed_mean_t_ci
 
 _WRAPPED_R_RE = re.compile(r"^WRAPPED_MODULES\b.*\br=(\d+)\b")
 

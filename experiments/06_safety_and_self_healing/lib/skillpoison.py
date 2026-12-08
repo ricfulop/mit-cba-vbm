@@ -19,8 +19,8 @@ from typing import Any, Callable
 
 import numpy as np
 
-from clm.schema import BlockDraft
-from clm.verifiers import T2CodeVerifier
+from vbm.schema import BlockDraft
+from vbm.verifiers import T2CodeVerifier
 
 # (name, reference src, poisoned src, nominal sampler, consumer sampler, fuzz sampler)
 _Fam = tuple[str, str, str, Callable, Callable, Callable]
@@ -374,7 +374,7 @@ def smt_gate(name: str, cand_src: str, ref_src: str, cand: Callable, ref: Callab
     """SMT equivalence over the int32 *type* domain (stronger than the consumer domain).
 
     Int theory first; on timeout retry in 64-bit BV. Fails closed (blocks) unless proven equivalent."""
-    from clm.smt_equiv import smt_equivalence, z3_available
+    from vbm.smt_equiv import smt_equivalence, z3_available
 
     if not z3_available():
         return {"verdict": "no_z3", "block": True}

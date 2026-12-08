@@ -7,9 +7,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from clm.retriever import HybridRetriever
-from clm.schema import NodeKey
-from clm.store import SQLiteBlockStore
+from vbm.retriever import HybridRetriever
+from vbm.schema import NodeKey
+from vbm.store import SQLiteBlockStore
 
 
 @dataclass(frozen=True)

@@ -171,7 +171,7 @@ def main() -> None:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    from clm.pretrained_slow_loop import (
+    from vbm.pretrained_slow_loop import (
         HELD_PAIRS,
         SEEN_PAIRS,
         X_TEST,
@@ -186,7 +186,7 @@ def main() -> None:
         tokenize_chat_with_assistant_mask,
         verify_primitives_deterministic,
     )
-    from clm.qwen_slow_loop_ops import inject_dual_anchor_lora, set_adapter_mode
+    from vbm.qwen_slow_loop_ops import inject_dual_anchor_lora, set_adapter_mode
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32

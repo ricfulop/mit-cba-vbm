@@ -114,7 +114,7 @@ def run(repo: Path) -> None:
         p.row("guardrails", suite=suite, returncode=proc.returncode, summary=last_line)
         p.step(idx)
 
-    from clm.online_retraction import (
+    from vbm.online_retraction import (
         run_real_dag_online_repair_benchmark,
         run_real_lean4_proofbody_retraction,
         verify_sqlite_lazy_pending_monotonicity,

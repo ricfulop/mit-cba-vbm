@@ -1,6 +1,6 @@
 """Generate the four publication data figures for the Verified Block Model paper.
 
-Reads all plotted numbers directly from tracked OpenResearch run logs under
+Reads all plotted numbers directly from archived raw run logs under
 ``data/run_logs/`` (override with ``VBM_LOG_DIR``; falls back to
 ``~/.local/share/openresearch/run-logs/``) and saves vector PDF + SVG pairs
 in ``figs/``. Both uncompressed ``.log`` and gzip-compressed ``.log.gz``

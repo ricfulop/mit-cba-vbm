@@ -12,7 +12,7 @@ from typing import Any
 import mpmath as mp
 import sympy as sp
 
-from clm.schema import Block, BlockDraft, Evidence, Tier
+from vbm.schema import Block, BlockDraft, Evidence, Tier
 
 _SAFE_BUILTINS = {
     "abs": abs,
@@ -159,7 +159,7 @@ class T2CodeVerifier:
             return False, err
         ns: dict[str, Any] = {"__builtins__": _SAFE_BUILTINS, "math": math}
         try:
-            exec(compile(draft.artifact_text, "<clm_block>", "exec"), ns, ns)
+            exec(compile(draft.artifact_text, "<vbm_block>", "exec"), ns, ns)
             fn = ns.get(spec["fn_name"])
             if not callable(fn):
                 return False, f"Function {spec['fn_name']} missing"

@@ -15,9 +15,9 @@ from fractions import Fraction
 from pathlib import Path
 from statistics import mean, median
 
-from clm.live_scoring import Manifest, assess, corroborates, physical_monomial_matches, polynomial_matches, python_matches, python_outputs
-from clm.schema import Block, BlockDraft, Evidence, NodeKey, Tier, compute_content_hash
-from clm.store import Committer, SQLiteBlockStore
+from vbm.live_scoring import Manifest, assess, corroborates, physical_monomial_matches, polynomial_matches, python_matches, python_outputs
+from vbm.schema import Block, BlockDraft, Evidence, NodeKey, Tier, compute_content_hash
+from vbm.store import Committer, SQLiteBlockStore
 
 MODEL = "claude-haiku-4-5-20251001"
 ARMS = ("plain_rlm", "clm_reuse")

@@ -115,7 +115,7 @@ def run(repo: Path) -> dict[str, Any]:
     )
     p.step(1, guardrails_passed=1)
 
-    from clm.lean_review_bench import (
+    from vbm.lean_review_bench import (
         CATEGORIES,
         DEFAULT_TOOLCHAIN,
         TASKS,

@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from clm.cache import MemoCache
-from clm.dag import BlockDAG
-from clm.schema import (
+from vbm.cache import MemoCache
+from vbm.dag import BlockDAG
+from vbm.schema import (
     Block,
     BlockDraft,
     Evidence,

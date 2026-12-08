@@ -1,4 +1,4 @@
-"""Core data schema and content-addressing utilities for CLM blocks."""
+"""Core data schema and content-addressing utilities for VBM blocks."""
 
 from __future__ import annotations
 

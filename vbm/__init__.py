@@ -1,10 +1,10 @@
-"""Continual Language Models (CLM) prototype library and scaling benchmark."""
+"""Verified Block Models (VBM) core library and scaling benchmark."""
 
-from clm.cache import MemoCache
-from clm.compactor import CompactionReport, SleepCompactor
-from clm.dag import BlockDAG
-from clm.retriever import HybridRetriever, RetrievalHit
-from clm.schema import (
+from vbm.cache import MemoCache
+from vbm.compactor import CompactionReport, SleepCompactor
+from vbm.dag import BlockDAG
+from vbm.retriever import HybridRetriever, RetrievalHit
+from vbm.schema import (
     Block,
     BlockDraft,
     Evidence,
@@ -14,7 +14,7 @@ from clm.schema import (
     compute_content_hash,
     make_block_id,
 )
-from clm.store import CommitResult, Committer, SQLiteBlockStore
+from vbm.store import CommitResult, Committer, SQLiteBlockStore
 
 __all__ = [
     "Block",

@@ -53,7 +53,7 @@ except Exception:
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
-from clm.lane_a.paperlib_headers import ordered_texts_sha256
+from vbm.lane_a.paperlib_headers import ordered_texts_sha256
 from scripts.lane_a_paperlib_asymmetric_mrl import (
     FastBatch1QueryEncoder,
     FastSubtokenBM25,
@@ -534,8 +534,8 @@ def run_single_paperlib_build(
     """Execute one complete independent PaperLib 1M build + frozen C2@128 control + fine-tune + live E2E eval."""
     import torch
     from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
-    from clm.lane_a.gpu_hybrid import HybridPostEncode
-    from clm.lane_a.tiny_cross_encoder import ShortlistCrossEncoder, TinyBertCrossEncoder
+    from vbm.lane_a.gpu_hybrid import HybridPostEncode
+    from vbm.lane_a.tiny_cross_encoder import ShortlistCrossEncoder, TinyBertCrossEncoder
     from scripts.lane_a_corpus_formal_papers import build_formal_papers_1m_benchmark
 
     t_b = time.perf_counter()

@@ -31,8 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-from clm.schema import Block, Evidence, NodeKey, Tier, compute_content_hash, make_block_id
-from clm.store import SQLiteBlockStore
+from vbm.schema import Block, Evidence, NodeKey, Tier, compute_content_hash, make_block_id
+from vbm.store import SQLiteBlockStore
 from live_multitier import (  # type: ignore[import-not-found]
     RECEIPT_CHECKER,
     ReceiptStore,

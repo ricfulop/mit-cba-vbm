@@ -7,7 +7,7 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 
-from clm.schema import NodeKey, Tier
+from vbm.schema import NodeKey, Tier
 
 
 def hash_inputs(*args: Any, **kwargs: Any) -> str:

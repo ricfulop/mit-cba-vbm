@@ -13,13 +13,13 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from clm.cache import MemoCache, hash_inputs
-from clm.compactor import SleepCompactor
-from clm.dag import BlockDAG
-from clm.retriever import HybridRetriever
-from clm.schema import BlockDraft, Tier
-from clm.store import Committer, SQLiteBlockStore
-from clm.verifiers import (
+from vbm.cache import MemoCache, hash_inputs
+from vbm.compactor import SleepCompactor
+from vbm.dag import BlockDAG
+from vbm.retriever import HybridRetriever
+from vbm.schema import BlockDraft, Tier
+from vbm.store import Committer, SQLiteBlockStore
+from vbm.verifiers import (
     AlignmentGuard,
     T1ExactNumericVerifier,
     T2CodeVerifier,
@@ -294,7 +294,7 @@ def run_exp_a_stream(seeds: int = 5, n_tasks: int = 200) -> dict[str, Any]:
 
                     if regime == "unverified_t5":
                         # Bypasses verification, commits even faulty drafts as T5 active
-                        from clm.schema import Block, Evidence, compute_content_hash, make_block_id
+                        from vbm.schema import Block, Evidence, compute_content_hash, make_block_id
 
                         ch = compute_content_hash(draft.formal_statement, draft.artifact_text + f"_{t}", draft.depends_on)
                         bid = make_block_id(ch)

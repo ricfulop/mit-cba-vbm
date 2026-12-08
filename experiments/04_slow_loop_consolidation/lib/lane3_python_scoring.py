@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import inspect
 
-from clm.lane3_python_tasks import GRAPHS, Task
-from clm.wasi_scoring import score_case
+from vbm.lane3_python_tasks import GRAPHS, Task
+from vbm.wasi_scoring import score_case
 
 GRAPH_CONTRACT = (
     "Return only a Python function named solve. "

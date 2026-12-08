@@ -11,8 +11,8 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-from clm.applicability import NonOracleApplicabilityClassifier, build_corpus_idf, extract_pair_features
-from clm.compactor import SleepCompactor
+from vbm.applicability import NonOracleApplicabilityClassifier, build_corpus_idf, extract_pair_features
+from vbm.compactor import SleepCompactor
 
 
 def _safe_norm_matrix(rows: Sequence[Sequence[float]]) -> np.ndarray:

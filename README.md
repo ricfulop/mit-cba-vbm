@@ -13,8 +13,6 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 1. **Fast loop (milliseconds, base weights frozen):** During live use, the model queries a content-addressed library of `1,000,000` verified code/proof blocks (`3.44 ms` p95) and validates new blocks across six trust tiers—from Lean 4 kernel proofs (`T0`) and symbolic math (`T1`) to sandboxed property tests (`T2`) and unit rules (`T3`).
 2. **Slow loop (offline cycles, selective weights updated):** Verified skills wait through quarantine and multi-family review (`0/315` pooled live narrowing admits, `0.95%` CP95 upper bound) before consolidated updates (`decoupled_kl` dense dual-anchor or base-anchored `r=16` prompt-routed stage experts with weights-only two-step self-inlining) produce `bfloat16` serving weights (`W_serve`) with zero cross-stage functional rollback bleed (`0.0`).
 
-> **Package naming note:** The core Python package retains its original directory name `clm/` so existing experiment scripts and tests run without breaking imports, while the paper and documentation refer to the architecture as **Verified Block Model (VBM)** (`1T-VBM` at 1T sparse-MoE scale).
-
 |  | Classical RL / RLHF | RLVR (Verifiable Rewards) | VBM |
 | --- | --- | --- | --- |
 | What it optimizes | A reward (points, win/loss, user thumbs-up) | Pass/fail checks (answers, tests, proofs) as a scalar reward; rollout is discarded | Machine-checked blocks (proofs, tests, math, units) saved as reusable tools |
@@ -73,10 +71,10 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 ├── LICENSE                            # MIT License
 ├── paper.pdf / paper.tex              # Publishable 30-page VBM manuscript + Appendix A audit ledger
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle
-├── SUPPLEMENTARY.md                   # Complete swarm, compute, agent, methodology & reproduction guide
+├── SUPPLEMENTARY.md                   # Complete methodology, compute & reproduction guide
 ├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
 ├── figs/                              # Vector figures (fig1..fig7 PDF/SVG) + make_vbm_figures.py + make_phase4_vbm_v2_figures.py
-├── clm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
+├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
 ├── scripts/                           # Local baseline runner & model smoke scripts
 ├── tests/                             # Offline unit & driver test suites
 ├── results/
@@ -84,9 +82,9 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 │   └── verified_metrics.json          # Machine-readable verified metrics ledger
 ├── data/                              # Complete offline experimental archive (standalone release repo)
 │   ├── runs_manifest.csv              # Metadata & hardware accounting for all 432 compute runs
-│   ├── experiments_tree.txt           # Full 333-node experiment hierarchy
+│   ├── experiments_tree.txt           # Full 333-configuration experiment index
 │   ├── run_logs/                      # All 288 completed & paper-cited raw run logs (.log.gz, 9.75 MiB)
-│   ├── audit_reports/                 # Frozen cross-lab swarm synthesis reports & evidence ledgers
+│   ├── audit_reports/                 # Archived experimental audit reports & evidence ledgers
 │   ├── frontier_h2h/                  # Complete claude-opus-5-5 fast-loop H2H dataset (lane4c-h2h-88-w6)
 │   └── quorum_and_receipts/           # Preserved quorum & large-scale verification JSON receipts
 └── experiments/
@@ -111,7 +109,7 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 
 ```bash
 # 1. Run core unit tests (memory store, DAG retraction, cache, T0-T3 verifiers)
-pytest -q tests/test_clm.py
+pytest -q tests/test_vbm.py
 
 # 2. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from archived raw logs
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
@@ -126,4 +124,4 @@ for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 ```
 
-See [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex)) or [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 research campaigns**, **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, audit checks, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.
+See [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex)) or [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 experimental stages**, **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, audit checks, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.

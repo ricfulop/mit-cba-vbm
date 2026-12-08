@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from clm.hybrid_slow_loop import (
+from vbm.hybrid_slow_loop import (
     DualAnchorLoRALinear,
     MaterializedWServeContext,
     SparseTopKTeacher,
@@ -54,8 +54,8 @@ from clm.hybrid_slow_loop import (
     summarize_merge_stats,
     un_merge_all,
 )
-from clm.general_anchor import load_disjoint_general_anchor_pairs
-from clm.retention_panel import (
+from vbm.general_anchor import load_disjoint_general_anchor_pairs
+from vbm.retention_panel import (
     extract_mmlu_letter,
     load_retention_panel,
     pair_retention_against_base,

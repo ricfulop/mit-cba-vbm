@@ -7,7 +7,7 @@ import json
 import random
 from typing import Any
 
-from clm.retention_panel import (
+from vbm.retention_panel import (
     GSM8K_REVISION,
     MBPP_REVISION,
     MMLU_REVISION,

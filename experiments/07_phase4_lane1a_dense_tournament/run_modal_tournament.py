@@ -45,9 +45,9 @@ except Exception:
 
     orx = _Off()
 
-from clm.general_anchor import load_disjoint_general_anchor_pairs
-from clm.hybrid_slow_loop import DualAnchorLoRALinear, load_qwen35_bf16, set_adapter_mode
-from clm.retention_panel import (
+from vbm.general_anchor import load_disjoint_general_anchor_pairs
+from vbm.hybrid_slow_loop import DualAnchorLoRALinear, load_qwen35_bf16, set_adapter_mode
+from vbm.retention_panel import (
     extract_mmlu_letter,
     load_retention_panel,
     pair_retention_against_base,

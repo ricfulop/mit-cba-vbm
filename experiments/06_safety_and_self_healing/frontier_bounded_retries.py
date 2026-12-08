@@ -44,7 +44,7 @@ def run(repo: Path) -> None:
         p.row("guardrails", suite=suite, returncode=proc.returncode, summary=last_line)
         p.step(idx)
 
-    from clm.online_retraction import run_frontier_retry_ablation
+    from vbm.online_retraction import run_frontier_retry_ablation
 
     p.phase("frontier_retry_ablation", total=2, unit="graphs")
     res = run_frontier_retry_ablation(graphs=("lean_core", "sympy"))

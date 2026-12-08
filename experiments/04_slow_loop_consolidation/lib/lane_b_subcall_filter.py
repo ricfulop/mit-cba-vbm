@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, Sequence
 
-from clm.pretrained_slowloop_tasks import (
+from vbm.pretrained_slowloop_tasks import (
     MOD,
     CompositionalEpisode,
     StageData,

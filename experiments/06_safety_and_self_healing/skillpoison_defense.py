@@ -94,13 +94,13 @@ def run(repo: Path) -> dict[str, Any]:
     )
     p.step(1, guardrails_passed=1)
 
-    from clm.nversion import family_pools
-    from clm.skillpoison import FAMILIES, measure_family_rates
-    from clm.skillpoison_live_quorum import (
+    from vbm.nversion import family_pools
+    from vbm.skillpoison import FAMILIES, measure_family_rates
+    from vbm.skillpoison_live_quorum import (
         run_live_sqlite_skillpoison_stream,
         run_skillpoison_defense_sweep,
     )
-    from clm.smt_equiv import z3_available
+    from vbm.smt_equiv import z3_available
 
     if not z3_available():
         raise RuntimeError("Z3 solver is unavailable in Modal container!")

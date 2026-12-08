@@ -1,4 +1,4 @@
-"""Unit and invariant test suite for the CLM core library."""
+"""Unit and invariant test suite for the VBM core library."""
 
 from __future__ import annotations
 
@@ -6,12 +6,12 @@ import math
 
 import numpy as np
 
-from clm.cache import MemoCache, hash_inputs
-from clm.compactor import SleepCompactor
-from clm.retriever import HybridRetriever
-from clm.schema import BlockDraft, Tier
-from clm.store import Committer, SQLiteBlockStore
-from clm.verifiers import (
+from vbm.cache import MemoCache, hash_inputs
+from vbm.compactor import SleepCompactor
+from vbm.retriever import HybridRetriever
+from vbm.schema import BlockDraft, Tier
+from vbm.store import Committer, SQLiteBlockStore
+from vbm.verifiers import (
     AlignmentGuard,
     T1ExactNumericVerifier,
     T2CodeVerifier,
@@ -299,7 +299,7 @@ def test_alignment_guard_rejects_vacuous() -> None:
 
 def test_dag_cycle_rejection_and_cache_eviction() -> None:
     import pytest
-    from clm.dag import BlockDAG
+    from vbm.dag import BlockDAG
 
     dag = BlockDAG()
     dag.add_node(("blk_a", 1), Tier.T0_LEAN_KERNEL, [])

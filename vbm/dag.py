@@ -6,11 +6,11 @@ from typing import TYPE_CHECKING
 
 import networkx as nx
 
-from clm.schema import NodeKey, RetractReport, Status, Tier
+from vbm.schema import NodeKey, RetractReport, Status, Tier
 
 if TYPE_CHECKING:
-    from clm.cache import MemoCache
-    from clm.store import SQLiteBlockStore
+    from vbm.cache import MemoCache
+    from vbm.store import SQLiteBlockStore
 
 
 class BlockDAG:

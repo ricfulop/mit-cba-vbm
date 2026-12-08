@@ -99,7 +99,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer, Qwen2Config, Qwen2ForCausalLM
 
-from clm.pretrained_slowloop_tasks import (
+from vbm.pretrained_slowloop_tasks import (
     HELD_PAIRS,
     HELD_TRIPLES,
     build_compositional_suite,
@@ -114,7 +114,7 @@ from clm.pretrained_slowloop_tasks import (
     stage_training_turns,
     verify_zero_contamination,
 )
-from clm.qwen_slow_loop_ops import (
+from vbm.qwen_slow_loop_ops import (
     DualAnchorLoRALinear,
     apply_all_spectrum_proximal,
     calibrate_kv_spectrum,
@@ -126,7 +126,7 @@ from clm.qwen_slow_loop_ops import (
     total_spectrum_penalty,
     update_lagrange_multiplier,
 )
-from clm.lane_b_subcall_filter import filter_subcall_leakage
+from vbm.lane_b_subcall_filter import filter_subcall_leakage
 
 
 def parse_args() -> argparse.Namespace:

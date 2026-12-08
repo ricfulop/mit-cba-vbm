@@ -33,7 +33,7 @@ except Exception:
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
-from clm.experiments import (
+from vbm.experiments import (
     run_exp_a_stream,
     run_exp_b_retrieval_scaling,
     run_exp_c_poisoning_and_quarantine,

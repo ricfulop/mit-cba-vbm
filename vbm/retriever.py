@@ -10,7 +10,7 @@ from typing import Iterable
 
 import numpy as np
 
-from clm.schema import Block, NodeKey, Tier
+from vbm.schema import Block, NodeKey, Tier
 
 _TOKEN_RE = re.compile(r"[a-z0-9_]+")
 

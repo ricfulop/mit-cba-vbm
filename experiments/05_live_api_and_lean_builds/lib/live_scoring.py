@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
-from clm.schema import Tier
-from clm.verifiers import SI_BASE
+from vbm.schema import Tier
+from vbm.verifiers import SI_BASE
 
 MAX_RESPONSE_BYTES = 16_384
 SANDBOX_EXEC = Path("/usr/bin/sandbox-exec")

@@ -13,9 +13,9 @@ from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
 
-from clm.live_scoring import Manifest, assess, polynomial_matches
-from clm.schema import Block, NodeKey, Tier
-from clm.store import SQLiteBlockStore
+from vbm.live_scoring import Manifest, assess, polynomial_matches
+from vbm.schema import Block, NodeKey, Tier
+from vbm.store import SQLiteBlockStore
 from live_claude_pilot import Task, contract_id, dispatch, eligible, read_verified_artifact
 from live_multitier import tasks
 from live_retract_probe import FixtureFallback, admit

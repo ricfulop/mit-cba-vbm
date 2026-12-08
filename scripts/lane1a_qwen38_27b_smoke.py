@@ -53,7 +53,7 @@ except Exception:
 import torch
 import torch.nn.functional as F
 
-from clm.hybrid_slow_loop import (
+from vbm.hybrid_slow_loop import (
     DualAnchorLoRALinear,
     MaterializedWServeContext,
     audit_linear_modules,

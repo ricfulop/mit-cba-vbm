@@ -1,4 +1,4 @@
-# Supplementary Material: Experiments, Compute, Swarms & Full Reproducibility Guide
+# Supplementary Material: Experimental Methodology, Compute Accounting, and Reproducibility Guide
 
 **Paper:** *Verified Block Models: Continual Learning from Verifiable Computational Experience*  
 **Authors:** Ric Fulop & Neil Gershenfeld (Center for Bits and Atoms, Massachusetts Institute of Technology)  
@@ -8,24 +8,24 @@
 
 ---
 
-## 1. Research Program & Multi-Agent Swarm Architecture
+## 1. Experimental Validation Protocol & Benchmark Stages
 
-Every experiment in this paper was built, executed, and audited within the OpenResearch experiment-tree framework using an adversarial, multi-model **Research Swarm** protocol. Every empirical claim entering the manuscript cleared two independent verification gates:
+Every empirical claim entering the manuscript cleared two independent verification gates:
 
-1. **Raw Immutable Log Evidence:** All reported figures and tables were extracted directly from tracked raw run logs (`data/run_logs/*.log.gz`) identified by full run UUIDs or signed local execution ledgers (`lane4c-h2h-88-w6`), never from unverified dashboards or memory.
-2. **Cross-Lab Adversarial Verification:** Results reported by an agent from one model family (e.g., Anthropic, Google, or OpenAI) were independently audited from the raw logs by agents from distinct model families before acceptance.
+1. **Immutable Raw Run Logs:** All reported figures and tables are parsed directly from archived raw execution logs (`data/run_logs/*.log.gz`) keyed by unique run UUIDs, or from signed local execution ledgers (`lane4c-h2h-88-w6`), never from summaries or unverified logs.
+2. **Independent Log Auditing:** Reported metrics, tables, and code paths were independently audited directly against raw execution logs and pinned commits prior to inclusion, preserving both confirmed gains and negative or null boundaries (Section 3).
 
-Across the complete project lifecycle, the experiment tree recorded **333 tracked experiment nodes** and **432 compute runs** across **407 unique commits**, totaling **119.68 hours** of wall-clock execution (`285` completed `done` runs totaling `102.94 h`; `99` failed preflights/OOMs/diagnostic halts; `46` cancelled supersessions; `2` lost). All **288 done and paper-cited run logs** (covering **69/69 cited run UUIDs** totaling `56.53 h`, plus `lane4c-h2h-88-w6` @ `26222e6`) are preserved verbatim in `data/run_logs/*.log.gz` (`46.71 MiB` raw / `9.75 MiB` gzipped, `0` missing files).
+Across the complete project lifecycle, the experiment archive recorded **333 tracked experiment configurations** and **432 compute runs** across **407 unique commits**, totaling **119.68 hours** of wall-clock execution (`285` completed `done` runs totaling `102.94 h`; `99` failed preflights/OOMs/diagnostic halts; `46` cancelled runs; `2` lost). All **288 done and paper-cited run logs** (covering **69/69 cited run UUIDs** totaling `56.53 h`, plus `lane4c-h2h-88-w6` @ `26222e6`) are preserved verbatim in `data/run_logs/*.log.gz` (`46.71 MiB` raw / `9.75 MiB` gzipped, `0` missing files).
 
-### 1.1 The Five Research Campaigns
+### 1.1 Summary of Experimental Stages
 
-| Campaign | Focus & Scientific Milestone | Agents / Structure | Model Diversity | Compute Backends & Concurrency | Key Outcomes & Audit Deliverables |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Core Mechanics & Failure Characterization** | Identified four failure modes of naive self-improving systems (`N*=1,647` bloat, `15.8%` unquarantined poisoning, `-$160/skill` TCO reversal, `-0.938` sequential BWT); proved synthetic 1M retrieval, static Lean DAG protection, Z3/quorum defense, `24`-task Haiku stream, and small-transformer dual-anchor LoRA. | **`6` agents** (`@blip`, `@whir`, `@thrum`, `@chirp`, `@thud`, `@boop`) | **3 frontier labs** (Anthropic Claude, Google Gemini, OpenAI GPT) | `4` concurrent slots (local CPU/MPS + cloud GPU) | `55` completed runs establishing the baseline VBM dual-timescale architecture. |
-| **2. Real-Scale Retrieval, Live Benchmarks & 3B/7B LoRA** | Scaled slow-loop consolidation to pretrained `Qwen2.5-Coder-3B/7B` (`n=3` 3B `3515ee54`, `n=2` 7B `5eb15a04`, `Z_32^2` `bf58dd84`), scaled live Claude Haiku execution to `106` Ed25519-signed tasks (`5e7b8c4c`), verified `140`-module Mathlib 4 & `arXiv:2407.14091` Lake rebuilds, and localized 1M retrieval walls. | **Director + `9` agents** (`@thud`, `@serif`, `@kern`, `@folio`, `@caret`, `@chirp`, `@thrum`, `@boop`, `@verso`) | **3 frontier closed labs + 1 open-weight MoE participant** | `4` concurrent Hugging Face Jobs slots (`NVIDIA L40S`, `A10G`, `cpu-basic`) + macOS | Audited in `data/audit_reports/phase2_final_summary.md` & [`results/verified_metrics.json`](results/verified_metrics.json). |
-| **3. Sub-5 ms 1M Hybrid & Fine-Tuned Retrieval** | Broke both recall and latency walls using `800`-char headers, contrastive fine-tuning (`bge-base-en-v1.5` MRL-384), CUDA-graph query encoding (`0.56–0.88 ms`), GPU BM25 RRF, and `LeanNaturalPoolReranker`. Confirmed `91.10%` R@8 at `3.439 ms` p95 across `5` independent 1M Lean 4 builds; mapped SE+CSN `0.5270` duplicate-title ceiling. | **Director + `9` agents** (`@blip`, `@whir`, `@thrum`, `@chirp`, `@thud`, `@boop`, `@brace`, `@caret`, `@tilde`) | **3 frontier labs** (Anthropic, Google, OpenAI) | `4` concurrent Modal `NVIDIA L40S` slots | `22` completed runs culminating in `eb84a45b` + `0140517b` (`5,000` queries) and `355M` ceiling proof `c841b97c`. |
-| **4. Closed-Loop `W_serve`, 24-Stage Horizon & Repair** | Proved closed-loop `-84.7%` call reduction & `1.351×` E2E speedup with materialized `W_serve` (plus `3/3` never-admitted `un_merge()` controls), ran `24`-stage `2×2` fold vs. cap ablations (`n=3`), tested mixed Python WASI + Lean 4 (`3B–14B` + `7B` practice), verified online min-cut repair (`-775×` blast, `-60%` `.olean`), and proved `k>=12` two-family quorum. | **Director + `10` agents** (`@thrum`, `@whir`, `@chirp`, `@blip`, `@boop`, `@brace`, `@caret`, `@serif`, `@thud`, `@tilde`) | **3 frontier labs** (Claude Opus/Haiku, Gemini Pro/Flash, GPT) | `6` concurrent Modal `L40S` + `A100-80GB` + CPU slots | `36/36` completed runs verified in `data/audit_reports/phase3bc-verified-results-ledger.md`. |
-| **5. Large-Scale Validation (27.8B, 35B-A3B, 1.1T Ergo, Quorums, REPL, Frontier H2H)** | Validated decoupled general-anchor KL (`G_ret=1.006`, exact S30 rollback) and prompt-routed `r=16` stage experts (`100%` direct, `20/20` self-inlined comps, `0.0` bleed) at `27.8B` (`48` stages) and `Qwen4-35B-A3B` (`100` stages: `100%` flat retention, `97.1%` live across `293` skills, `12/12` long-gap, `14.7 ms` swaps, `0/662` frozen MoE mutations) against coupled single-bank ablations; audited `1.1T` `Amazon-FMR/Ergo` (`1,275` tensors, `256` BF16 selective layers, Layer-1 `1.07e-6` thin-QR undo, `13.86%` S11 cross-talk, live `TP8+EP8+DSpark` boot); ran `2,304` `uid/seccomp` Lean kernel grades + `2×2` turn-budget redraws; executed live 3-family quorums (`0/315` narrowing, `24/24` fail-closed halt); and ran `claude-opus-5-5` fast-loop H2H (`-32.5%` matched prompt spend). | Multi-lane director & cross-lab sign-off swarm across `7` execution lanes | **3+ frontier model families** + open-weight `Qwen3.8-27B` / `Qwen4-35B-A3B` / `RLM-27B` / `Ergo-1.1T` | Modal `B200` (`1×`), `L40S`, CPU; Nebius `8×B200` (`14af0422`); DGX Spark (`uid/seccomp` Lean 4); Anthropic CLI H2H (`lane4c-h2h-88-w6`) | `148` compute runs across `7` lanes audited in `data/audit_reports/phase4-final-synthesis-report.md` & `phase4-cross-lane-verified-evidence-ledger.md`. |
+| Stage | Scientific Scope & Verified Milestones | Compute Backends | Completed Runs & Audit Records |
+| :--- | :--- | :--- | :--- |
+| **1. Core Mechanics & Failure Characterization** | Identified four failure modes of naive self-improving systems (`N*=1,647` bloat, `15.8%` unquarantined poisoning, `-$160/skill` TCO reversal, `-0.938` sequential BWT); proved synthetic 1M retrieval, static Lean DAG protection, Z3/quorum defense, `24`-task Haiku stream, and small-transformer dual-anchor LoRA. | `4` concurrent slots (local CPU/MPS + cloud GPU) | `55` completed runs establishing the baseline VBM dual-timescale architecture. |
+| **2. Real-Scale Retrieval, Live Benchmarks & 3B/7B LoRA** | Scaled slow-loop consolidation to pretrained `Qwen2.5-Coder-3B/7B` (`n=3` 3B `3515ee54`, `n=2` 7B `5eb15a04`, `Z_32^2` `bf58dd84`), scaled live Claude Haiku execution to `106` Ed25519-signed tasks (`5e7b8c4c`), verified `140`-module Mathlib 4 & `arXiv:2407.14091` Lake rebuilds, and localized 1M retrieval walls. | `4` concurrent Hugging Face Jobs slots (`NVIDIA L40S`, `A10G`, `cpu-basic`) + macOS | Audited in `data/audit_reports/phase2_final_summary.md` & [`results/verified_metrics.json`](results/verified_metrics.json). |
+| **3. Sub-5 ms 1M Hybrid & Fine-Tuned Retrieval** | Broke both recall and latency walls using `800`-char headers, contrastive fine-tuning (`bge-base-en-v1.5` MRL-384), CUDA-graph query encoding (`0.56–0.88 ms`), GPU BM25 RRF, and `LeanNaturalPoolReranker`. Confirmed `91.10%` R@8 at `3.439 ms` p95 across `5` independent 1M Lean 4 builds; mapped SE+CSN `0.5270` duplicate-title ceiling. | `4` concurrent Modal `NVIDIA L40S` slots | `22` completed runs culminating in `eb84a45b` + `0140517b` (`5,000` queries) and `355M` ceiling proof `c841b97c`. |
+| **4. Closed-Loop `W_serve`, 24-Stage Horizon & Repair** | Proved closed-loop `-84.7%` call reduction & `1.351×` E2E speedup with materialized `W_serve` (plus `3/3` never-admitted `un_merge()` controls), ran `24`-stage `2×2` fold vs. cap ablations (`n=3`), tested mixed Python WASI + Lean 4 (`3B–14B` + `7B` practice), verified online min-cut repair (`-775×` blast, `-60%` `.olean`), and proved `k>=12` two-family quorum. | `6` concurrent Modal `L40S` + `A100-80GB` + CPU slots | `36/36` completed runs verified in `data/audit_reports/phase3bc-verified-results-ledger.md`. |
+| **5. Large-Scale Validation (27.8B, 35B-A3B, 1.1T Ergo, Quorums, REPL, H2H)** | Validated decoupled general-anchor KL (`G_ret=1.006`, exact S30 rollback) and prompt-routed `r=16` stage experts (`100%` direct, `20/20` self-inlined comps, `0.0` bleed) on `Qwen3.8-27B` (`48` stages) and `Qwen4-35B-A3B` (`100` stages: `100%` flat retention, `97.1%` live across `293` skills, `12/12` long-gap, `14.7 ms` swaps, `0/662` frozen MoE mutations) against coupled single-bank ablations; audited `1.1T` `Amazon-FMR/Ergo` (`1,275` tensors, `256` BF16 selective layers, Layer-1 `1.07e-6` thin-QR undo, `13.86%` S11 cross-talk, live `TP8+EP8+DSpark` boot); ran `2,304` `uid/seccomp` Lean kernel grades (`2×2` `Qwen3.8-27B` vs. `RLM-27B` + turn-budget redraws); executed live 3-family quorums (`0/315` narrowing, `24/24` fail-closed halt); and ran `claude-opus-5-5` fast-loop H2H (`-32.5%` matched prompt spend). | Modal `B200` (`1×`), `L40S`, CPU; Nebius `8×B200` (`14af0422`); DGX Spark (`uid/seccomp` Lean 4); Anthropic CLI H2H (`lane4c-h2h-88-w6`) | `148` compute runs across `7` execution lanes audited in `data/audit_reports/phase4-final-synthesis-report.md` & `phase4-cross-lane-verified-evidence-ledger.md`. |
 
 ---
 
@@ -51,7 +51,7 @@ Every tracked run is indexed in `data/runs_manifest.csv` (`432` rows), and all `
 
 ## 3. Audit Checks & Documented Failure Modes
 
-Every frozen cross-lab audit report in `data/audit_reports/` preserves both verified gains and every bug, confound, or negative boundary surfaced during development:
+The archived audit reports in `data/audit_reports/` preserve both verified gains and every bug, confound, or negative boundary surfaced during development:
 
 1. **Leakage, Determinism & Measurement Fixes Caught Pre-Publication:**
    - **Sub-call trajectory overlap (`3d55114f`):** Early pre-launch audits caught Hop-1 (`43/126`) and Hop-2 (`75/126`) intermediate sub-call collisions in closed-loop tasks; launches were halted immediately and patched to enforce `0/N` exact trajectory disjointness.
@@ -72,12 +72,12 @@ Every frozen cross-lab audit report in `data/audit_reports/` preserves both veri
 
 ## 4. Experiment Suite Construction (Suites `01`–`09`)
 
-All source suites under `experiments/` build atop the core library `clm/`:
+All source suites under `experiments/` build atop the core library `vbm/`:
 
 | Suite / Module | Primary Experiment(s) | Core Entrypoint(s) | Models / Verifiers / Datasets | Reproduction Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **`clm/` & `scripts/`** | Core VBM store, T0–T5 trust ladder, SHA-256 addressing, SQLite + NetworkX DAG, sleep compactor, retriever, decoupled general-anchor KL, hybrid slow-loop, retention panel | `tests/test_clm.py`, `scripts/run_baseline.py` | Z3 SMT solver, Lean 4 / Python AST checks, Ed25519 receipts, synthetic 1M cluster store | Runs 100% offline on local CPU (`< 5 s` unit suite). |
-| **`experiments/01_core_stream_and_economics/`** | Unamended stream collapse (`150`-seed Exp A), equal-step accounting, calibrated VBM vs. LoRA TCO (`$0.0687/q`, `6.4`-domain break-even, `1–1,000` domain curve) | `scripts/run_baseline.py` (with `clm/experiments.py`) | Paired query-hash truth-scored stream (`4a769796`, `4f8c7e69`), TCO model (`0c4aecd1`) | Runs locally on CPU. |
+| **`vbm/` & `scripts/`** | Core VBM store, T0–T5 trust ladder, SHA-256 addressing, SQLite + NetworkX DAG, sleep compactor, retriever, decoupled general-anchor KL, hybrid slow-loop, retention panel | `tests/test_vbm.py`, `scripts/run_baseline.py` | Z3 SMT solver, Lean 4 / Python AST checks, Ed25519 receipts, synthetic 1M cluster store | Runs 100% offline on local CPU (`< 5 s` unit suite). |
+| **`experiments/01_core_stream_and_economics/`** | Unamended stream collapse (`150`-seed Exp A), equal-step accounting, calibrated VBM vs. LoRA TCO (`$0.0687/q`, `6.4`-domain break-even, `1–1,000` domain curve) | `scripts/run_baseline.py` (with `vbm/experiments.py`) | Paired query-hash truth-scored stream (`4a769796`, `4f8c7e69`), TCO model (`0c4aecd1`) | Runs locally on CPU. |
 | **`experiments/02_1m_retrieval/`** | 1M Lean 4 (`PaperLib`) 5-seed retrieval (`eb84a45b`, `0140517b`) & 1M SE+CSN progression (`901ce184`, `c841b97c`) | `paperlib_5seed_confirm.py`, `se_csn_1m_hybrid.py`, `se_csn_1m_ce_distill.py` | `1,000,000`-item Lean 4 (`5 × 1,000` test + `500` OOD) & SE+CSN 1M; `bge-base-en-v1.5` MRL-384, CUDA graph encoder, GPU BM25 RRF | Requires CUDA GPU (`L40S`) + HF Datasets to retrain; raw logs archived in `data/run_logs/`. |
 | **`experiments/03_closed_loop_and_rollback/`** | Closed-loop fast↔slow execution, `W_serve` (`bf16`) vs `fp32` timing (`c880b2cf`, `4f6400d2`, `644ce9c8`), `3/3` never-admitted `un_merge()` controls (`d07f90d9`, `f8dab127`, `8cbee5bf`) | `closed_loop_timed_wserve.py`, `closed_loop_never_admit_counterfactual.py`, `aggregate_seeds.py` | `Qwen2.5-Coder-3B-Instruct`, WASI MBPP sandbox (`wasmtime`), Ed25519 receipts | Requires `L40S` + `wasmtime` to retrain; seed aggregation runs on CPU. |
 | **`experiments/04_slow_loop_consolidation/`** | 12/24-stage `Qwen2.5-Coder-3B/7B` LoRA (`3515ee54`..`4ef5dd8f`), 2D `Z_32^2` Suite v2 (`b433d4bf`, `10ff947c`), mixed Python WASI + Lean 4 (`3B/7B/14B`) | `coder_lora_12_and_24_stage.py`, `math_suite_v2_3b.py`, `lane3_mixed_curriculum.py` | `Qwen2.5-Coder-{3B,7B,14B}-Instruct`, GSM8K/MMLU/MBPP retention panels | `3B/7B` on `L40S`; `14B` on `A100-80GB`. |
@@ -101,7 +101,7 @@ Anyone cloning this repository can verify the core system, regenerate all six da
 pip install -e ".[dev]"   # ensures pytest, numpy, scipy, matplotlib, networkx, z3-solver
 
 # 2. Run the core offline test suite (SQLite store, DAG retraction, cache, T0-T3 verifiers)
-python3 -m pytest -q tests/test_clm.py
+python3 -m pytest -q tests/test_vbm.py
 
 # 3. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from ./data/run_logs/*.log.gz
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
@@ -114,7 +114,7 @@ for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplemen
 
 # 5. Inspect tracked manifests, experiment DAG, run logs, & audit reports
 head -n 20 data/runs_manifest.csv          # All 432 tracked compute runs
-head -n 40 data/experiments_tree.txt       # All 333 experiment nodes
+head -n 40 data/experiments_tree.txt       # All 333 experiment configurations
 ls data/run_logs/*.log.gz | wc -l          # 288 compressed raw logs (69/69 cited + all 285 done)
 ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 ```
@@ -126,13 +126,13 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 ```text
 .
 ├── README.md                          # Project overview, comparison tables, killer apps & quickstart
-├── SUPPLEMENTARY.md                   # Markdown supplementary guide: swarms, compute & reproduction
+├── SUPPLEMENTARY.md                   # Markdown supplementary guide: methodology, compute & reproduction
 ├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
 ├── LICENSE                            # MIT License
 ├── pyproject.toml                     # Python packaging configuration
 ├── paper.pdf / paper.tex              # 30-page VBM manuscript + Appendix A audit ledger (Tables 14-16)
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv TeX + vector PDF source archive
-├── clm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
+├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
 ├── experiments/01..09/                # All experiment suites across foundational & large-scale lanes
 ├── scripts/                           # Local baseline runner & model smoke scripts
 ├── tests/                             # Offline unit & driver test suites
@@ -142,9 +142,9 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 │   └── verified_metrics.json          # Machine-readable verified metrics ledger
 └── data/
     ├── runs_manifest.csv              # Metadata, status, commit, hardware tier & timing for all 432 runs
-    ├── experiments_tree.txt           # Complete 333-node experiment hierarchy
+    ├── experiments_tree.txt           # Complete 333-configuration experiment index
     ├── run_logs/*.log.gz              # All 288 completed & paper-cited raw run logs (9.75 MiB gzipped)
-    ├── audit_reports/                 # Frozen cross-lab swarm synthesis reports & evidence ledgers
+    ├── audit_reports/                 # Archived experimental audit reports & evidence ledgers
     ├── frontier_h2h/                  # Complete signed claude-opus-5-5 fast-loop H2H dataset (lane4c-h2h-88-w6)
     └── quorum_and_receipts/           # Preserved quorum & large-scale verification JSON receipts
 ```

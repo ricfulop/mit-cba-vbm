@@ -8,9 +8,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from clm.live_scoring import Manifest, assess, polynomial_matches
-from clm.schema import Block, BlockDraft, NodeKey, Tier
-from clm.store import Committer, SQLiteBlockStore
+from vbm.live_scoring import Manifest, assess, polynomial_matches
+from vbm.schema import Block, BlockDraft, NodeKey, Tier
+from vbm.store import Committer, SQLiteBlockStore
 from live_claude_pilot import Completion, Task, VerifiedArtifact, contract_id, dispatch, read_verified_artifact
 from live_multitier import tasks
 

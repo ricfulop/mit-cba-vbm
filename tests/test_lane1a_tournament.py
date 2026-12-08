@@ -288,7 +288,7 @@ def test_all_six_tournament_arms_end_to_end(arm_id: str) -> None:
 
 def test_scheduled_anchor_refresh_updates_teacher_logits_and_unmerges_cross_epoch() -> None:
     """Regression for @thud #16014: real anchor refresh changes mode='anchor' logits without folding W_base."""
-    from clm.hybrid_slow_loop import (
+    from vbm.hybrid_slow_loop import (
         inject_hybrid_dual_anchor_lora,
         merge_all_stages,
         set_adapter_mode,
@@ -351,7 +351,7 @@ def test_scheduled_anchor_refresh_updates_teacher_logits_and_unmerges_cross_epoc
 
 def test_paired_retention_rejects_mismatched_panel_sha256() -> None:
     """Regression for @thud #16014: equal-length bitstrings with mismatched panel_sha256 must fail closed."""
-    from clm.retention_panel import pair_retention_against_base
+    from vbm.retention_panel import pair_retention_against_base
 
     base_doc = {
         "result": {
@@ -384,7 +384,7 @@ def test_paired_retention_rejects_mismatched_panel_sha256() -> None:
 
 def test_rank_capped_anchor_rebuild_restores_surviving_stage() -> None:
     """Exact regression for @thud #16100: 2x2 cap-1 diag(2,0) + diag(0,1), refresh, revoke stage 0."""
-    from clm.hybrid_slow_loop import DualAnchorLoRALinear, snapshot_anchor_bank
+    from vbm.hybrid_slow_loop import DualAnchorLoRALinear, snapshot_anchor_bank
 
     def _build_capped_layer() -> tuple[nn.Module, DualAnchorLoRALinear]:
         lin = nn.Linear(2, 2, bias=False)
@@ -426,7 +426,7 @@ def test_rank_capped_anchor_rebuild_restores_surviving_stage() -> None:
 
 def test_token_weighted_microbatch_matches_batched_ce_and_kl_exactly() -> None:
     """Regression for @thud #16123: token-count-weighted unpadded microbatches match batched CE+KL grads."""
-    from clm.hybrid_slow_loop import extract_sparse_teacher, inject_hybrid_dual_anchor_lora, sparse_topk_kl_loss
+    from vbm.hybrid_slow_loop import extract_sparse_teacher, inject_hybrid_dual_anchor_lora, sparse_topk_kl_loss
     from tournament_engine import _causal_ce, encode_supervised_batch  # type: ignore[import-not-found]
 
     # Deliberately asymmetric completion lengths (1-token vs ~15-token completions)
@@ -604,7 +604,7 @@ def test_base_retention_cache_enforces_exact_eval_meta() -> None:
             expected_counts={"gsm8k": 3, "mmlu": 3, "mbpp": 3},
         )
 
-    from clm.retention_panel import pair_retention_against_base
+    from vbm.retention_panel import pair_retention_against_base
     with pytest.raises(ValueError, match="non-binary"):
         pair_retention_against_base(
             bad_nonbinary,

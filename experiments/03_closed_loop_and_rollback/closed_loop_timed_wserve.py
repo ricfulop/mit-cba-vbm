@@ -56,7 +56,7 @@ except Exception:
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
-from clm.lane_a.modal_brotli import ensure_brotli_httpx2_compat
+from vbm.lane_a.modal_brotli import ensure_brotli_httpx2_compat
 
 COUPLED_HF_SPECS: dict[str, str] = {
     "transformers": "transformers==4.57.3",
@@ -143,7 +143,7 @@ def ensure_dependencies() -> list[str]:
 
 def primitive_python_source(prim_idx: int) -> str:
     """Render PRIMITIVES[prim_idx] as a verified pure-Python solve(x) skill and verify over [-50, 50]."""
-    from clm.pretrained_slow_loop import PRIMITIVES
+    from vbm.pretrained_slow_loop import PRIMITIVES
 
     p = PRIMITIVES[prim_idx]
     expr = p.expr_template.format(v="x")
@@ -206,7 +206,7 @@ def evaluate_closed_loop_execution(
     import numpy as np
     import torch
 
-    from clm.pretrained_slow_loop import (
+    from vbm.pretrained_slow_loop import (
         PRIMITIVES,
         format_chat_prompt,
         make_subcall_completion,
@@ -486,16 +486,16 @@ def run_lane1_closed_loop(
     the exact same orchestration code, `ClosedLoopBridge.arm_hooks()`, retraction schedule, and
     10k eval-paired 3-pillar retention reporting.
     """
-    from clm.closed_loop import ClosedLoopBridge
-    from clm.pretrained_slow_loop import (
+    from vbm.closed_loop import ClosedLoopBridge
+    from vbm.pretrained_slow_loop import (
         PRIMITIVES,
         X_TEST,
         clean_train_xs_for_pair,
         run_dual_anchor_arm,
     )
-    from clm.qwen_slow_loop_ops import set_adapter_mode
-    from clm.retention_stats import paired_retention_summary
-    from clm.schema import Tier
+    from vbm.qwen_slow_loop_ops import set_adapter_mode
+    from vbm.retention_stats import paired_retention_summary
+    from vbm.schema import Tier
 
     t0 = time.perf_counter()
     if retract_schedule is None:
@@ -720,7 +720,7 @@ def run_lane1_closed_loop(
             #     in bf16 under mode='base' (zero decode-time adapter matmuls; base weights saved on CPU and restored bit-exact
             #     in finally; fail-safe try/except so diagnostic errors can never abort the core n=3 summary).
             import torch
-            from clm.qwen_slow_loop_ops import DualAnchorLoRALinear
+            from vbm.qwen_slow_loop_ops import DualAnchorLoRALinear
 
             arm_c_materialized_serve: dict[str, Any] | None = None
             speedup_materialized: float | None = None
@@ -1065,7 +1065,7 @@ def main() -> None:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    from clm.pretrained_slow_loop import (
+    from vbm.pretrained_slow_loop import (
         HELD_PAIRS,
         STAGE_TRAIN_COUNT,
         X_TEST,
@@ -1078,7 +1078,7 @@ def main() -> None:
         tokenize_chat_with_assistant_mask,
         verify_primitives_deterministic,
     )
-    from clm.qwen_slow_loop_ops import inject_dual_anchor_lora, set_adapter_mode
+    from vbm.qwen_slow_loop_ops import inject_dual_anchor_lora, set_adapter_mode
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32

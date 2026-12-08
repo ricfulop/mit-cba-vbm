@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from typing import Any
 
-from clm.lane3_python_scoring import (
+from vbm.lane3_python_scoring import (
     GRAPH_CONTRACT,
     graph_acceptable,
     graph_ancestors,
@@ -34,9 +34,9 @@ from clm.lane3_python_scoring import (
     graph_reference_source,
     graph_weak,
 )
-from clm.lane3_python_tasks import GRAPHS as V1_GRAPHS
-from clm.lane3_python_tasks import TASKS as V1_TASKS
-from clm.wasi_scoring import score_case
+from vbm.lane3_python_tasks import GRAPHS as V1_GRAPHS
+from vbm.lane3_python_tasks import TASKS as V1_TASKS
+from vbm.wasi_scoring import score_case
 
 STAGE_ORDER = (
     ("reachable-nodes-v1", "descendants"),

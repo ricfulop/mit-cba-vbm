@@ -1,6 +1,6 @@
 """Generate large-scale VBM publication figures (Figures 6 and 7).
 
-Reads every plotted value directly from tracked OpenResearch raw logs under
+Reads every plotted value directly from archived raw logs under
 ``data/run_logs/`` or ``~/.local/share/openresearch/run-logs/`` (override with
 ``VBM_LOG_DIR``) and writes vector PDF + SVG pairs to ``figs/``.
 """

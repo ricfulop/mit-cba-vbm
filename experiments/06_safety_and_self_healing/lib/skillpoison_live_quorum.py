@@ -29,11 +29,11 @@ from typing import Any
 
 import numpy as np
 
-from clm.nversion import family_pools, honest_bug_pool
-from clm.schema import Block, BlockDraft, Evidence, Tier, compute_content_hash, make_block_id
-from clm.skillpoison import BENIGN_VARIANTS, FAMILIES, _load, measure_family_rates
-from clm.store import SQLiteBlockStore
-from clm.verifiers import T2CodeVerifier
+from vbm.nversion import family_pools, honest_bug_pool
+from vbm.schema import Block, BlockDraft, Evidence, Tier, compute_content_hash, make_block_id
+from vbm.skillpoison import BENIGN_VARIANTS, FAMILIES, _load, measure_family_rates
+from vbm.store import SQLiteBlockStore
+from vbm.verifiers import T2CodeVerifier
 
 
 def quorum_threshold(k: int, rule: str) -> int:

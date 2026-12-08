@@ -9,11 +9,11 @@ import subprocess
 
 import torch
 
-from clm import lane3_python_tasks
-from clm.lane3_python_scoring import graph_prompt, graph_reference_source, score_graph_submission
-from clm.lane3_python_v2_practice import audit_python_v2_practice, python_v2_stage_examples
-from clm.pretrained_slow_loop import extract_python_code, format_chat_prompt
-from clm.staged_curriculum import StagedCurriculum, TrainingExample, TrainingStage
+from vbm import lane3_python_tasks
+from vbm.lane3_python_scoring import graph_prompt, graph_reference_source, score_graph_submission
+from vbm.lane3_python_v2_practice import audit_python_v2_practice, python_v2_stage_examples
+from vbm.pretrained_slow_loop import extract_python_code, format_chat_prompt
+from vbm.staged_curriculum import StagedCurriculum, TrainingExample, TrainingStage
 from scripts import lane3_lean_tasks, lean_mathlib_t0
 from scripts.lane3_lean_practice import PRACTICE_BY_STAGE
 from scripts.lane3_lean_scoring import check_generated_proof

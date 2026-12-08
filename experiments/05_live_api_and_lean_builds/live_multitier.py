@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from clm.live_scoring import (  # noqa: E402
+from vbm.live_scoring import (  # noqa: E402
     Manifest,
     assess,
     corroborates,
@@ -44,8 +44,8 @@ from clm.live_scoring import (  # noqa: E402
     python_matches,
     python_outputs,
 )
-from clm.schema import Tier  # noqa: E402
-from clm.smt_equiv import Z3, smt_equivalence  # noqa: E402
+from vbm.schema import Tier  # noqa: E402
+from vbm.smt_equiv import Z3, smt_equivalence  # noqa: E402
 from live_claude_pilot import (  # noqa: E402
     MODEL,
     USAGE_KEYS,

@@ -7,8 +7,8 @@ from dataclasses import dataclass
 
 import networkx as nx
 
-from clm.dag import BlockDAG
-from clm.schema import Tier
+from vbm.dag import BlockDAG
+from vbm.schema import Tier
 
 
 def strict_descendants(dag, root):

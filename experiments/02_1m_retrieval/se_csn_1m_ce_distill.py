@@ -52,8 +52,8 @@ except Exception:
     sys.modules["orx_run"] = _Off()
     import orx_run as orx
 
-from clm.lane_a.se_csn_diagnostics import CandidateCutoffDiagnostics
-from clm.lane_a.tiny_cross_encoder import (
+from vbm.lane_a.se_csn_diagnostics import CandidateCutoffDiagnostics
+from vbm.lane_a.tiny_cross_encoder import (
     ShortlistCrossEncoder,
     TinyBertCrossEncoder,
     pack_bert_pairs,

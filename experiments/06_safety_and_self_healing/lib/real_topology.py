@@ -28,7 +28,7 @@ from typing import Any
 import networkx as nx
 import numpy as np
 
-from clm.dag import lfp_invalidation
+from vbm.dag import lfp_invalidation
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "real_dags.json.gz"
 
