@@ -10,5 +10,8 @@ paper.log
 paper.out
 paper.fls
 paper.fdb_latexmk
+supplementary.aux
+supplementary.log
+supplementary.out
 .DS_Store
 .env

@@ -3,6 +3,7 @@
 **Paper:** *Verified Block Models: Continual Learning from Verifiable Computational Experience*  
 **Authors:** Ric Fulop & Neil Gershenfeld (Center for Bits and Atoms, Massachusetts Institute of Technology)  
 **Primary Manuscript:** [`paper.pdf`](paper.pdf) ([`paper.tex`](paper.tex))  
+**PDF Supplementary Material:** [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex))  
 **Summary Index:** [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) & [`results/verified_metrics.json`](results/verified_metrics.json)
 
 ---
@@ -93,7 +94,7 @@ All source suites under `experiments/` build atop the core library `clm/`:
 
 ## 5. Offline Verification & Reproducibility Checklist
 
-Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild the complete 30-page PDF offline:
+Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild both the 30-page main paper PDF (`paper.pdf`) and the 8-page supplementary PDF (`supplementary.pdf`) completely offline:
 
 ```bash
 # 1. Install package and test/figure dependencies (Python >= 3.11)
@@ -106,9 +107,10 @@ python3 -m pytest -q tests/test_clm.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 4. Rebuild TikZ Figure 1 and compile the 30-page LaTeX manuscript cleanly
+# 4. Rebuild TikZ Figure 1, the 30-page main paper PDF, and the 8-page supplementary PDF cleanly
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
+for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 
 # 5. Inspect tracked manifests, experiment DAG, run logs, & audit reports
 head -n 20 data/runs_manifest.csv          # All 432 tracked compute runs
@@ -124,7 +126,8 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 ```text
 .
 ├── README.md                          # Project overview, comparison tables, killer apps & quickstart
-├── SUPPLEMENTARY.md                   # This file: swarms, compute, hygiene disclosures & offline reproduction
+├── SUPPLEMENTARY.md                   # Markdown supplementary guide: swarms, compute & reproduction
+├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
 ├── LICENSE                            # MIT License
 ├── pyproject.toml                     # Python packaging configuration
 ├── paper.pdf / paper.tex              # 30-page VBM manuscript + Appendix A audit ledger (Tables 14-16)

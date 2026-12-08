@@ -74,6 +74,7 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 ├── paper.pdf / paper.tex              # Publishable 30-page VBM manuscript + Appendix A audit ledger
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle
 ├── SUPPLEMENTARY.md                   # Complete swarm, compute, agent, methodology & reproduction guide
+├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
 ├── figs/                              # Vector figures (fig1..fig7 PDF/SVG) + make_vbm_figures.py + make_phase4_vbm_v2_figures.py
 ├── clm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
 ├── scripts/                           # Local baseline runner & model smoke scripts
@@ -119,9 +120,10 @@ VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 # 3. Run the local 5-experiment baseline benchmark suite
 python3 scripts/run_baseline.py
 
-# 4. Rebuild publication paper PDF and TikZ diagram (3 passes)
+# 4. Rebuild publication paper PDF, supplementary PDF, and TikZ diagram (3 passes)
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
+for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 ```
 
-See [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 research campaigns**, **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, epistemic hygiene audits, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.
+See [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex)) or [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 research campaigns**, **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, audit checks, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.
