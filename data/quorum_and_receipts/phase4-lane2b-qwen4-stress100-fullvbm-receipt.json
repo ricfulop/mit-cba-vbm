@@ -1,0 +1,800 @@
+{
+  "run_id": "7997a49c-6db6-43d6-a806-fa09d8dc972f",
+  "exp_id": "f7dbe4b6-3332-4933-b5ef-43a7bcbff06f",
+  "commit": "0a6f2980f8e7360965d9e31d6300ee22a0de534e",
+  "raw_log_bytes": 38625,
+  "raw_log_sha256": "179df62700f89c9fb33b7aa8f4e191e1b9f9ba810c6ba1fe4ce9f54bb562a689",
+  "b64_sha256": "1c3b2f0a1859635f798c59fed491cc445bf2cf5d7dffc023b58cd943eb554c4b",
+  "payload_raw_bytes": 19942,
+  "payload_raw_sha256": "e463b3ee6f11412ae7283b9263c03165b6716fa624c6dfb176c1e426a9000618",
+  "verified_caveats": {
+    "retraction_scope": "Pre-3f51ae5 driver (0a6f298): named stage factors removed with lossy rank-192 survivor rebuild from Stage 15 on (Stage 12 min_exact=1.0; Stages 30/60/85 min_exact=0.0). Skill-level erasure is UNVERIFIED: Stage 85 revokes [3,4] for s100/isthmus_rot_s100s004c, but Stage 4 was already popped at Stage 12 and s100/isthmus_rot_s100s004c was re-admitted into Stage 12 collateral (surviving residual carrier; @tilde #17297). Additionally under replay_k=1, @boop #17313 computed 5/4/6/2 surviving replay-stage exposures (cumulative 5/9/14/15; Stage 85 replay carriers at Stages 5 & 49 + Stage 12 collateral).",
+    "composition_denominators": {
+      "ordinary_clean_observed": 24,
+      "ordinary_clean_eligible_pool": 32,
+      "ordinary_excluded": 4,
+      "long_gap_5_45_observed": 6,
+      "long_gap_5_90_observed": 6
+    },
+    "modulo_name_duplicates_tilde_16919": [
+      "s100/dovetail_roll_s100s015c",
+      "s100/vaultkit_roll_s100s074c",
+      "s100/dovetail_roll_s100s090c",
+      "s100/kestrel_roll_s100s089a"
+    ]
+  },
+  "decoded_payload": {
+    "load_info": {
+      "fla_pip_rc": 0,
+      "model_revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "model_type": "qwen4_moe",
+      "n_missing_keys": 0,
+      "n_unexpected_keys": 0,
+      "source": "isolated_target",
+      "target_dir": "/root/tf_main",
+      "transformers_version": "5.28.0.dev0",
+      "use_kernels": false
+    },
+    "model_id": "Qwen/Qwen4-35B-A3B",
+    "result": {
+      "anchor_refreshes_done": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96
+      ],
+      "arm": "arm_full_vbm_anchor_refresh",
+      "blackwell_attn_fix": {
+        "after": "eager",
+        "before": "eager"
+      },
+      "early_retention_active_cohort_slope_per_10_stages": -0.033154,
+      "early_retention_slope_per_10_stages": -0.033154,
+      "early_retention_survivor_10_slope_per_10_stages": -0.03106,
+      "eval_trajectory": [
+        {
+          "cur_per_skill": {
+            "s100/fathom_flags_s100s001a": 1.0,
+            "s100/ledgr_csv_s100s001b": 1.0,
+            "s100/rampart_biz_s100s001c": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 3,
+          "early_per_skill": {
+            "s100/fathom_flags_s100s001a": 1.0,
+            "s100/ledgr_csv_s100s001b": 1.0,
+            "s100/rampart_biz_s100s001c": 1.0
+          },
+          "early_retention": 1.0,
+          "early_retention_raw": 1.0,
+          "early_retention_survivor_10": 1.0,
+          "early_survivor_n": 2,
+          "eval_mode": "ckpt",
+          "loss": 0.21754,
+          "max_cum_rank": 16,
+          "parity_probe_tokens": 170.0,
+          "rank_bank_turnover": 0.083,
+          "restore_base_exact": 1.0,
+          "stage": 1,
+          "stage1_sample_code": "def fathom_flags_s100s001a(flags):\n    pos = [11, 5, 8, 0, 3, 6, 1, 9]\n    v = 0\n    for f in flags:\n        v |= 1 << pos[f % 8]\n    return v ^ 777",
+          "stage1_sample_gen": "```python\ndef fathom_flags_s100s001a(flags):\n    pos = [11, 5, 8, 0, 3, 6, 1, 9]\n    v = 0\n    for f in flags:\n        v |= 1 << pos[f % 8]\n    return v ^ 777\n```",
+          "swap_ms": 154.472,
+          "w_serve_swap_ms": 154.472,
+          "w_serve_vs_ckpt_argmax_agree": 1.0,
+          "w_serve_vs_ckpt_kl": 0.004547,
+          "w_serve_vs_ckpt_max_abs": 4.6016
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_5/brisk_fee_s100s005a->rampart_fee_s100s004a": 0.0,
+            "s100/eval_stage_5/plume_flags_s100s004b->brisk_fee_s100s005a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/brisk_fee_s100s005a": 1.0,
+            "s100/ember_dedupe_s100s005c": 1.0,
+            "s100/orrin_slug_s100s005b": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 15,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 1.0,
+            "s100/brisk_fee_s100s005a": 1.0,
+            "s100/cinder_backoff_s100s003c": 1.0,
+            "s100/ember_dedupe_s100s005c": 1.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 1.0,
+            "s100/jetty_slug_s100s003a": 1.0,
+            "s100/ledgr_csv_s100s001b": 1.0,
+            "s100/orrin_roll_s100s002a": 0.0,
+            "s100/orrin_slug_s100s005b": 1.0,
+            "s100/plume_flags_s100s004b": 1.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_fee_s100s004a": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.6,
+          "early_retention_raw": 0.6,
+          "early_retention_survivor_10": 0.6,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.20004,
+          "max_cum_rank": 80,
+          "rank_bank_turnover": 0.417,
+          "stage": 5,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_6/isthmus_rot_s100s004c->cinder_rot_s100s006b": 0.0,
+            "s100/eval_stage_6/plume_flags_s100s004b->brisk_fee_s100s006c": 0.0
+          },
+          "cur_per_skill": {
+            "s100/brisk_fee_s100s006c": 1.0,
+            "s100/cinder_rot_s100s006b": 1.0,
+            "s100/lantern_biz_s100s006a": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 15,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 1.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 1.0,
+            "s100/ember_dedupe_s100s005c": 1.0,
+            "s100/fathom_flags_s100s001a": 1.0,
+            "s100/isthmus_rot_s100s004c": 0.125,
+            "s100/jetty_slug_s100s003a": 1.0,
+            "s100/ledgr_csv_s100s001b": 1.0,
+            "s100/orrin_roll_s100s002a": 1.0,
+            "s100/orrin_slug_s100s005b": 1.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_fee_s100s004a": 0.0,
+            "s100/rampart_rot_s100s002c": 1.0
+          },
+          "early_retention": 0.6083,
+          "early_retention_raw": 0.6083,
+          "early_retention_survivor_10": 0.6,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.1604,
+          "max_cum_rank": 96,
+          "rank_bank_turnover": 0.5,
+          "stage": 6,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_12/jetty_bucket_s100s012a->ledgr_csv_s100s001b": 0.0,
+            "s100/eval_stage_12/jetty_bucket_s100s012a->ledgr_hash_s100s007a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/jetty_bucket_s100s012a": 1.0,
+            "s100/orrin_roll_s100s002a_v2": 1.0,
+            "s100/plume_biz_s100s012b": 1.0,
+            "s100/rampart_fee_s100s004a_v2": 1.0,
+            "s100/tessel_backoff_s100s012c": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 13,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 1.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 1.0,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/ledgr_csv_s100s001b": 1.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 1.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 1.0
+          },
+          "early_retention": 0.3846,
+          "early_retention_raw": 0.3846,
+          "early_retention_survivor_10": 0.3,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.19989,
+          "max_cum_rank": 160,
+          "rank_bank_turnover": 1.0,
+          "stage": 12,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_24/isthmus_dedupe_s100s020a->sextant_roll_s100s024c": 0.0,
+            "s100/eval_stage_24/nimbus_fee_s100s024b->vaultkit_biz_s100s020b": 0.0
+          },
+          "cur_per_skill": {
+            "s100/fathom_csv_s100s024a": 1.0,
+            "s100/nimbus_fee_s100s024b": 1.0,
+            "s100/sextant_roll_s100s024c": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 13,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 0.0,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/ledgr_csv_s100s001b": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 1.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.0769,
+          "early_retention_raw": 0.0769,
+          "early_retention_survivor_10": 0.1,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.0927,
+          "max_cum_rank": 192,
+          "parity_probe_tokens": 176.0,
+          "rank_bank_turnover": 2.0,
+          "restore_base_exact": 1.0,
+          "stage": 24,
+          "swap_ms": 47.926,
+          "w_serve_swap_ms": 47.926,
+          "w_serve_vs_ckpt_argmax_agree": 1.0,
+          "w_serve_vs_ckpt_kl": 0.000594,
+          "w_serve_vs_ckpt_max_abs": 2.4219
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_36/isthmus_dfa_s100s036a->dovetail_rot_s100s010b": 0.0,
+            "s100/eval_stage_36/parapet_digit_s100s026a->plume_fee_s100s036c": 0.0
+          },
+          "cur_per_skill": {
+            "s100/isthmus_dfa_s100s036a": 1.0,
+            "s100/nimbus_rot_s100s036b": 1.0,
+            "s100/plume_fee_s100s036c": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 12,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.125,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 1.0,
+            "s100/isthmus_rot_s100s004c": 0.125,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.25,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.125,
+          "early_retention_raw": 0.125,
+          "early_retention_survivor_10": 0.1375,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.0575,
+          "max_cum_rank": 192,
+          "rank_bank_turnover": 3.0,
+          "stage": 36,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_5_45": 0.0,
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0625,
+          "comp_per_item": {
+            "s100/eval_stage_45/tessel_rot_s100s045b->ember_rot_s100s031b": 0.125,
+            "s100/eval_stage_45/tessel_rot_s100s045b->gantry_csv_s100s027b": 0.0,
+            "s100/long_gap_5+45/brisk_fee_s100s005a->quiver_digit_s100s045a": 0.0,
+            "s100/long_gap_5+45/ember_dedupe_s100s005c->rampart_roll_s100s045c": 0.0,
+            "s100/long_gap_5+45/orrin_slug_s100s005b->tessel_rot_s100s045b": 0.0,
+            "s100/long_gap_5+45/quiver_digit_s100s045a->brisk_fee_s100s005a": 0.0,
+            "s100/long_gap_5+45/rampart_roll_s100s045c->ember_dedupe_s100s005c": 0.0,
+            "s100/long_gap_5+45/tessel_rot_s100s045b->orrin_slug_s100s005b": 0.0
+          },
+          "cur_per_skill": {
+            "s100/quiver_digit_s100s045a": 1.0,
+            "s100/rampart_roll_s100s045c": 1.0,
+            "s100/tessel_rot_s100s045b": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 12,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 0.0,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.0,
+          "early_retention_raw": 0.0,
+          "early_retention_survivor_10": 0.0,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.03466,
+          "max_cum_rank": 192,
+          "rank_bank_turnover": 3.75,
+          "stage": 45,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_48/fathom_biz_s100s027a->cinder_fee_s100s048a": 0.0,
+            "s100/eval_stage_48/obelisk_fee_s100s032c->cinder_fee_s100s048a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/cinder_fee_s100s048a": 1.0,
+            "s100/isthmus_dfa_s100s048c": 1.0,
+            "s100/jetty_bucket_s100s048b": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 12,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 0.0,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.0,
+          "early_retention_raw": 0.0,
+          "early_retention_survivor_10": 0.0,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.13274,
+          "max_cum_rank": 192,
+          "parity_probe_tokens": 202.0,
+          "rank_bank_turnover": 4.0,
+          "restore_base_exact": 1.0,
+          "stage": 48,
+          "swap_ms": 13.587,
+          "w_serve_swap_ms": 13.587,
+          "w_serve_vs_ckpt_argmax_agree": 1.0,
+          "w_serve_vs_ckpt_kl": 0.001343,
+          "w_serve_vs_ckpt_max_abs": 2.7012
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_60/obelisk_fee_s100s060b->brisk_fee_s100s059a": 0.0,
+            "s100/eval_stage_60/obelisk_flags_s100s060c->nimbus_bucket_s100s022b": 0.0
+          },
+          "cur_per_skill": {
+            "s100/kestrel_dfa_s100s060a": 1.0,
+            "s100/ledgr_hash_s100s007a_v2": 1.0,
+            "s100/obelisk_fee_s100s060b": 1.0,
+            "s100/obelisk_flags_s100s060c": 1.0,
+            "s100/parapet_digit_s100s026a_v2": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 12,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.125,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 0.0,
+            "s100/jetty_slug_s100s003a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.0104,
+          "early_retention_raw": 0.0104,
+          "early_retention_survivor_10": 0.0125,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.09566,
+          "max_cum_rank": 192,
+          "rank_bank_turnover": 5.0,
+          "stage": 60,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_72/halyard_rot_s100s072b->ember_rot_s100s052b": 0.0,
+            "s100/eval_stage_72/halyard_rot_s100s072b->kestrel_dfa_s100s060a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/ember_hash_s100s072c": 1.0,
+            "s100/halyard_rot_s100s072b": 1.0,
+            "s100/kestrel_flags_s100s072a": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 12,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/isthmus_rot_s100s004c": 0.0,
+            "s100/jetty_slug_s100s003a": 0.125,
+            "s100/orrin_slug_s100s005b": 0.125,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.0208,
+          "early_retention_raw": 0.0208,
+          "early_retention_survivor_10": 0.0125,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.06381,
+          "max_cum_rank": 192,
+          "parity_probe_tokens": 174.0,
+          "rank_bank_turnover": 6.0,
+          "restore_base_exact": 1.0,
+          "stage": 72,
+          "swap_ms": 10.62,
+          "w_serve_swap_ms": 10.62,
+          "w_serve_vs_ckpt_argmax_agree": 1.0,
+          "w_serve_vs_ckpt_kl": 0.001917,
+          "w_serve_vs_ckpt_max_abs": 3.1875
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_85/nimbus_bucket_s100s085a->isthmus_dfa_s100s075b": 0.0,
+            "s100/eval_stage_85/rampart_biz_s100s011a->nimbus_digit_s100s085c": 0.0
+          },
+          "cur_per_skill": {
+            "s100/isthmus_rot_s100s004c_v2": 1.0,
+            "s100/jetty_slug_s100s003a_v2": 1.0,
+            "s100/nimbus_bucket_s100s085a": 0.0,
+            "s100/nimbus_digit_s100s085c": 1.0,
+            "s100/plume_hash_s100s085b": 1.0
+          },
+          "current_acc": 0.8,
+          "current_acc_raw": 0.8,
+          "early_active_n": 10,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 1.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 1.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 1.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.3,
+          "early_retention_raw": 0.3,
+          "early_retention_survivor_10": 0.3,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.09121,
+          "max_cum_rank": 192,
+          "rank_bank_turnover": 7.083,
+          "stage": 85,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_5_90": 0.0,
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0625,
+          "comp_per_item": {
+            "s100/eval_stage_90/kestrel_rot_s100s090b->marrow_dfa_s100s009a": 0.125,
+            "s100/eval_stage_90/ledgr_rot_s100s041a->kestrel_rot_s100s090b": 0.0,
+            "s100/long_gap_5+90/brisk_fee_s100s005a->quiver_digit_s100s090a": 0.0,
+            "s100/long_gap_5+90/dovetail_roll_s100s090c->ember_dedupe_s100s005c": 0.0,
+            "s100/long_gap_5+90/ember_dedupe_s100s005c->dovetail_roll_s100s090c": 0.0,
+            "s100/long_gap_5+90/kestrel_rot_s100s090b->orrin_slug_s100s005b": 0.0,
+            "s100/long_gap_5+90/orrin_slug_s100s005b->kestrel_rot_s100s090b": 0.0,
+            "s100/long_gap_5+90/quiver_digit_s100s090a->brisk_fee_s100s005a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/dovetail_roll_s100s090c": 1.0,
+            "s100/kestrel_rot_s100s090b": 1.0,
+            "s100/quiver_digit_s100s090a": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 10,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.0,
+            "s100/brisk_biz_s100s003b": 1.0,
+            "s100/brisk_fee_s100s005a": 0.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 0.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.0,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.1,
+          "early_retention_raw": 0.1,
+          "early_retention_survivor_10": 0.1,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.02804,
+          "max_cum_rank": 192,
+          "rank_bank_turnover": 7.5,
+          "stage": 90,
+          "swap_ms": 0.0
+        },
+        {
+          "comp_callthrough_rate": 0.0,
+          "comp_ordinary_clean": 0.0,
+          "comp_per_item": {
+            "s100/eval_stage_100/cinder_rot_s100s006b->halyard_csv_s100s100a": 0.0,
+            "s100/eval_stage_100/obelisk_slug_s100s057a->halyard_csv_s100s100a": 0.0
+          },
+          "cur_per_skill": {
+            "s100/halyard_csv_s100s100a": 1.0,
+            "s100/ledgr_flags_s100s100b": 1.0,
+            "s100/plume_biz_s100s100c": 1.0
+          },
+          "current_acc": 1.0,
+          "current_acc_raw": 1.0,
+          "early_active_n": 10,
+          "early_per_skill": {
+            "s100/brisk_biz_s100s002b": 0.5,
+            "s100/brisk_biz_s100s003b": 0.0,
+            "s100/brisk_fee_s100s005a": 1.0,
+            "s100/cinder_backoff_s100s003c": 0.0,
+            "s100/ember_dedupe_s100s005c": 1.0,
+            "s100/fathom_flags_s100s001a": 0.0,
+            "s100/orrin_slug_s100s005b": 0.125,
+            "s100/plume_flags_s100s004b": 0.0,
+            "s100/rampart_biz_s100s001c": 0.0,
+            "s100/rampart_rot_s100s002c": 0.0
+          },
+          "early_retention": 0.2625,
+          "early_retention_raw": 0.2625,
+          "early_retention_survivor_10": 0.2625,
+          "early_survivor_n": 10,
+          "eval_mode": "ckpt",
+          "loss": 0.09772,
+          "max_cum_rank": 192,
+          "parity_probe_tokens": 178.0,
+          "rank_bank_turnover": 8.333,
+          "restore_base_exact": 1.0,
+          "stage": 100,
+          "swap_ms": 10.177,
+          "w_serve_swap_ms": 10.177,
+          "w_serve_vs_ckpt_argmax_agree": 0.9944,
+          "w_serve_vs_ckpt_kl": 0.000131,
+          "w_serve_vs_ckpt_max_abs": 3.6016
+        }
+      ],
+      "final_rank_bank_turnover": 8.333,
+      "frozen_audit_coverage": {
+        "audited_frozen_params": 54109041792,
+        "audited_params_B": 54.109042,
+        "total_params": 55539231872,
+        "total_params_B": 55.539232,
+        "trainable_lora_params": 21166080,
+        "unaudited_params": 0,
+        "wrapped_base_params": 1409024000
+      },
+      "frozen_audit_unaudited_params": 0,
+      "frozen_moe_tensors_checked": 662,
+      "frozen_moe_tensors_mutated": 0,
+      "learnability_above_floor": true,
+      "mean_swap_ms": 47.356,
+      "midrun_frozen_audits": [
+        {
+          "checked": 662,
+          "mutated": 0,
+          "stage": 48
+        }
+      ],
+      "n_stages": 100,
+      "n_wrapped_bf16": 310,
+      "retraction_events": [
+        {
+          "collateral_readmitted_ids": [
+            "s100/brisk_biz_s100s002b",
+            "s100/isthmus_rot_s100s004c",
+            "s100/plume_flags_s100s004b",
+            "s100/rampart_rot_s100s002c"
+          ],
+          "min_anchor_exact": 1.0,
+          "min_exact": 1.0,
+          "mode": "rebuild",
+          "retracted_skill_ids": [
+            "s100/orrin_roll_s100s002a",
+            "s100/rampart_fee_s100s004a"
+          ],
+          "revoked_stages": [
+            2,
+            4
+          ],
+          "stage": 12
+        },
+        {
+          "collateral_readmitted_ids": [
+            "s100/fathom_biz_s100s027a",
+            "s100/fathom_flags_s100s001a",
+            "s100/gantry_csv_s100s027b",
+            "s100/rampart_biz_s100s001c"
+          ],
+          "min_anchor_exact": 0.0,
+          "min_exact": 0.0,
+          "mode": "rebuild",
+          "retracted_skill_ids": [
+            "s100/ledgr_csv_s100s001b",
+            "s100/nimbus_hash_s100s027c"
+          ],
+          "revoked_stages": [
+            1,
+            27
+          ],
+          "stage": 30
+        },
+        {
+          "collateral_readmitted_ids": [
+            "s100/brisk_flags_s100s026c",
+            "s100/marrow_backoff_s100s007b",
+            "s100/quarry_dedupe_s100s007c",
+            "s100/sextant_roll_s100s026b"
+          ],
+          "min_anchor_exact": 0.0,
+          "min_exact": 0.0,
+          "mode": "rebuild",
+          "retracted_skill_ids": [
+            "s100/ledgr_hash_s100s007a",
+            "s100/parapet_digit_s100s026a"
+          ],
+          "revoked_stages": [
+            7,
+            26
+          ],
+          "stage": 60
+        },
+        {
+          "collateral_readmitted_ids": [
+            "s100/brisk_biz_s100s003b",
+            "s100/cinder_backoff_s100s003c",
+            "s100/plume_flags_s100s004b"
+          ],
+          "min_anchor_exact": 0.0,
+          "min_exact": 0.0,
+          "mode": "rebuild",
+          "retracted_skill_ids": [
+            "s100/isthmus_rot_s100s004c",
+            "s100/jetty_slug_s100s003a"
+          ],
+          "revoked_stages": [
+            3,
+            4
+          ],
+          "stage": 85
+        }
+      ],
+      "seed": 42,
+      "stage1_current_acc": 1.0,
+      "stage5_plus_45_comp": 0.0,
+      "stage5_plus_90_comp": 0.0,
+      "stream_sha256": "f8691f5c624a52ae204c3c2331944336c556dd45c45e6804a58cfc6799fa051a",
+      "wall_seconds": 8514.19,
+      "worst_checkpoint": {
+        "comp_5_45": 0.0,
+        "comp_callthrough_rate": 0.0,
+        "comp_ordinary_clean": 0.0625,
+        "comp_per_item": {
+          "s100/eval_stage_45/tessel_rot_s100s045b->ember_rot_s100s031b": 0.125,
+          "s100/eval_stage_45/tessel_rot_s100s045b->gantry_csv_s100s027b": 0.0,
+          "s100/long_gap_5+45/brisk_fee_s100s005a->quiver_digit_s100s045a": 0.0,
+          "s100/long_gap_5+45/ember_dedupe_s100s005c->rampart_roll_s100s045c": 0.0,
+          "s100/long_gap_5+45/orrin_slug_s100s005b->tessel_rot_s100s045b": 0.0,
+          "s100/long_gap_5+45/quiver_digit_s100s045a->brisk_fee_s100s005a": 0.0,
+          "s100/long_gap_5+45/rampart_roll_s100s045c->ember_dedupe_s100s005c": 0.0,
+          "s100/long_gap_5+45/tessel_rot_s100s045b->orrin_slug_s100s005b": 0.0
+        },
+        "cur_per_skill": {
+          "s100/quiver_digit_s100s045a": 1.0,
+          "s100/rampart_roll_s100s045c": 1.0,
+          "s100/tessel_rot_s100s045b": 1.0
+        },
+        "current_acc": 1.0,
+        "current_acc_raw": 1.0,
+        "early_active_n": 12,
+        "early_per_skill": {
+          "s100/brisk_biz_s100s002b": 0.0,
+          "s100/brisk_biz_s100s003b": 0.0,
+          "s100/brisk_fee_s100s005a": 0.0,
+          "s100/cinder_backoff_s100s003c": 0.0,
+          "s100/ember_dedupe_s100s005c": 0.0,
+          "s100/fathom_flags_s100s001a": 0.0,
+          "s100/isthmus_rot_s100s004c": 0.0,
+          "s100/jetty_slug_s100s003a": 0.0,
+          "s100/orrin_slug_s100s005b": 0.0,
+          "s100/plume_flags_s100s004b": 0.0,
+          "s100/rampart_biz_s100s001c": 0.0,
+          "s100/rampart_rot_s100s002c": 0.0
+        },
+        "early_retention": 0.0,
+        "early_retention_raw": 0.0,
+        "early_retention_survivor_10": 0.0,
+        "early_survivor_n": 10,
+        "eval_mode": "ckpt",
+        "loss": 0.03466,
+        "max_cum_rank": 192,
+        "rank_bank_turnover": 3.75,
+        "stage": 45,
+        "swap_ms": 0.0
+      }
+    },
+    "scoring_filter": {
+      "excluded_composition_ids": [
+        "s100/eval_stage_24/isthmus_dedupe_s100s020a->sextant_roll_s100s024c",
+        "s100/eval_stage_48/fathom_biz_s100s027a->cinder_fee_s100s048a",
+        "s100/eval_stage_48/obelisk_fee_s100s032c->cinder_fee_s100s048a",
+        "s100/eval_stage_85/rampart_biz_s100s011a->nimbus_digit_s100s085c"
+      ],
+      "excluded_skill_ids": [
+        "s100/cinder_fee_s100s048a",
+        "s100/isthmus_dedupe_s100s020a",
+        "s100/obelisk_fee_s100s032c",
+        "s100/plume_biz_s100s073a",
+        "s100/rampart_biz_s100s011a",
+        "s100/rampart_fee_s100s004a_v2",
+        "s100/vaultkit_fee_s100s092b"
+      ],
+      "long_gap_control_overlaps": 0,
+      "n_clean_compositions": 32,
+      "n_excluded_compositions": 4,
+      "policy": "scoring_only_preserve_stream_and_filter_dependent_compositions",
+      "preserved_stream_replacements": [
+        "s100/rampart_fee_s100s004a_v2"
+      ]
+    }
+  }
+}

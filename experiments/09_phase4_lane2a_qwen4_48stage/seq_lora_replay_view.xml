@@ -1,0 +1,16 @@
+<signal name="early_retention" label="Early-skill retention" digits="1" scale="100" unit="%" better="higher" />
+<signal name="current_acc" label="Current-stage accuracy" digits="1" scale="100" unit="%" better="higher" />
+<signal name="loss" label="Last-step train loss" digits="4" better="lower" />
+<signal name="peak_vram_gib" label="Peak VRAM" digits="1" unit="GiB" better="lower" />
+<signal name="rank_bank_turnover" label="Rank-bank turnover" digits="2" />
+<signal name="replay_batch_count" label="Replay batches per stage" digits="0" />
+<signal name="w_serve_vs_ckpt_kl" label="W_serve vs ckpt KL" digits="5" better="lower" />
+<signal name="w_serve_vs_ckpt_argmax_agree" label="W_serve/ckpt argmax agreement" digits="2" scale="100" unit="%" better="higher" />
+<view headline="early_retention current_acc">
+  <text>S2 replay-matched Seq-LoRA, seed 42. The only treatment added to no-replay Seq-LoRA is replay_k=1; anchor/ckpt KL and VBM refresh are disabled. Accuracy uses fp32-bank ckpt; W_serve parity is separate. Replay source stages are recorded in the result payload.</text>
+  <chart y="early_retention current_acc" ghost="false" />
+  <chart y="loss" ghost="false" />
+  <chart y="replay_batch_count" ghost="false" />
+  <chart y="w_serve_vs_ckpt_kl" ghost="false" />
+  <stats of="early_retention current_acc replay_batch_count w_serve_vs_ckpt_kl w_serve_vs_ckpt_argmax_agree peak_vram_gib rank_bank_turnover" vs="final" />
+</view>

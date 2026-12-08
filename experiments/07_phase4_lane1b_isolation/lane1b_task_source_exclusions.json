@@ -1,0 +1,2185 @@
+{
+  "entries": [
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.BornDataMatrix",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/BornDataMatrix.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.BornForward",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/BornForward.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.RadialGramSchmidt",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/RadialGramSchmidt.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.Reconstruction",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/Reconstruction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.Regularization",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/Regularization.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.05977.Papers.arxiv_2606_05977.SamplingExamples",
+      "path": "arxiv/2606.05977/Papers/arxiv_2606_05977/SamplingExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.07153.Papers.arxiv_2606_07153.NoHarm",
+      "path": "arxiv/2606.07153/Papers/arxiv_2606_07153/NoHarm.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.07153.Papers.arxiv_2606_07153.Optimization",
+      "path": "arxiv/2606.07153/Papers/arxiv_2606_07153/Optimization.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.07153.Papers.arxiv_2606_07153.Residuals",
+      "path": "arxiv/2606.07153/Papers/arxiv_2606_07153/Residuals.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.07153.Papers.arxiv_2606_07153.StochasticResiduals",
+      "path": "arxiv/2606.07153/Papers/arxiv_2606_07153/StochasticResiduals.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.09465.Papers.arxiv_2606_09465.BanachFinsler",
+      "path": "arxiv/2606.09465/Papers/arxiv_2606_09465/BanachFinsler.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.09465.Papers.arxiv_2606_09465.EuclideanPCG",
+      "path": "arxiv/2606.09465/Papers/arxiv_2606_09465/EuclideanPCG.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.09465.Papers.arxiv_2606_09465.MetricFreeLineSearch",
+      "path": "arxiv/2606.09465/Papers/arxiv_2606_09465/MetricFreeLineSearch.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.09465.Papers.arxiv_2606_09465.MetricFreeRiemannian",
+      "path": "arxiv/2606.09465/Papers/arxiv_2606_09465/MetricFreeRiemannian.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.09465.Papers.arxiv_2606_09465.SphereModel",
+      "path": "arxiv/2606.09465/Papers/arxiv_2606_09465/SphereModel.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12194.Papers.arxiv_2606_12194.CapSets",
+      "path": "arxiv/2606.12194/Papers/arxiv_2606_12194/CapSets.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12194.Papers.arxiv_2606_12194.GenusOne",
+      "path": "arxiv/2606.12194/Papers/arxiv_2606_12194/GenusOne.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.AlphaConnected",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/AlphaConnected.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.BinaryTreeEnds",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/BinaryTreeEnds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Defs",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.MountainRange",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/MountainRange.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.PrimesAndAsymptoticDim",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/PrimesAndAsymptoticDim.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section2Examples",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section2Examples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section2Extras",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section2Extras.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section5Examples",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Examples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section5Fans",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Fans.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section5FansSurj",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5FansSurj.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section5Product",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Product.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Section5Rays",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Rays.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.SparseEnds",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/SparseEnds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.SparseSpaces",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/SparseSpaces.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.Tryposity",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/Tryposity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.TryposityExamples",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/TryposityExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.12202.Papers.arxiv_2606_12202.TryposityGeneral",
+      "path": "arxiv/2606.12202/Papers/arxiv_2606_12202/TryposityGeneral.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.Augmentation",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/Augmentation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.CircuitSynthesis",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/CircuitSynthesis.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.GraphGrowth",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/GraphGrowth.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.Lightcone",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/Lightcone.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.LocalAlgebra",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/LocalAlgebra.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.QAOA",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/QAOA.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.Sharpness",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/Sharpness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.Symmetry",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/Symmetry.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.14447.Papers.arxiv_2606_14447.VariationalMonotonicity",
+      "path": "arxiv/2606.14447/Papers/arxiv_2606_14447/VariationalMonotonicity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.21593.Papers.arxiv_2606_21593.Defs",
+      "path": "arxiv/2606.21593/Papers/arxiv_2606_21593/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.21593.Papers.arxiv_2606_21593.FiniteMI",
+      "path": "arxiv/2606.21593/Papers/arxiv_2606_21593/FiniteMI.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.21593.Papers.arxiv_2606_21593.NeuralCollapseAndToyModel",
+      "path": "arxiv/2606.21593/Papers/arxiv_2606_21593/NeuralCollapseAndToyModel.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.21593.Papers.arxiv_2606_21593.VariationalAndDoE",
+      "path": "arxiv/2606.21593/Papers/arxiv_2606_21593/VariationalAndDoE.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.BezierConvolution",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/BezierConvolution.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.BezierCurve",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/BezierCurve.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.BezierDistribution",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/BezierDistribution.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.IsotonicProjection",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/IsotonicProjection.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.MaximumLikelihoodRelativeSmooth",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/MaximumLikelihoodRelativeSmooth.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.MonotoneApproximation",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/MonotoneApproximation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.MonotoneApproximationWitness",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/MonotoneApproximationWitness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.PrimalGradientMle",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/PrimalGradientMle.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.ProjectedGradientConvergence",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/ProjectedGradientConvergence.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.ProjectedGradientFitting",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/ProjectedGradientFitting.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.23841.Papers.arxiv_2606_23841.ReliableShortestPath",
+      "path": "arxiv/2606.23841/Papers/arxiv_2606_23841/ReliableShortestPath.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.Defs",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.DimensionComparison",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/DimensionComparison.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GeneralLineAndBundle",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GeneralLineAndBundle.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GeneralPlaneProjections",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GeneralPlaneProjections.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GeneralPlaneSublevel",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GeneralPlaneSublevel.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GrassmannianBundle",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianBundle.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GrassmannianBundleEquiv",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianBundleEquiv.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.GrassmannianLemmas",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianLemmas.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.HomogeneousProjections",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/HomogeneousProjections.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.HomogeneousSharpness",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/HomogeneousSharpness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.ParabolicFrostman",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/ParabolicFrostman.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.ParabolicPotentials",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/ParabolicPotentials.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.PlanarDyadicSummation",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarDyadicSummation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.PlanarFourierReduction",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarFourierReduction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.PlanarParabolicProjections",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarParabolicProjections.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.PlanarSurfaceBounds",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarSurfaceBounds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.PlanarSurfaceCoords",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarSurfaceCoords.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.QuarticFourierIntegrals",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/QuarticFourierIntegrals.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.QuarticFourierKernel",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/QuarticFourierKernel.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.27191.Papers.arxiv_2606_27191.SubspaceDimension",
+      "path": "arxiv/2606.27191/Papers/arxiv_2606_27191/SubspaceDimension.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.Defs",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.LCAlgorithm",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/LCAlgorithm.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.LastCandidate",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/LastCandidate.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.PLCAlgorithm",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/PLCAlgorithm.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.SuffixientCharacterization",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/SuffixientCharacterization.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31034.Papers.arxiv_2606_31034.Witnesses",
+      "path": "arxiv/2606.31034/Papers/arxiv_2606_31034/Witnesses.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.Birelational",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/Birelational.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.Bisimulation",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/Bisimulation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.Defs",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.FilterProduct",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/FilterProduct.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.Saturation",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/Saturation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.StandardTranslation",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/StandardTranslation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.UltrafilterStage",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/UltrafilterStage.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2606.31879.Papers.arxiv_2606_31879.VanBenthem",
+      "path": "arxiv/2606.31879/Papers/arxiv_2606_31879/VanBenthem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00040.Papers.arxiv_2607_00040.GradientVariance",
+      "path": "arxiv/2607.00040/Papers/arxiv_2607_00040/GradientVariance.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00040.Papers.arxiv_2607_00040.GroverRotation",
+      "path": "arxiv/2607.00040/Papers/arxiv_2607_00040/GroverRotation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00040.Papers.arxiv_2607_00040.MonteCarlo",
+      "path": "arxiv/2607.00040/Papers/arxiv_2607_00040/MonteCarlo.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00040.Papers.arxiv_2607_00040.QAEConcentration",
+      "path": "arxiv/2607.00040/Papers/arxiv_2607_00040/QAEConcentration.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.Basic",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/Basic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.EmpiricalMeasure",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/EmpiricalMeasure.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.EmpiricalRieszMeasure",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/EmpiricalRieszMeasure.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.ExitTime",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/ExitTime.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.MainAssembly",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/MainAssembly.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.MainTheorem",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/MainTheorem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.NovikovYakovenkoMultiplicity",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/NovikovYakovenkoMultiplicity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.ParamNondegeneracy",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/ParamNondegeneracy.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.SingularAndErgodic",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/SingularAndErgodic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.ThreeWaves",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/ThreeWaves.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.ThreeWavesApplication",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/ThreeWavesApplication.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.00091.Papers.arxiv_2607_00091.ThreeWavesFlow",
+      "path": "arxiv/2607.00091/Papers/arxiv_2607_00091/ThreeWavesFlow.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.AsymmetryTests",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/AsymmetryTests.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.BenfordBandwidth",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/BenfordBandwidth.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.BenfordDistribution",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/BenfordDistribution.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.EmpiricalApplications",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/EmpiricalApplications.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.Errata",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/Errata.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.13564.Papers.arxiv_2607_13564.HierarchicalModels",
+      "path": "arxiv/2607.13564/Papers/arxiv_2607_13564/HierarchicalModels.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22018.Papers.arxiv_2607_22018.RoughClosure",
+      "path": "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughClosure.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22018.Papers.arxiv_2607_22018.RoughCompactness",
+      "path": "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughCompactness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22018.Papers.arxiv_2607_22018.RoughContinuity",
+      "path": "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughContinuity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22018.Papers.arxiv_2607_22018.RoughTopology",
+      "path": "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughTopology.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22627.Papers.arxiv_2607_22627.HeavyBallQVI",
+      "path": "arxiv/2607.22627/Papers/arxiv_2607_22627/HeavyBallQVI.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22627.Papers.arxiv_2607_22627.LinearFunctionApprox",
+      "path": "arxiv/2607.22627/Papers/arxiv_2607_22627/LinearFunctionApprox.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22627.Papers.arxiv_2607_22627.MdpSetup",
+      "path": "arxiv/2607.22627/Papers/arxiv_2607_22627/MdpSetup.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.22627.Papers.arxiv_2607_22627.StandardQVI",
+      "path": "arxiv/2607.22627/Papers/arxiv_2607_22627/StandardQVI.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.Auxiliary",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/Auxiliary.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.Defs",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.LowerBound",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/LowerBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.MainResults",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/MainResults.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.SmallRationalCase",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/SmallRationalCase.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.TotientIncrements",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/TotientIncrements.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.23302.Papers.arxiv_2607_23302.UpperBound",
+      "path": "arxiv/2607.23302/Papers/arxiv_2607_23302/UpperBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27057.Papers.arxiv_2607_27057.BinaryReduction",
+      "path": "arxiv/2607.27057/Papers/arxiv_2607_27057/BinaryReduction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27057.Papers.arxiv_2607_27057.Defs",
+      "path": "arxiv/2607.27057/Papers/arxiv_2607_27057/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27057.Papers.arxiv_2607_27057.Examples",
+      "path": "arxiv/2607.27057/Papers/arxiv_2607_27057/Examples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27057.Papers.arxiv_2607_27057.UnaryReduction",
+      "path": "arxiv/2607.27057/Papers/arxiv_2607_27057/UnaryReduction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27057.Papers.arxiv_2607_27057.UnarySliceCases",
+      "path": "arxiv/2607.27057/Papers/arxiv_2607_27057/UnarySliceCases.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.CRTConstruction",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/CRTConstruction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.CarryAutomaton",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/CarryAutomaton.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.DigitGadget",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/DigitGadget.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.IntegerLifting",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/IntegerLifting.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.MainTheorem",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/MainTheorem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2607.27199.Papers.arxiv_2607_27199.OuterBasis",
+      "path": "arxiv/2607.27199/Papers/arxiv_2607_27199/OuterBasis.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.BasicMomentProblem",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/BasicMomentProblem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.BasicPolySpace",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/BasicPolySpace.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.Errata",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/Errata.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.GeneralMoments",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/GeneralMoments.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.PolySpacesHermitian",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/PolySpacesHermitian.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.PreorderingMoments",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/PreorderingMoments.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.QuatChoquet",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/QuatChoquet.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00188.Papers.arxiv_2608_00188.QuatPrelims",
+      "path": "arxiv/2608.00188/Papers/arxiv_2608_00188/QuatPrelims.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.CodeDistance",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/CodeDistance.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.DecoderInheritance",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/DecoderInheritance.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.Defs",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.DualDistance",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/DualDistance.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.LatticeEquivalence",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/LatticeEquivalence.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.MinkowskiBound",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/MinkowskiBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.00601.Papers.arxiv_2608_00601.SymplecticIntegrality",
+      "path": "arxiv/2608.00601/Papers/arxiv_2608_00601/SymplecticIntegrality.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.AdaptiveRobustness",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.AdaptiveRobustnessCPRF",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessCPRF.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.AdaptiveRobustnessCPRFPPT",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessCPRFPPT.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.AdaptiveRobustnessFlip",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessFlip.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.AdaptiveRobustnessTarget",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessTarget.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CPRFHybrid",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CPRFHybrid.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Consistency",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Consistency.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Construction",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Construction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleCPRF",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleCPRF.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleCPRFBase",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleCPRFBase.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleCPRFHit",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleCPRFHit.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleRobustness",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleRobustness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleRobustnessBase",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleRobustnessBase.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.CounterexampleRobustnessPRC",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleRobustnessPRC.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.EnvHop3",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/EnvHop3.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.EnvHop3PPT",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/EnvHop3PPT.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.EnvHybrids",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/EnvHybrids.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Hamming",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Hamming.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Main",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Main.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Primitives",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Primitives.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Soundness",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Soundness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Undetectability",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Undetectability.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Watermarking",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Watermarking.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.03174.Papers.arxiv_2608_03174.Witnesses",
+      "path": "arxiv/2608.03174/Papers/arxiv_2608_03174/Witnesses.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.04781.Papers.arxiv_2608_04781.CharacteristicSlice",
+      "path": "arxiv/2608.04781/Papers/arxiv_2608_04781/CharacteristicSlice.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.04781.Papers.arxiv_2608_04781.ChordCriterion",
+      "path": "arxiv/2608.04781/Papers/arxiv_2608_04781/ChordCriterion.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.04781.Papers.arxiv_2608_04781.NumericalCertificates",
+      "path": "arxiv/2608.04781/Papers/arxiv_2608_04781/NumericalCertificates.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.04781.Papers.arxiv_2608_04781.ValidationBenchmarks",
+      "path": "arxiv/2608.04781/Papers/arxiv_2608_04781/ValidationBenchmarks.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.04781.Papers.arxiv_2608_04781.VariationalModel",
+      "path": "arxiv/2608.04781/Papers/arxiv_2608_04781/VariationalModel.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.07479.Papers.arxiv_2608_07479.InformationGap",
+      "path": "arxiv/2608.07479/Papers/arxiv_2608_07479/InformationGap.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.07479.Papers.arxiv_2608_07479.LogScoreOrthogonality",
+      "path": "arxiv/2608.07479/Papers/arxiv_2608_07479/LogScoreOrthogonality.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.07479.Papers.arxiv_2608_07479.SplitConformal",
+      "path": "arxiv/2608.07479/Papers/arxiv_2608_07479/SplitConformal.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.Bounds",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/Bounds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.Defs",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.Krawtchouk",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/Krawtchouk.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.LPPolynomial",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/LPPolynomial.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.LocalKL",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/LocalKL.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.PartitionBridge",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/PartitionBridge.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.SLWeightEnumerators",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/SLWeightEnumerators.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.UnitaryEnumerators",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/UnitaryEnumerators.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.10922.Papers.arxiv_2608_10922.Witness",
+      "path": "arxiv/2608.10922/Papers/arxiv_2608_10922/Witness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.12643.Papers.arxiv_2608_12643.CenterAndQuotients",
+      "path": "arxiv/2608.12643/Papers/arxiv_2608_12643/CenterAndQuotients.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.12643.Papers.arxiv_2608_12643.Defs",
+      "path": "arxiv/2608.12643/Papers/arxiv_2608_12643/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.12643.Papers.arxiv_2608_12643.DimFiveGeneration",
+      "path": "arxiv/2608.12643/Papers/arxiv_2608_12643/DimFiveGeneration.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.12643.Papers.arxiv_2608_12643.MazurovAndMinimality",
+      "path": "arxiv/2608.12643/Papers/arxiv_2608_12643/MazurovAndMinimality.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.12643.Papers.arxiv_2608_12643.SmallDimGeneration",
+      "path": "arxiv/2608.12643/Papers/arxiv_2608_12643/SmallDimGeneration.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.15192.Papers.arxiv_2608_15192.Complexity",
+      "path": "arxiv/2608.15192/Papers/arxiv_2608_15192/Complexity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.15192.Papers.arxiv_2608_15192.ExamplesAndTables",
+      "path": "arxiv/2608.15192/Papers/arxiv_2608_15192/ExamplesAndTables.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.15192.Papers.arxiv_2608_15192.Preliminaries",
+      "path": "arxiv/2608.15192/Papers/arxiv_2608_15192/Preliminaries.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.15192.Papers.arxiv_2608_15192.WedgeFormula",
+      "path": "arxiv/2608.15192/Papers/arxiv_2608_15192/WedgeFormula.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.ConeAlgebra",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/ConeAlgebra.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.ConeBarrier",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/ConeBarrier.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.Defs",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.DirectFirstTerm",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectFirstTerm.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.DirectTail",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectTail.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.DirectTailBounds",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectTailBounds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.DirectTailPoly",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectTailPoly.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.EllipticConcavity",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/EllipticConcavity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.EllipticRatio",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/EllipticRatio.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.IntervalCert",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/IntervalCert.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.JacobiOrbit",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/JacobiOrbit.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.LocalCertificate",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/LocalCertificate.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.LocalCertificateCoeffs",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/LocalCertificateCoeffs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.PostBarrier",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/PostBarrier.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.ProofOne",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/ProofOne.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.ProofTwo",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/ProofTwo.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.ThetaElliptic",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/ThetaElliptic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.19160.Papers.arxiv_2608_19160.Umbrella",
+      "path": "arxiv/2608.19160/Papers/arxiv_2608_19160/Umbrella.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.23431.Papers.arxiv_2608_23431.Defs",
+      "path": "arxiv/2608.23431/Papers/arxiv_2608_23431/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.23431.Papers.arxiv_2608_23431.MainTheorem",
+      "path": "arxiv/2608.23431/Papers/arxiv_2608_23431/MainTheorem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.23431.Papers.arxiv_2608_23431.MakhlinComparison",
+      "path": "arxiv/2608.23431/Papers/arxiv_2608_23431/MakhlinComparison.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.23431.Papers.arxiv_2608_23431.SemigroupAndGenerators",
+      "path": "arxiv/2608.23431/Papers/arxiv_2608_23431/SemigroupAndGenerators.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.23431.Papers.arxiv_2608_23431.SimilarityAndExample",
+      "path": "arxiv/2608.23431/Papers/arxiv_2608_23431/SimilarityAndExample.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.30365.Papers.arxiv_2608_30365.Continuity",
+      "path": "arxiv/2608.30365/Papers/arxiv_2608_30365/Continuity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.30365.Papers.arxiv_2608_30365.Defs",
+      "path": "arxiv/2608.30365/Papers/arxiv_2608_30365/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2608.30365.Papers.arxiv_2608_30365.Examples",
+      "path": "arxiv/2608.30365/Papers/arxiv_2608_30365/Examples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.02862.Papers.arxiv_2609_02862.CdaWellPosedness",
+      "path": "arxiv/2609.02862/Papers/arxiv_2609_02862/CdaWellPosedness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.02862.Papers.arxiv_2609_02862.Framework",
+      "path": "arxiv/2609.02862/Papers/arxiv_2609_02862/Framework.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.02862.Papers.arxiv_2609_02862.ParameterRecovery",
+      "path": "arxiv/2609.02862/Papers/arxiv_2609_02862/ParameterRecovery.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.02862.Papers.arxiv_2609_02862.PicardNewtonSolver",
+      "path": "arxiv/2609.02862/Papers/arxiv_2609_02862/PicardNewtonSolver.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.05286.Papers.arxiv_2609_05286.BayesRiskSufficiency",
+      "path": "arxiv/2609.05286/Papers/arxiv_2609_05286/BayesRiskSufficiency.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.05286.Papers.arxiv_2609_05286.InformationLowerBound",
+      "path": "arxiv/2609.05286/Papers/arxiv_2609_05286/InformationLowerBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.05286.Papers.arxiv_2609_05286.LinearSamplePrice",
+      "path": "arxiv/2609.05286/Papers/arxiv_2609_05286/LinearSamplePrice.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.05286.Papers.arxiv_2609_05286.ProductProcedure",
+      "path": "arxiv/2609.05286/Papers/arxiv_2609_05286/ProductProcedure.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.05286.Papers.arxiv_2609_05286.SequentialModels",
+      "path": "arxiv/2609.05286/Papers/arxiv_2609_05286/SequentialModels.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.AlgorithmProperties",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/AlgorithmProperties.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.Defs",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.GlobalConvergence",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/GlobalConvergence.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.QuadratureAndVariants",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/QuadratureAndVariants.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.ReducedObjective",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/ReducedObjective.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.SpectralBounds",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/SpectralBounds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.TangentPredictor",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/TangentPredictor.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.19028.Papers.arxiv_2609_19028.Variational",
+      "path": "arxiv/2609.19028/Papers/arxiv_2609_19028/Variational.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.Basic",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/Basic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.ConvexBalls",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/ConvexBalls.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.LipschitzEpigraphs",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/LipschitzEpigraphs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.PuncturedHalfPlane",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/PuncturedHalfPlane.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.Rectifiability",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/Rectifiability.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.Scope",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/Scope.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.Strictness",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/Strictness.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.22407.Papers.arxiv_2609_22407.VisualErratum",
+      "path": "arxiv/2609.22407/Papers/arxiv_2609_22407/VisualErratum.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.EnvelopingAlgebra",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/EnvelopingAlgebra.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.FreeHomAlgebra",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/FreeHomAlgebra.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.NonUnitalEnveloping",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/NonUnitalEnveloping.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.NonUnitalPBW",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/NonUnitalPBW.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.Preliminaries",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/Preliminaries.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.RegularPBW",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/RegularPBW.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.23522.Papers.arxiv_2609_23522.Untwisting",
+      "path": "arxiv/2609.23522/Papers/arxiv_2609_23522/Untwisting.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Compound",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Compound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Consequences",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Consequences.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Henon",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Henon.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Marker",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Marker.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Permutive",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Permutive.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.24449.Papers.arxiv_2609_24449.Saturated",
+      "path": "arxiv/2609.24449/Papers/arxiv_2609_24449/Saturated.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.Defs",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.Main",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/Main.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.Messages",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/Messages.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.Obstruction",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/Obstruction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.UpperBound",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/UpperBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2609.31811.Papers.arxiv_2609_31811.UpperLocal",
+      "path": "arxiv/2609.31811/Papers/arxiv_2609_31811/UpperLocal.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.Continuation",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/Continuation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.Convergence",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/Convergence.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.Geometry",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/Geometry.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.LayerwiseNetwork",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/LayerwiseNetwork.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.LeastSquares",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/LeastSquares.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.MuonSeparation",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/MuonSeparation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.Selector",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/Selector.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.SparseHistory",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/SparseHistory.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.02199.Papers.arxiv_2610_02199.SpectralScaling",
+      "path": "arxiv/2610.02199/Papers/arxiv_2610_02199/SpectralScaling.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.Certificate",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/Certificate.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.Defs",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.HaltingFamily",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/HaltingFamily.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.LowerBound",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/LowerBound.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.MainTheorem",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/MainTheorem.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.NoncomputableNorm",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/NoncomputableNorm.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.SanovQuotients",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/SanovQuotients.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.05990.Papers.arxiv_2610_05990.SobolevAlg",
+      "path": "arxiv/2610.05990/Papers/arxiv_2610_05990/SobolevAlg.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.DeformationRegimes",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/DeformationRegimes.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.Deformations",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/Deformations.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.Defs",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.InversesAndQuadratics",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/InversesAndQuadratics.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.Multiplication",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/Multiplication.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.Slices",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/Slices.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.12483.Papers.arxiv_2610_12483.SymmetriesAndLie",
+      "path": "arxiv/2610.12483/Papers/arxiv_2610_12483/SymmetriesAndLie.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.CornerSets",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/CornerSets.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.DummyRemoval",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/DummyRemoval.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.MainTheorems",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/MainTheorems.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.ParityRules",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/ParityRules.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.RowExpressions",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/RowExpressions.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.18199.Papers.arxiv_2610_18199.SmallOrderExamples",
+      "path": "arxiv/2610.18199/Papers/arxiv_2610_18199/SmallOrderExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.AppendixExamples",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/AppendixExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.CASSAlgebra",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/CASSAlgebra.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.Defs",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.DeterminantFormula",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/DeterminantFormula.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.ExcisedGraph",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/ExcisedGraph.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.GraphNewton",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/GraphNewton.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.RankBijection",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/RankBijection.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.RecursiveInverse",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/RecursiveInverse.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.SiblingNewton",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/SiblingNewton.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.WorkedExamples",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/WorkedExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.20368.Papers.arxiv_2610_20368.YoungDiagrams",
+      "path": "arxiv/2610.20368/Papers/arxiv_2610_20368/YoungDiagrams.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.BranchingOperator",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/BranchingOperator.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.CubeIntegral",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/CubeIntegral.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.DimensionMonotonicity",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/DimensionMonotonicity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.ErrataCounterexamples",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/ErrataCounterexamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.GreenFunction",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/GreenFunction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.HeavyTailSymbol",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/HeavyTailSymbol.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.HighIntensityAsymptotics",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/HighIntensityAsymptotics.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.NestedWalk",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/NestedWalk.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.27129.Papers.arxiv_2610_27129.StandardLaplacian",
+      "path": "arxiv/2610.27129/Papers/arxiv_2610_27129/StandardLaplacian.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.CharacterSums",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/CharacterSums.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.ConductorBounds",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/ConductorBounds.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.CycleSieve",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/CycleSieve.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.GaloisRing",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/GaloisRing.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.GapAnalysis",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/GapAnalysis.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.MajorantComparison",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/MajorantComparison.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.RatesAndClassification",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/RatesAndClassification.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.28837.Papers.arxiv_2610_28837.SmallSizeExact",
+      "path": "arxiv/2610.28837/Papers/arxiv_2610_28837/SmallSizeExact.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.BallotStats",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/BallotStats.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.BallotStatsExamples",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/BallotStatsExamples.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.ComparingModels",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/ComparingModels.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.Defs",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.Generation",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/Generation.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.IterationDynamics",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/IterationDynamics.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.IterationLimits",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/IterationLimits.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.IterationTwoCand",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/IterationTwoCand.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.LengthTuning",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/LengthTuning.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.LengthTuningBase",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/LengthTuningBase.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.MaxEntropy",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/MaxEntropy.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.ProfileMetrics",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/ProfileMetrics.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.SteadyState",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/SteadyState.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.StoppingWeights",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/StoppingWeights.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.33035.Papers.arxiv_2610_33035.StoppingWeightsBase",
+      "path": "arxiv/2610.33035/Papers/arxiv_2610_33035/StoppingWeightsBase.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.35988.Papers.arxiv_2610_35988.Characterization",
+      "path": "arxiv/2610.35988/Papers/arxiv_2610_35988/Characterization.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.35988.Papers.arxiv_2610_35988.Glivenko",
+      "path": "arxiv/2610.35988/Papers/arxiv_2610_35988/Glivenko.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2610.35988.Papers.arxiv_2610_35988.Operator",
+      "path": "arxiv/2610.35988/Papers/arxiv_2610_35988/Operator.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.BlockReductions",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/BlockReductions.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.CycleAndEar",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/CycleAndEar.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.Defs",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/Defs.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.ForestAndTio",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/ForestAndTio.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.Hereditary",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/Hereditary.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.Necessity",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/Necessity.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.NecessityBranchSubdivision",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/NecessityBranchSubdivision.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.NecessityComplete",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/NecessityComplete.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.NecessitySubdivision",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/NecessitySubdivision.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.PathCycleIso",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/PathCycleIso.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.StructureClass",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/StructureClass.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.11207.Papers.arxiv_2611_11207.Sufficiency",
+      "path": "arxiv/2611.11207/Papers/arxiv_2611_11207/Sufficiency.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.Basic",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/Basic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.BuildingBlockB",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/BuildingBlockB.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.BuildingBlockD",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/BuildingBlockD.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.Consequences",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/Consequences.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.GadgetX",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/GadgetX.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.GadgetXBasic",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/GadgetXBasic.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.LadderGraph",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/LadderGraph.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.PetersenConstruction",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/PetersenConstruction.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    },
+    {
+      "index_module": "arxiv.2611.23018.Papers.arxiv_2611_23018.PetersenMatching",
+      "path": "arxiv/2611.23018/Papers/arxiv_2611_23018/PetersenMatching.lean",
+      "repo": "google-deepmind/formal-papers-2026"
+    }
+  ],
+  "entries_sha256": "f95c99e1f98bce65cbeb03f37b1cce862116bf259bfefe3fa138902e7c992001",
+  "gigalean_sha": "423f3d4973f31aac82f408780025cd1cc148026a",
+  "indexed_entries_by_split": {
+    "eval": 299,
+    "holdout": 73
+  },
+  "paper_dirs_by_split": {
+    "eval": [
+      "arxiv/2606.05977",
+      "arxiv/2606.07153",
+      "arxiv/2606.09465",
+      "arxiv/2606.12202",
+      "arxiv/2606.14447",
+      "arxiv/2606.21593",
+      "arxiv/2606.27191",
+      "arxiv/2606.31034",
+      "arxiv/2606.31879",
+      "arxiv/2607.00091",
+      "arxiv/2607.22018",
+      "arxiv/2607.22627",
+      "arxiv/2607.23302",
+      "arxiv/2607.27057",
+      "arxiv/2607.27199",
+      "arxiv/2608.03174",
+      "arxiv/2608.04781",
+      "arxiv/2608.10922",
+      "arxiv/2608.12643",
+      "arxiv/2608.15192",
+      "arxiv/2608.19160",
+      "arxiv/2608.23431",
+      "arxiv/2608.30365",
+      "arxiv/2609.02862",
+      "arxiv/2609.05286",
+      "arxiv/2609.22407",
+      "arxiv/2609.23522",
+      "arxiv/2609.24449",
+      "arxiv/2609.31811",
+      "arxiv/2610.02199",
+      "arxiv/2610.05990",
+      "arxiv/2610.12483",
+      "arxiv/2610.18199",
+      "arxiv/2610.20368",
+      "arxiv/2610.27129",
+      "arxiv/2610.28837",
+      "arxiv/2610.35988",
+      "arxiv/2611.11207"
+    ],
+    "holdout": [
+      "arxiv/2606.12194",
+      "arxiv/2606.23841",
+      "arxiv/2607.00040",
+      "arxiv/2607.13564",
+      "arxiv/2608.00188",
+      "arxiv/2608.00601",
+      "arxiv/2608.07479",
+      "arxiv/2609.19028",
+      "arxiv/2610.33035",
+      "arxiv/2611.23018"
+    ]
+  },
+  "papers_sha": "74af66e0efa81b88015ad1a417c9749fe05e2636",
+  "schema": "stage0_lean_task_source_exclusions_v1",
+  "task_count_by_split": {
+    "eval": 456,
+    "holdout": 120
+  },
+  "task_manifest_sha256": "ae57f6cb59c48b585b28f82fdc889cf7baf5b947401ed8c2f01ed84435e1c1c1",
+  "task_source_paths": [
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/BornDataMatrix.lean",
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/BornForward.lean",
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/RadialGramSchmidt.lean",
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/Reconstruction.lean",
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/Regularization.lean",
+    "arxiv/2606.05977/Papers/arxiv_2606_05977/SamplingExamples.lean",
+    "arxiv/2606.07153/Papers/arxiv_2606_07153/NoHarm.lean",
+    "arxiv/2606.07153/Papers/arxiv_2606_07153/Optimization.lean",
+    "arxiv/2606.07153/Papers/arxiv_2606_07153/Residuals.lean",
+    "arxiv/2606.07153/Papers/arxiv_2606_07153/StochasticResiduals.lean",
+    "arxiv/2606.09465/Papers/arxiv_2606_09465/BanachFinsler.lean",
+    "arxiv/2606.09465/Papers/arxiv_2606_09465/EuclideanPCG.lean",
+    "arxiv/2606.09465/Papers/arxiv_2606_09465/MetricFreeLineSearch.lean",
+    "arxiv/2606.09465/Papers/arxiv_2606_09465/SphereModel.lean",
+    "arxiv/2606.12194/Papers/arxiv_2606_12194/CapSets.lean",
+    "arxiv/2606.12194/Papers/arxiv_2606_12194/GenusOne.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/BinaryTreeEnds.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/Section2Examples.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Examples.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Fans.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/Section5Product.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/SparseEnds.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/SparseSpaces.lean",
+    "arxiv/2606.12202/Papers/arxiv_2606_12202/Tryposity.lean",
+    "arxiv/2606.14447/Papers/arxiv_2606_14447/Augmentation.lean",
+    "arxiv/2606.14447/Papers/arxiv_2606_14447/GraphGrowth.lean",
+    "arxiv/2606.14447/Papers/arxiv_2606_14447/Lightcone.lean",
+    "arxiv/2606.14447/Papers/arxiv_2606_14447/LocalAlgebra.lean",
+    "arxiv/2606.14447/Papers/arxiv_2606_14447/QAOA.lean",
+    "arxiv/2606.21593/Papers/arxiv_2606_21593/Defs.lean",
+    "arxiv/2606.21593/Papers/arxiv_2606_21593/NeuralCollapseAndToyModel.lean",
+    "arxiv/2606.21593/Papers/arxiv_2606_21593/VariationalAndDoE.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/BezierCurve.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/BezierDistribution.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/IsotonicProjection.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/MonotoneApproximation.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/MonotoneApproximationWitness.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/PrimalGradientMle.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/ProjectedGradientConvergence.lean",
+    "arxiv/2606.23841/Papers/arxiv_2606_23841/ProjectedGradientFitting.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/DimensionComparison.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/GeneralLineAndBundle.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianBundle.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianBundleEquiv.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/GrassmannianLemmas.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/ParabolicFrostman.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarParabolicProjections.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/PlanarSurfaceCoords.lean",
+    "arxiv/2606.27191/Papers/arxiv_2606_27191/SubspaceDimension.lean",
+    "arxiv/2606.31034/Papers/arxiv_2606_31034/Defs.lean",
+    "arxiv/2606.31034/Papers/arxiv_2606_31034/LCAlgorithm.lean",
+    "arxiv/2606.31034/Papers/arxiv_2606_31034/SuffixientCharacterization.lean",
+    "arxiv/2606.31034/Papers/arxiv_2606_31034/Witnesses.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/Bisimulation.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/Defs.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/FilterProduct.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/Saturation.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/StandardTranslation.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/UltrafilterStage.lean",
+    "arxiv/2606.31879/Papers/arxiv_2606_31879/VanBenthem.lean",
+    "arxiv/2607.00040/Papers/arxiv_2607_00040/GroverRotation.lean",
+    "arxiv/2607.00040/Papers/arxiv_2607_00040/MonteCarlo.lean",
+    "arxiv/2607.00040/Papers/arxiv_2607_00040/QAEConcentration.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/Basic.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/EmpiricalMeasure.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/EmpiricalRieszMeasure.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/ExitTime.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/MainTheorem.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/ParamNondegeneracy.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/ThreeWaves.lean",
+    "arxiv/2607.00091/Papers/arxiv_2607_00091/ThreeWavesFlow.lean",
+    "arxiv/2607.13564/Papers/arxiv_2607_13564/AsymmetryTests.lean",
+    "arxiv/2607.13564/Papers/arxiv_2607_13564/BenfordBandwidth.lean",
+    "arxiv/2607.13564/Papers/arxiv_2607_13564/BenfordDistribution.lean",
+    "arxiv/2607.13564/Papers/arxiv_2607_13564/EmpiricalApplications.lean",
+    "arxiv/2607.13564/Papers/arxiv_2607_13564/HierarchicalModels.lean",
+    "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughClosure.lean",
+    "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughCompactness.lean",
+    "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughContinuity.lean",
+    "arxiv/2607.22018/Papers/arxiv_2607_22018/RoughTopology.lean",
+    "arxiv/2607.22627/Papers/arxiv_2607_22627/HeavyBallQVI.lean",
+    "arxiv/2607.22627/Papers/arxiv_2607_22627/LinearFunctionApprox.lean",
+    "arxiv/2607.22627/Papers/arxiv_2607_22627/MdpSetup.lean",
+    "arxiv/2607.22627/Papers/arxiv_2607_22627/StandardQVI.lean",
+    "arxiv/2607.23302/Papers/arxiv_2607_23302/Auxiliary.lean",
+    "arxiv/2607.23302/Papers/arxiv_2607_23302/Defs.lean",
+    "arxiv/2607.23302/Papers/arxiv_2607_23302/LowerBound.lean",
+    "arxiv/2607.23302/Papers/arxiv_2607_23302/MainResults.lean",
+    "arxiv/2607.23302/Papers/arxiv_2607_23302/TotientIncrements.lean",
+    "arxiv/2607.27057/Papers/arxiv_2607_27057/BinaryReduction.lean",
+    "arxiv/2607.27057/Papers/arxiv_2607_27057/Defs.lean",
+    "arxiv/2607.27057/Papers/arxiv_2607_27057/Examples.lean",
+    "arxiv/2607.27057/Papers/arxiv_2607_27057/UnarySliceCases.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/CRTConstruction.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/CarryAutomaton.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/DigitGadget.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/IntegerLifting.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/MainTheorem.lean",
+    "arxiv/2607.27199/Papers/arxiv_2607_27199/OuterBasis.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/BasicMomentProblem.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/BasicPolySpace.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/Errata.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/GeneralMoments.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/PolySpacesHermitian.lean",
+    "arxiv/2608.00188/Papers/arxiv_2608_00188/QuatChoquet.lean",
+    "arxiv/2608.00601/Papers/arxiv_2608_00601/CodeDistance.lean",
+    "arxiv/2608.00601/Papers/arxiv_2608_00601/DecoderInheritance.lean",
+    "arxiv/2608.00601/Papers/arxiv_2608_00601/Defs.lean",
+    "arxiv/2608.00601/Papers/arxiv_2608_00601/DualDistance.lean",
+    "arxiv/2608.00601/Papers/arxiv_2608_00601/SymplecticIntegrality.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustness.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessCPRF.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/AdaptiveRobustnessCPRFPPT.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/CPRFHybrid.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleCPRFBase.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/CounterexampleRobustnessBase.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/Primitives.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/Watermarking.lean",
+    "arxiv/2608.03174/Papers/arxiv_2608_03174/Witnesses.lean",
+    "arxiv/2608.04781/Papers/arxiv_2608_04781/CharacteristicSlice.lean",
+    "arxiv/2608.04781/Papers/arxiv_2608_04781/ChordCriterion.lean",
+    "arxiv/2608.04781/Papers/arxiv_2608_04781/NumericalCertificates.lean",
+    "arxiv/2608.04781/Papers/arxiv_2608_04781/ValidationBenchmarks.lean",
+    "arxiv/2608.04781/Papers/arxiv_2608_04781/VariationalModel.lean",
+    "arxiv/2608.07479/Papers/arxiv_2608_07479/InformationGap.lean",
+    "arxiv/2608.07479/Papers/arxiv_2608_07479/LogScoreOrthogonality.lean",
+    "arxiv/2608.07479/Papers/arxiv_2608_07479/SplitConformal.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/Bounds.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/Defs.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/PartitionBridge.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/SLWeightEnumerators.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/UnitaryEnumerators.lean",
+    "arxiv/2608.10922/Papers/arxiv_2608_10922/Witness.lean",
+    "arxiv/2608.12643/Papers/arxiv_2608_12643/CenterAndQuotients.lean",
+    "arxiv/2608.12643/Papers/arxiv_2608_12643/Defs.lean",
+    "arxiv/2608.12643/Papers/arxiv_2608_12643/DimFiveGeneration.lean",
+    "arxiv/2608.12643/Papers/arxiv_2608_12643/MazurovAndMinimality.lean",
+    "arxiv/2608.12643/Papers/arxiv_2608_12643/SmallDimGeneration.lean",
+    "arxiv/2608.15192/Papers/arxiv_2608_15192/ExamplesAndTables.lean",
+    "arxiv/2608.15192/Papers/arxiv_2608_15192/WedgeFormula.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/ConeAlgebra.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/Defs.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectFirstTerm.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/DirectTailPoly.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/EllipticConcavity.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/LocalCertificate.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/LocalCertificateCoeffs.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/PostBarrier.lean",
+    "arxiv/2608.19160/Papers/arxiv_2608_19160/ThetaElliptic.lean",
+    "arxiv/2608.23431/Papers/arxiv_2608_23431/Defs.lean",
+    "arxiv/2608.23431/Papers/arxiv_2608_23431/MainTheorem.lean",
+    "arxiv/2608.23431/Papers/arxiv_2608_23431/MakhlinComparison.lean",
+    "arxiv/2608.23431/Papers/arxiv_2608_23431/SemigroupAndGenerators.lean",
+    "arxiv/2608.23431/Papers/arxiv_2608_23431/SimilarityAndExample.lean",
+    "arxiv/2608.30365/Papers/arxiv_2608_30365/Examples.lean",
+    "arxiv/2609.02862/Papers/arxiv_2609_02862/CdaWellPosedness.lean",
+    "arxiv/2609.02862/Papers/arxiv_2609_02862/Framework.lean",
+    "arxiv/2609.02862/Papers/arxiv_2609_02862/PicardNewtonSolver.lean",
+    "arxiv/2609.05286/Papers/arxiv_2609_05286/BayesRiskSufficiency.lean",
+    "arxiv/2609.05286/Papers/arxiv_2609_05286/InformationLowerBound.lean",
+    "arxiv/2609.05286/Papers/arxiv_2609_05286/ProductProcedure.lean",
+    "arxiv/2609.05286/Papers/arxiv_2609_05286/SequentialModels.lean",
+    "arxiv/2609.19028/Papers/arxiv_2609_19028/Defs.lean",
+    "arxiv/2609.19028/Papers/arxiv_2609_19028/GlobalConvergence.lean",
+    "arxiv/2609.19028/Papers/arxiv_2609_19028/QuadratureAndVariants.lean",
+    "arxiv/2609.19028/Papers/arxiv_2609_19028/SpectralBounds.lean",
+    "arxiv/2609.19028/Papers/arxiv_2609_19028/Variational.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/ConvexBalls.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/LipschitzEpigraphs.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/Rectifiability.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/Scope.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/Strictness.lean",
+    "arxiv/2609.22407/Papers/arxiv_2609_22407/VisualErratum.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/EnvelopingAlgebra.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/FreeHomAlgebra.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/NonUnitalEnveloping.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/NonUnitalPBW.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/RegularPBW.lean",
+    "arxiv/2609.23522/Papers/arxiv_2609_23522/Untwisting.lean",
+    "arxiv/2609.24449/Papers/arxiv_2609_24449/Compound.lean",
+    "arxiv/2609.24449/Papers/arxiv_2609_24449/Henon.lean",
+    "arxiv/2609.24449/Papers/arxiv_2609_24449/Marker.lean",
+    "arxiv/2609.24449/Papers/arxiv_2609_24449/Saturated.lean",
+    "arxiv/2609.31811/Papers/arxiv_2609_31811/Defs.lean",
+    "arxiv/2609.31811/Papers/arxiv_2609_31811/Obstruction.lean",
+    "arxiv/2609.31811/Papers/arxiv_2609_31811/UpperBound.lean",
+    "arxiv/2610.02199/Papers/arxiv_2610_02199/Continuation.lean",
+    "arxiv/2610.02199/Papers/arxiv_2610_02199/Convergence.lean",
+    "arxiv/2610.02199/Papers/arxiv_2610_02199/Geometry.lean",
+    "arxiv/2610.02199/Papers/arxiv_2610_02199/LayerwiseNetwork.lean",
+    "arxiv/2610.02199/Papers/arxiv_2610_02199/Selector.lean",
+    "arxiv/2610.05990/Papers/arxiv_2610_05990/Defs.lean",
+    "arxiv/2610.05990/Papers/arxiv_2610_05990/HaltingFamily.lean",
+    "arxiv/2610.05990/Papers/arxiv_2610_05990/NoncomputableNorm.lean",
+    "arxiv/2610.05990/Papers/arxiv_2610_05990/SanovQuotients.lean",
+    "arxiv/2610.05990/Papers/arxiv_2610_05990/SobolevAlg.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/Deformations.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/Defs.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/InversesAndQuadratics.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/Multiplication.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/Slices.lean",
+    "arxiv/2610.12483/Papers/arxiv_2610_12483/SymmetriesAndLie.lean",
+    "arxiv/2610.18199/Papers/arxiv_2610_18199/CornerSets.lean",
+    "arxiv/2610.18199/Papers/arxiv_2610_18199/DummyRemoval.lean",
+    "arxiv/2610.18199/Papers/arxiv_2610_18199/MainTheorems.lean",
+    "arxiv/2610.18199/Papers/arxiv_2610_18199/ParityRules.lean",
+    "arxiv/2610.18199/Papers/arxiv_2610_18199/RowExpressions.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/AppendixExamples.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/CASSAlgebra.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/DeterminantFormula.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/GraphNewton.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/RecursiveInverse.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/SiblingNewton.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/WorkedExamples.lean",
+    "arxiv/2610.20368/Papers/arxiv_2610_20368/YoungDiagrams.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/BranchingOperator.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/CubeIntegral.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/GreenFunction.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/HighIntensityAsymptotics.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/NestedWalk.lean",
+    "arxiv/2610.27129/Papers/arxiv_2610_27129/StandardLaplacian.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/ConductorBounds.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/CycleSieve.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/GaloisRing.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/GapAnalysis.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/RatesAndClassification.lean",
+    "arxiv/2610.28837/Papers/arxiv_2610_28837/SmallSizeExact.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/BallotStats.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/ComparingModels.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/Generation.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/LengthTuning.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/ProfileMetrics.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/SteadyState.lean",
+    "arxiv/2610.33035/Papers/arxiv_2610_33035/StoppingWeights.lean",
+    "arxiv/2610.35988/Papers/arxiv_2610_35988/Characterization.lean",
+    "arxiv/2610.35988/Papers/arxiv_2610_35988/Glivenko.lean",
+    "arxiv/2610.35988/Papers/arxiv_2610_35988/Operator.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/BlockReductions.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/CycleAndEar.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/Defs.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/ForestAndTio.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/NecessityBranchSubdivision.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/NecessityComplete.lean",
+    "arxiv/2611.11207/Papers/arxiv_2611_11207/StructureClass.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/Basic.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/BuildingBlockD.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/Consequences.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/GadgetX.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/LadderGraph.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/PetersenConstruction.lean",
+    "arxiv/2611.23018/Papers/arxiv_2611_23018/PetersenMatching.lean"
+  ],
+  "task_source_paths_absent_from_pinned_index": []
+}

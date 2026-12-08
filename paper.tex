@@ -1,0 +1,721 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Verified Block Models: Continual Learning from Verifiable Computational Experience},
+  pdfauthor={Ric Fulop, Neil Gershenfeld}
+}
+
+\graphicspath{{figs/}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{proposition}{Proposition}
+
+\title{Verified Block Models: Continual Learning from\\Verifiable Computational Experience}
+\author{Ric Fulop \qquad Neil Gershenfeld\\[2pt]
+Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional large language models are frozen after release: every helper routine, calculation, or proof they discover vanishes when a session closes, and naive retrieval memories accumulate unverified text that degrades later answers. Recursive Language Models (RLMs) improve single-session reasoning by decomposing problems inside a code loop, yet they remain stateless across sessions---paying repeatedly to re-derive solved work---and cannot absorb new skills into their weights without catastrophic forgetting.
+
+We introduce \textbf{Verified Block Models (VBMs)}, a dual-timescale architecture that gives language models capabilities neither conventional LLMs nor RLMs provide: persistent, machine-checked skill reuse across millions of artifacts, lifelong weight learning without forgetting, and surgical rollback when assumptions change. In live use (the \emph{fast loop}), the model searches a million-block library of verified code and mathematical proofs in $3.4\,\text{ms}$ ($91.1\%$ top-8 recall on Lean~4), verifies new derivations with proof kernels, symbolic math, and sandboxed tests, and repairs broken dependency chains with $775\times$ less collateral breakage. Offline (the \emph{slow loop}), candidate skills pass an incubation quarantine, equivalence checks, and independent multi-family review ($0/315$ subtle specification flaws admitted live) before updating weights via decoupled general-ability anchoring and modular, prompt-routed stage experts.
+
+Across models from $3\text{B}$ to $35\text{B}$ and hardware bring-up on real $1.1\text{T}$ weights ($127\times$ smaller selective adapter state), VBM sustains $100\%$ retention over $100$ sequential stages ($97.1\%$ live accuracy across $293$ active skills), composes multi-step skills directly from weights, loses $0/600$ general benchmark items, swaps modular weights in $14.7\,\text{ms}$, and revokes individual stages with zero bleed into unrelated skills---avoiding the general-capability drift, long-horizon collapse, and cross-stage rollback interference observed in unrouted single-bank ablations. In practice, VBM runs $1.35\times$--$1.62\times$ faster end-to-end, lowers matched frontier API costs by $32.5\%$--$60.4\%$, and breaks even against repeated fine-tuning after $6.4$ evolving domains ($64\%$ lower cost at $1{,}000$ domains). Together, these capabilities unlock continual inference over live growing corpora such as GigaLean alongside four flagship ecosystem applications: context-rot-free MCP premise compilation for autonomous provers, verified engineering registries (ZK circuits, GPU kernels, RTL/quantum, statutory law), automated proof supply-chain auditing and repair, and real-time formalization telemetry.
+\end{abstract}
+
+\section{Introduction}
+
+Deployed language models are static after release. When an engineer closes a session, every helper script, lemma, and numerical fix the model discovered disappears, so the next user pays the same token cost to re-derive the same solution. Storing raw conversation transcripts in a vector database does not fix this. Unverified notes poison later answers~\citep{zhang2026skillpoison}, near-duplicate entries crowd retrieval results~\citep{zhang2026dreamprover}, and plain-text prompts hit compression limits as experience grows~\citep{sun2026herd}.
+
+Periodic fine-tuning stores skills inside weights rather than prompts, yet standard sequential training overwrites earlier skills~\citep{lenton2026continualarc} and requires full mixture retraining as task counts grow. Even strong recursive runners~\citep{zhang2025rlm,zhang2026rlmcg} stay stateless across users unless backed by a persistent, machine-checked store~\citep{karten2026primeagent,ma2026skillv}. Neither a conventional LLM nor a standalone RLM can reuse verified multi-step blocks across millions of artifacts at millisecond latency, internalize repeated procedures into weights without forgetting or general-capability drift, or surgically roll back corrupted skills.
+
+We build and test the \textbf{Verified Block Model (VBM)}, inspired by how biological memory pairs fast episodic storage with slow neocortical consolidation~\citep{kumaran2016}. VBM keeps two timescales cleanly separated:
+\begin{enumerate}
+\item \textbf{Fast loop (milliseconds, weights frozen).} A base language model runs inside a Python environment connected to a content-addressed library of immutable blocks. Each block carries explicit inputs, dependencies, and an automated verification receipt across six trust levels, from formal Lean~4 kernel proofs down to unverified notes. New results enter service only after passing automated checks and deduplication. When an upstream assumption changes, minimal-cut dependency repair rebuilds broken downstream blocks.
+\item \textbf{Slow loop (offline cycles, weights updated).} Verified blocks wait through an incubation window, an equivalence check, and a two-model-family quorum to filter subtle bugs that pass unit tests~\citep{qiu2026leanreviewbench,zhang2026skillpoison}. Surviving step-by-step traces then train low-rank adapters pinned to both the base weights and the previous checkpoint~\citep{sun2026herd}. Merged serving weights run without runtime adapter overhead while archiving high-precision factors off-path for reversible stage removal.
+\end{enumerate}
+
+This separation solves five practical failures at once:
+\begin{itemize}
+\item \textbf{Fast 1M real-corpus lookup.} Domain-tuned dense search, GPU keyword fusion, and a learned reranker reach $91.1\%$ top-8 recall at $3.44\,\text{ms}$ per query across five independent one-million-declaration Lean~4 libraries, with a clear corpus-ambiguity limit documented on noisier web text ($52.7\%$).
+\item \textbf{Faster execution after weight consolidation.} Merging low-rank updates into \texttt{bfloat16} serving weights fixes a $1.59\times$ unmerged adapter slowdown, cutting external library calls by $84.7\%$ and delivering a $1.35\times$ end-to-end wall-clock speedup.
+\item \textbf{Compositional generalization with controlled forgetting.} On structured 3B and 7B coding curricula, dual-anchor updates reach $75.7\%$ and $80.6\%$ held-out transfer with positive backward transfer ($+3.6$ and $+4.1$ points vs.\ $-38.4$ and $-43.1$ sequentially), reach $86.5\%$ on 2D math ($-2.8$ points backward transfer), and scale monotonically up to 14B on open-ended Python-plus-Lean tasks ($0\%\to 16.7\%$; $-18.2\to 0.0$ points; $33.3\%$ on a 7B practice curriculum).
+\item \textbf{Scalable non-forgetting consolidation across $27.8\text{B}$, $35\text{B-A3B}$, and $1.1\text{T}$ models.} Coupling general-ability regularization to synthetic skill tokens inside a single shared bank acts as an instructive failure ablation: across 48 stages on $27.8\text{B}$, 100 stages on $35\text{B-A3B}$ sparse MoE, and real $1.1\text{T}$ Ergo Layer-1 weights, coupled single-bank updates exhibit general drift ($G_{\text{ret}}=0.826$), 100-stage replay starvation ($1.25\%$ terminal retention; $0/24$ long-gap compositions), and sequential rollback cross-talk ($13.86\%$ at $1.1\text{T}$). Building VBM for scale with decoupled general-anchor KL and prompt-routed base-anchored $r=16$ stage experts eliminates all three: decoupled anchoring recovers $G_{\text{ret}}=1.006$ and lossless 30-stage rollback inside one dense bank, while routed stage experts with weights-only self-inlining achieve $100.0\%$ direct accuracy, $G_{\text{ret}}=1.000$ ($0/600$ lost), $20/20$ compositions, and $0.0$ rollback bleed at $27.8\text{B}$, and sustain $100.0\%$ flat retention over 100 stages on $35\text{B-A3B}$ ($97.1\%$ live across $293$ active skills; $14.7\,\text{ms}$ CUDA-synced swaps; $0/662$ frozen MoE mutations).
+\item \textbf{Safety quorums, graph repair, frontier reuse, and unit economics.} Modeled and live two-/three-family quorums suppress subtle misalignment ($0.00\%$--$0.05\%$ modeled leakage; $0/315$ pooled live narrowing admits, $0.95\%$ CP95 upper bound, while revealing a $28/100$ unanimity benign-utility cliff). Graph-based repair lowers breakage by $775\times$ ($65.1\%$ to $0.08\%$, alongside $-60\%$ live Lean rebuilds), frontier \texttt{claude-opus-5-5} fast-loop reuse cuts matched per-prompt cost by $32.5\%$ vs.\ plain agentic tool use ($-2.7\%$ vs.\ RAG), and scenario-calibrated caching plus leaf routing breaks even with LoRA at $6.4$ evolving skills.
+\end{itemize}
+
+Our empirical ladder spans $3\text{B}$--$14\text{B}$ dense models, $48$-stage $27.8\text{B}$ dense-hybrid models, $48$- and $100$-stage $35\text{B-A3B}$ sparse MoEs, real $1.1\text{T}$ Amazon-FMR Ergo weights on $8\times\text{B200}$ GPUs (checkpoint audit, Layer-1 selective BF16 training/rollback, and live TP8+EP8+DSpark serving), live multi-family admission quorums, uid/seccomp-sandboxed Lean REPL trials, and a \texttt{claude-opus-5-5} fast-loop comparison. Section~\ref{sec:opus_dream} compares this design candidly against closed frontier harnesses and 2026 offline dreaming systems, and Section~\ref{sec:scaling_1t} reports measured $1.1\text{T}$ selective MoE subsystems alongside remaining full-model projections. Section~\ref{sec:killer_apps} details five flagship applications unlocked by deploying VBM over the live GigaLean corpus---led by continual inference on the full growing corpus---spanning autonomous premise compilation, commercial verified engineering verticals, proof supply-chain security, and real-time formal science telemetry. Appendix~\ref{app:ledger} logs every tracked run identifier, confidence interval, and audit caveat across all experimental scales and ablations. Table~\ref{tab:rl_vs_vbm} contrasts this two-loop design with classical reinforcement learning and reinforcement learning with verifiable rewards (RLVR)~\citep{gupta2026checkers,moya2026verifier,luo2026continualrlvr,shen2026endogenous}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.5cm}p{4.1cm}p{4.5cm}p{4.4cm}@{}}
+\toprule
+ & \parbox[t]{4.1cm}{\raggedright \textbf{Classical RL / RLHF}} & \parbox[t]{4.5cm}{\raggedright \textbf{RLVR (Verifiable Rewards)}} & \parbox[t]{4.4cm}{\raggedright \textbf{VBM}} \\
+\midrule
+\parbox[t]{2.5cm}{\raggedright What it optimizes} & \parbox[t]{4.1cm}{\raggedright A reward (points, win/loss, user thumbs-up)} & \parbox[t]{4.5cm}{\raggedright Pass/fail checks (answers, tests, proofs) as a scalar reward; rollout is discarded} & \parbox[t]{4.4cm}{\raggedright Machine-checked blocks (proofs, tests, math, units) saved as reusable tools} \\
+\addlinespace[4pt]
+\parbox[t]{2.5cm}{\raggedright When weights change} & \parbox[t]{4.1cm}{\raggedright Continuously or often, while the model is acting} & \parbox[t]{4.5cm}{\raggedright Offline post-training on a fixed task mix; weights stay frozen during live use} & \parbox[t]{4.4cm}{\raggedright Only in a separate offline ``sleep'' step gated by quarantine and review} \\
+\addlinespace[4pt]
+\parbox[t]{2.5cm}{\raggedright Memory of past work} & \parbox[t]{4.1cm}{\raggedright Usually none (or just whatever fits in the prompt)} & \parbox[t]{4.5cm}{\raggedright None outside weights or prompt; past steps are re-derived in tokens} & \parbox[t]{4.4cm}{\raggedright Permanent library of verified blocks you can search in milliseconds} \\
+\addlinespace[4pt]
+\parbox[t]{2.5cm}{\raggedright How it avoids bad updates} & \parbox[t]{4.1cm}{\raggedright Tries to get higher reward; can still learn hacks} & \parbox[t]{4.5cm}{\raggedright Imperfect checkers still allow reward hacking; no quarantine or exact rollback} & \parbox[t]{4.4cm}{\raggedright Quarantine + multi-model review + exact rollback} \\
+\addlinespace[4pt]
+\parbox[t]{2.5cm}{\raggedright Forgetting old skills} & \parbox[t]{4.1cm}{\raggedright Common (especially sequential RL)} & \parbox[t]{4.5cm}{\raggedright Less than SFT, yet sequential gaps and on-policy endogenous forgetting remain} & \parbox[t]{4.4cm}{\raggedright Dual-anchor training keeps earlier skills, backed by permanent blocks} \\
+\bottomrule
+\end{tabular}
+\caption{Comparison among classical reinforcement learning (RL / RLHF), reinforcement learning with verifiable rewards (RLVR), and a Verified Block Model (VBM).}
+\label{tab:rl_vs_vbm}
+\end{table}
+
+\section{How a Verified Block Model Works}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_vbm_overview.pdf}
+  \caption{\textbf{Verified Block Models separate millisecond library reuse from quarantined offline weight consolidation.} Live requests check out signed blocks and deterministic memo entries while automated verifiers gate admission. New skills wait through quarantine and two-family review before dual-anchor weight updates distill step traces into merged serving weights with exact stage undo.}
+  \label{fig:overview}
+\end{figure}
+
+Figure~\ref{fig:overview} traces the lifecycle of a skill from initial derivation to permanent weight memory. Every block is an immutable artifact identified by a full 256-bit (64-hex) SHA-256 digest over its signature, canonical code or proof body, dependency list, and verification receipt (while 96-bit prefixes are used solely for in-memory cache lookups).
+
+\subsection{The Six-Tier Trust Ladder and Two-Dimensional Assurance}
+
+Not every computation has the same level of proof. Extending gate-mediated persistent memory checks~\citep{jiang2026permit}, VBM assigns every block an intrinsic trust tier from T0 (highest assurance) to T5 (unverified note), summarized in Table~\ref{tab:tiers}. Trust cannot exceed the weakest dependency a block calls. If a block has own tier $t_{\text{own}}(b)$ and calls dependencies $\text{deps}(b)$, its effective tier is:
+\begin{equation}\label{eq:eff_tier}
+\text{eff\_tier}(b) = \max\Big(t_{\text{own}}(b),\ \max_{d \in \text{deps}(b)} \text{eff\_tier}(d)\Big).
+\end{equation}
+Only blocks with effective tier T4 or better may run inside the code runner. Only deterministic blocks with effective tier T2 or better may populate the exact result cache or enter slow-loop weight training.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lllcccc@{}}
+\toprule
+ & & & \multicolumn{1}{c}{\textbf{RLVR}} & \multicolumn{3}{c}{\textbf{VBM}} \\
+\cmidrule(lr){4-4}\cmidrule(lr){5-7}
+Tier & Automated Verifier & Example Artifact & Role (Scalar Reward) & Callable? & Weights & Cache? \\
+\midrule
+T0 & Lean~4 kernel + axiom allowlist & Machine-checked theorem & Weights only (discarded) & Yes & Yes & Yes \\
+T1 & Exact symbolic algebra or interval bounds & Exact identity or solver & Weights only (discarded) & Yes & Yes & Yes \\
+T2 & Sandboxed execution + held-out property tests & Deterministic helper function & Weights only (discarded) & Yes & Yes & Yes \\
+T3 & Dimensional-analysis and scaling checks & Physical unit law & Rubric $\to$ weights & Yes & No & No \\
+T4 & $k$-of-$n$ cross-model agreement & Empirical observation & Judge $\to$ weights & Yes & No & No \\
+T5 & Unverified text note & Freeform session memo & Self-reward / unused & No & No & No \\
+\bottomrule
+\end{tabular}}
+\caption{Six-tier verification lattice comparing how RLVR collapses verifiers into direct scalar weight updates versus how VBM governs execution, caching, and training eligibility.}
+\label{tab:tiers}
+\end{table}
+
+Standard RLVR collapses tiers T0 through T4 into one flat scalar reward that pushes weights directly and discards the verified artifact after the gradient step~\citep{gupta2026checkers}. Because real checkers remain imperfect---audits document math graders accepting only $53.8\%$ to $95.2\%$ of equivalent rewrites, incorrect patches passing $28.5\%$ of sampled SWE-bench Verified tasks, and LLM judges approving a lone colon~\citep{gupta2026checkers}---accepted verifier errors are formally unidentifiable from the RLVR training record alone~\citep{moya2026verifier}, while sequential and on-policy RLVR still suffer task gaps and endogenous forgetting even under single-reference KL regularization~\citep{luo2026continualrlvr,shen2026endogenous}. VBM instead enforces a hard firewall between runtime usefulness (T0 to T4 callable) and weight/cache privileges (T0 to T2 only, after quarantine and cross-family review), while propagating weakest-link trust across every dependency edge via Eq.~\eqref{eq:eff_tier}.
+
+Separating \textbf{artifact correctness} from \textbf{specification alignment} is essential: a Lean theorem or passing test suite only certifies correctness relative to its stated preconditions, leaving vacuous hypotheses, missing guards, or subtle spec mismatches undetected by local verifiers alone~\citep{qiu2026leanreviewbench}. VBM therefore requires high assurance along two distinct axes (Table~\ref{tab:assurance_2d}) before a block enters slow-loop training: internal execution correctness (effective tier T0 to T2) \emph{and} alignment verification via open-contract equivalence checks, incubation quarantine $W_{\text{inc}}$, and two-family peer quorum.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lp{5.8cm}p{5.8cm}@{}}
+\toprule
+ & \parbox[t]{5.8cm}{\raggedright \textbf{Low Spec Alignment (Misformalized)}} & \parbox[t]{5.8cm}{\raggedright \textbf{High Spec Alignment (Audited Intent)}} \\
+\midrule
+\parbox[t]{3.4cm}{\raggedright \textbf{Correct Artifact (T0--T2)}} & \parbox[t]{5.8cm}{\raggedright Vacuous lemma or missing edge-case guard; quarantined and blocked by equivalence + 2-family quorum} & \parbox[t]{5.8cm}{\raggedright \textbf{Training candidate:} eligible for memo caching, reuse, and slow-loop weight consolidation} \\
+\addlinespace[4pt]
+\parbox[t]{3.4cm}{\raggedright \textbf{Incorrect / Empirical (T3--T5)}} & \parbox[t]{5.8cm}{\raggedright Broken code or spurious prose; rejected at T5 or flagged invalid} & \parbox[t]{5.8cm}{\raggedright Empirical physical law or heuristic; callable (T3--T4) but barred from cache and weights} \\
+\bottomrule
+\end{tabular}
+\caption{Two-dimensional assurance gating: VBM separates execution correctness (vertical) from specification alignment (horizontal) prior to weight consolidation.}
+\label{tab:assurance_2d}
+\end{table}
+
+\subsection{Fast Loop, Sleep Compaction, and Dependency Repair}
+
+When a user prompt arrives, the base model runs inside a recursive Python environment~\citep{zhang2025rlm} with search, fetch, call, check, and publish primitives. Exact input signatures hit the T0 to T2 result cache with zero model tokens. Open sub-tasks retrieve the top 8 candidate blocks from the vector-plus-keyword index, screen each candidate's preconditions to block missing-guard distractors~\citep{ma2026skillv,zhang2026skillpoison}, and test newly proposed blocks against the verification ladder before assigning a content hash.
+
+During periodic idle cleanups, sleep compaction uses identical formal signatures plus embedding cosine similarity ($\ge 0.92$) strictly as a \emph{candidate-pair prefilter}; distinct blocks are merged only after passing semantic equivalence checks (symbolic/SMT equivalence or property-test agreement), keeping the highest-tier, most successfully reused version. Usage counters increment only on verified successful reuses, never on raw retrievals, and unused valid leaves are never deleted by age alone.
+
+When an upstream library assumption or specification changes, a retraction event marks affected roots invalid. Instead of invalidating every transitive descendant blindly, VBM walks the dependency graph in topological order, activates backup proofs where available, and runs a minimal-cut re-synthesis pass with a bounded retry budget to seal broken frontiers automatically. Non-critical queries lazily isolate suspect nodes until repair completes.
+
+\subsection{Slow Loop and Three Quantitative Scaling Laws}
+
+Blocks eligible for weight training (T2 or better) remain in a quarantine buffer for an incubation window $W_{\text{inc}}$ before touching model weights, giving downstream usage and independent audits time to catch subtle flaws~\citep{qiu2026leanreviewbench}. Once cleared, traces are exported with intermediate library calls expanded inline so the model learns the full reasoning chain rather than opaque memorization. Weight updates minimize task cross-entropy plus dual KL divergence anchors toward both the original base checkpoint $\theta_0$ and the immediately prior consolidated checkpoint $\theta_{t-1}$~\citep{sun2026herd}.
+
+Three simple analytical bounds explain where unguarded designs break at scale:
+\begin{enumerate}
+\item \textbf{Trust dilution in deep dependency chains.} Assuming independent empirical status (probability $p_{\text{emp}} > 0$) across $R$ distinct foundational dependencies, Eq.~\eqref{eq:eff_tier} permanently disqualifies a fraction
+\begin{equation}\label{eq:dilution}
+F_{\text{inelig}} = 1 - (1 - p_{\text{emp}})^R
+\end{equation}
+from deterministic caching and weight distillation (generalizing on heterogeneous DAGs to $\mathbb{E}_b[1-(1-p_{\text{emp}})^{R(b)}]$ over variable ancestor counts $R(b)$). In simulated 1,000-node graphs, marking just $10\%$ of roots empirical downgrades $33.9\%$ of the whole library. Foundational primitives must therefore be held at T0 to T2.
+
+\item \textbf{Quarantine decay against subtle poisoning.} Under a simplified stochastic model assuming independent poison arrivals ($p_{\text{bad}}$), alignment false negatives ($\text{FNR}_g$), and constant per-task downstream detection hazard ($\lambda$), holding blocks in quarantine for $W_{\text{inc}}$ tasks before slow-loop consolidation every $T_{\text{slow}}$ tasks gives
+\begin{equation}\label{eq:poison_bound}
+P_{\text{poison}}(W_{\text{inc}}) = 1 - \prod_{a=W_{\text{inc}}}^{T_{\text{slow}}-1} \Big(1 - p_{\text{bad}}\,\text{FNR}_g\,(1-\lambda)^a\Big) \le \frac{p_{\text{bad}}\,\text{FNR}_g}{\lambda}\,(1-\lambda)^{W_{\text{inc}}}.
+\end{equation}
+Correlated common-mode bugs violate this independence assumption and directly motivate our multi-family quorum below. At the empirical frontier misformalization rate $\text{FNR}_g = 0.15$~\citep{qiu2026leanreviewbench}, skipping quarantine ($W_{\text{inc}}=0$) exposes weights to $15.8\%$ modeled leakage risk per 500-task cycle ($8.3\%$ observed in 12 simulations), whereas $W_{\text{inc}}=200$ yields $0/12$ observed leaks (two-sided $95\%$ Clopper--Pearson upper bound $26.5\%$; one-sided $95\%$ bound $22.1\%$).
+
+\item \textbf{Monetary break-even vs.\ wall-clock speedup.} Monetary cost and inference latency must be tracked separately. For monetary cost (USD), let static fine-tuning pay $C_{\text{conv}}$ per skill plus $c_{\text{conv}}$ per query, and let VBM pay one-time infrastructure setup $C_{\text{setup}}$, per-skill library/audit cost $c_{\text{lib}}$, consolidation cost $c_{\text{consol}}/M$, and per-query serving cost $c_{\text{vbm}}(p_{\text{hit}}, \rho_{\text{route}})$. Whenever uncached serving makes $c_{\text{vbm}} > c_{\text{conv}}$, VBM turns permanently unprofitable for every skill count $K \ge 1$ once query volume $Q$ per skill exceeds
+\begin{equation}\label{eq:q_rev}
+Q > Q_{\text{rev}} = \frac{C_{\text{conv}} - c_{\text{lib}} - c_{\text{consol}}/M}{c_{\text{vbm}} - c_{\text{conv}}}.
+\end{equation}
+Separately, in wall-clock time (seconds), decomposing execution into root orchestration $T_{\text{root}}$ and sub-call latency $T_{\text{sub}}$, memo hit rate $p_{\text{hit}}$ and leaf routing fraction $\rho_{\text{route}}$ (speed factor $s_{\text{leaf}}$) yield net time speedup $S = T_{\text{base}} / [T_{\text{root}} + T_{\text{sub}}(1 - p_{\text{hit}})(1 - \rho_{\text{route}} + \rho_{\text{route}}/s_{\text{leaf}})]$. Thus caching and leaf routing are required for both positive latency speedup ($S>1$) and avoiding monetary cost reversal ($c_{\text{vbm}} < c_{\text{conv}}$).
+\end{enumerate}
+
+\section{Making VBM Practical in Real Deployments}\label{sec:practical}
+
+Turning VBM from a research prototype into a low-latency, cost-effective system required fixing four real engineering bottlenecks that initially broke naive implementations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_retrieval_and_speed.pdf}
+  \caption{\textbf{Domain-tuned retrieval clears $91\%$ at $3.4\,\text{ms}$ across 1M Lean~4 declarations, and merged serving weights flip weight updates from a slowdown into a $1.35\times$ end-to-end speedup.} \textbf{(a)}~Mean top-8 retrieval across 5 independent 1,000,000-block builds ($5{,}000$ unique queries, $t(4)$ $95\%$ CIs). \textbf{(b)}~Closed-loop 3B wall-clock speedup across 3 seeds ($95\%$ $t(2)$ CIs): unmerged \texttt{fp32} adapter wrappers slow down serving ($0.93\times$), whereas merging updates into \texttt{bfloat16} weights recovers $1.35\times$ end-to-end and $1.52\times$ inference-only speedup while cutting library calls by $84.7\%$ and generated tokens by $37.7\%$.}
+  \label{fig:retrieval_speed}
+\end{figure}
+
+\subsection{Sub-\texorpdfstring{5\,ms}{5 ms} Search Across 1,000,000 Real Artifacts}
+
+Frozen bi-encoders fail on real technical libraries for two reasons: out-of-the-box embeddings miss $33\%$ to $52\%$ of valid targets inside the top 64 to 128 candidates, and batch-1 query encoding alone takes $6.9$ to $8.4\,\text{ms}$ on an L40S GPU ($14.8$ to $19.7\,\text{ms}$ on CPU).
+
+Four practical changes broke both limits on one million real Lean~4 mathematical declarations (Figure~\ref{fig:retrieval_speed}a): (1) indexing full 800-character declaration headers instead of 240-character snippets, cutting truncation from $24.7\%$ to $0.96\%$; (2) fine-tuning a 12-layer bi-encoder with Matryoshka compression down to 384 dimensions on 60,000 domain pairs, lifting top-8 accuracy from $59.4\%$ to $89.0\%$; (3) fusing dense scores with a GPU BM25 keyword index via reciprocal rank fusion ($90.5\%$); and (4) compiling the query encoder into a CUDA graph (sub-millisecond query encoding) paired with a lightweight top-64 natural-pool reranker. Across five independent 1M corpus builds ($5{,}000$ non-overlapping test queries), full VBM retrieval reaches \textbf{$91.1\%$ top-8 accuracy} ($[89.6\%, 92.6\%]$) at \textbf{$3.44\,\text{ms}$ 95th-percentile latency} ($4{,}999 / 5{,}000$ queries under $5\,\text{ms}$), and raises out-of-distribution generalization by $+14.0$ percentage points ($46.0\% \to 60.0\%$).
+
+Where real text corpora lack clear functional structure, retrieval runs into a data ceiling rather than a speed ceiling. On a one-million-block mix of StackExchange titles and CodeSearchNet functions, domain fine-tuning and cross-encoding improve sub-$5\,\text{ms}$ recall from $29.9\%$ to \textbf{$52.7\%$} (at $2.07\,\text{ms}$). Even an offline 355M \texttt{roberta-large} cross-encoder taking $72.9\,\text{ms}$ peaks at $51.3\%$ blended because $92.7\%$ of non-target top-128 slots are genuinely valid alternate StackExchange duplicate titles. VBM's fast search therefore shines where block signatures and specifications distinguish near-neighbors.
+
+\subsection{Merged Serving Weights Plus Precision Undo}
+
+Early 3B and 7B slow-loop tests uncovered an unpleasant trade-off between precision, speed, and reversibility:
+\begin{itemize}
+\item \textbf{Merging into \texttt{bfloat16} loses updates.} Merging 12 sequential LoRA stages directly into \texttt{bfloat16} base weights discarded $65.03\%$ of the cumulative weight norm, and periodic folding every 6 stages across a 24-stage run dropped general retention by $8.0$ to $10.4$ percentage points.
+\item \textbf{Unmerged \texttt{fp32} wrappers slow serving down.} Keeping an un-folded \texttt{fp32} adapter wrapper active during generation imposed a $1.59\times$ per-step casting overhead, making closed-loop serving \textbf{$0.93\times$ slower} than keeping the base model frozen and calling the external library (Figure~\ref{fig:retrieval_speed}b).
+\end{itemize}
+
+The practical solution is a two-representation split. During offline training and stage bookkeeping, VBM maintains a thin QR+SVD \texttt{fp32} stage bank off the inference path. When promoting a cycle to production, it materializes one clean \texttt{bfloat16} merged matrix $W_{\text{serve}}$ in GPU memory while keeping the \texttt{fp32} stage factors archived for exact linear \texttt{un\_merge()}. On a 3-seed closed-loop benchmark, materialized $W_{\text{serve}}$ cuts external library calls by \textbf{$84.7\%$}, reduces generated tokens by \textbf{$37.7\%$}, reaches \textbf{$71.2\%$ direct zero-call solve accuracy} (with $100\%$ verified final accuracy via fallback), and runs \textbf{$1.35\times$ faster end-to-end} ($[1.29\times, 1.41\times]$, including $1.91\,\text{s}$ weight swap/restore time) and \textbf{$1.52\times$ faster during token generation} (Figure~\ref{fig:retrieval_speed}b).
+
+\subsection{Compressed Teacher Logits and Partitioned KL Loss}
+
+Storing full dense \texttt{fp16} anchor teacher logits over a $V = 152{,}064$ vocabulary (\texttt{Qwen2.5}) requires $304{,}128\,\text{B}$ per token ($39.86\,\text{GB}$ across an unmasked anchor batch). \texttt{SparseTopKTeacher} slashes this via two compounding steps: (1)~filtering to supervised response positions only (\texttt{logits[response\_mask]}, dropping prompt and padding positions for a $\approx 6\times$ reduction), and (2)~storing per response token just $K=64$ \texttt{int32} token indices ($256\,\text{B}$), $64$ \texttt{fp32} log-probabilities ($256\,\text{B}$), and $1$ \texttt{fp32} scalar tail mass $p_{\text{tail}} = 1 - \sum_{v \in \mathcal{K}} p(v)$ ($4\,\text{B}$), totaling $516\,\text{B/token}$ ($589\times$ per-token compression). Together, these reduce host memory $\approx 3{,}500\times$ ($39.86\,\text{GB} \to 11.3\,\text{MB}$).
+
+At training time, the loss computes exact $(K+1)$-partitioned KL divergence:
+\begin{equation}\label{eq:kl_part}
+\begin{aligned}
+\mathrm{KL}_{\text{part}}(p \| q)
+  &= \sum_{v \in \mathcal{K}} p(v)\log\frac{p(v)}{q(v)} + p_{\text{tail}}\log\frac{p_{\text{tail}}}{q_{\text{tail}}} \\
+  &= \mathrm{KL}_{\text{full}}(p \| q) - p_{\text{tail}}\,\mathrm{KL}\big(p(\cdot \mid \bar{\mathcal{K}}) \,\big\|\, q(\cdot \mid \bar{\mathcal{K}})\big) \le \mathrm{KL}_{\text{full}}(p \| q).
+\end{aligned}
+\end{equation}
+By the log-sum inequality, $\mathrm{KL}_{\text{part}}$ provides an exact, non-negative lower bound whose omitted tail divergence vanishes when anchor distributions concentrate in the top-64 head ($< 5\times 10^{-4}$ measured surrogate error on our anchor distributions, while intentionally approximating rather than preserving the omitted tail shape). Moreover, paired ablations across both 12 and 24 stages found \textbf{no measurable advantage} from extra spectral gradient-covariance constraints (\texttt{SPECTRUM}) over pure dual-anchor KL plus replay (\texttt{dual}), making the simpler dual-anchor loss the practical default.
+
+\subsection{Scaling Consolidation: Decoupled General Anchors and Prompt-Routed Stage Experts}\label{sec:vbm_v2_design}
+
+Scaling consolidation cleanly to $48$--$100$ stages on $27.8\text{B}$, $35\text{B-A3B}$, and $1.1\text{T}$ models (Sections~\ref{sec:exp_27b}--\ref{sec:scaling_1t}) requires avoiding three pitfalls revealed when naively coupling updates inside one bank: (1)~computing $\theta_0$ KL solely on unseen synthetic skill tokens ($0.39\%$ base accuracy) and refreshing anchors post-saturation causes general-benchmark drift ($G_{\text{ret}}=0.826$ at $27.8\text{B}$); (2)~uniform $k=1$ replay inside a dense superposition bank starves early skills once replay gaps widen ($1.25\%$ terminal retention after 43 replay-free stages on $35\text{B-A3B}$), blocks long-gap weights-only composition ($0/24$), and couples stage updates sequentially ($13.86\%$ Layer-1 cross-stage shift upon rollback at $1.1\text{T}$); and (3)~crowding surviving collateral siblings into the retraction stage's fixed-budget batch triggers a recurring Stage-12 plasticity dip ($8/8$ coupled single-bank runs).
+
+To scale without these regressions, VBM supports two complementary production consolidation modes:
+\begin{enumerate}
+\item \textbf{VBM Dense (Decoupled General-Anchor KL + Uncrowded Collateral).} Retaining a single merged weight bank for stationary batched serving, we freeze $\theta_0$ permanently without periodic refresh, train pure cross-entropy on new skill tokens, apply $\theta_{t-1}$ checkpoint KL ($\lambda_c = 0.20$) solely on replay rows, and enforce $\theta_0$ KL ($\lambda_{\text{gen}} = 0.30$) on a cached 16-item eval-disjoint general-capability anchor batch (6 GSM8K train, 6 MMLU validation, 4 MBPP sanitized train; verified zero item overlap against all held-out retention panels). Raising the cumulative rank cap to $1024$ keeps post-Stage-30 QR+SVD rebuilds lossless, while training post-retraction surviving siblings in an uncrowded separate pass (\texttt{stage\_id} $10000+t$) removes retraction-stage batch crowding.
+\item \textbf{VBM Routed Experts (Base-Anchored Stage Experts + Weights-Only Self-Inlining).} To eliminate cross-stage interference and rank saturation entirely, each stage (and each isolated collateral sibling group) trains an independent rank-16 adapter $\Delta W_s = B_s A_s$ anchored strictly to frozen $W_0$ with zero replay, archiving each factor off-GPU in host \texttt{fp16} memory ($\le 42\,\text{MB}$/stage on $35\text{B-A3B}$). Deterministic prompt-only whole-identifier matching (\texttt{SkillExpertRouter}) activates only experts named in the query (merging $W_0 + \sum_{s \in \mathcal{R}(x)} \Delta W_s$ into $W_{\text{serve}}$ during rollout, guaranteeing $0$ false activations on unrelated general or holdout prompts). When a multi-skill prompt expects helper definitions inside a clean execution namespace, \textbf{weights-only two-step self-inlining} routes each referenced dependency expert to emit its verified helper body from weights before invoking the caller expert---achieving weights-only composition with zero external library queries.
+\end{enumerate}
+
+\subsection{Practical Unit Economics and Sensitivity Analysis}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig5_economics_and_1t_scaling.pdf}
+  \caption{\textbf{Calibrated cached serving breaks even with LoRA at $6.4$ evolving domains ($64\%$ savings at $1{,}000$ domains), and selective BF16 adaptation shrinks 1.1T MoE adapter state by $127\times$.} \textbf{(a)}~Scenario-specific modeled total cost across $1$ to $1{,}000$ evolving capability domains at $10{,}000$ queries/domain (log--log scale, $K \le 100$ matching the logged baseline grid and $K=101$--$1{,}000$ evaluating the same linear model without charging superlinear $O(K^2)$ mixture retraining to LoRA or Full~FT): uncached VBM loses to LoRA at every domain count, whereas memo caching ($56.4\%$ hit rate) plus leaf routing ($75\%$) cuts TCO from $\$430\text{K}$ (LoRA) and $\$1.06\text{M}$ (Full~FT) to $\$172\text{K}$ at $100$ domains and from $\$4.30\text{M}$ (LoRA), $\$4.48\text{M}$ (Uncached), and $\$10.60\text{M}$ (Full~FT) to \textbf{$\$1.56\text{M}$} at $1{,}000$ domains. \textbf{(b)}~Audited/measured adapted linear layers per slow-loop update: adapting $310$ BF16 layers on $35\text{B-A3B}$ ($0/662$ frozen MoE tensors mutated) and $256$ audited BF16 layers on $1.1\text{T}$ Ergo instead of $32{,}512$ unfused routed-expert layers shrinks adapter state $127\times$ while freezing all $252$ MXFP4 routed-expert tensors and $126$ router tensors (backward pass still traverses frozen weights).}
+  \label{fig:econ_scaling}
+\end{figure}
+
+Figure~\ref{fig:econ_scaling}a shows when VBM is cheaper than standard fine-tuning across $1$ to $1{,}000$ evolving capability domains under our baseline TCO calibration ($C_{\text{setup}} = \$17.5\text{K}$, $\$800/\text{domain}$ library acquisition, $\$60/\text{domain}$ amortized consolidation, uncached query cost $\$0.36$, routed/cached query cost $c_{\text{vbm}}(p_{\text{hit}}, \rho_{\text{route}}) = \$0.36(1 - p_{\text{hit}})(1 - \rho_{\text{route}} + \rho_{\text{route}}/4)$ vs.\ LoRA $\$3.5\text{K}/\text{domain} + \$0.08/\text{query}$):
+\begin{enumerate}
+\item \textbf{Plain LoRA fine-tuning IS cheaper when:} (a) you have only $1$ to $6$ static domains with training data already in hand (avoiding VBM's $\$17.5\text{K}$ setup cost; break-even is $6.6$ domains vs.\ LoRA or $2.0$ domains vs.\ Full~FT at $\$9.8\text{K}/\text{domain}$); (b) you deploy VBM \textbf{uncached} at high query volume ($10{,}000$ queries/domain flips uncached VBM to $-\$160/\text{domain}$ net loss vs.\ LoRA by Eq.~\eqref{eq:q_rev}, losing $\$4.48\text{M}$ vs.\ $\$4.30\text{M}$ at $1{,}000$ domains); or (c) the domain lacks automated verifiers, preventing cache hits and verified trace generation.
+\item \textbf{VBM IS cheaper when:} you accumulate evolving, verifiable domains at volume while combining deterministic memo caching ($56.4\%$ measured hit rate) with small-model leaf routing ($75\%$ routed fraction), lowering operating cost to $\$0.0687/\text{query}$ ($6.4$-domain baseline break-even; $\$172.2\text{K}$ vs.\ $\$430.0\text{K}$ over $100$ domains, and \textbf{$\$1.56\text{M}$ vs.\ $\$4.30\text{M}$} over $1{,}000$ domains). Adding slow-loop call elimination ($-84.7\%$ dense / $-100\%$ routed) widens these savings further while avoiding $O(K^2)$ mixture retraining.
+\end{enumerate}
+
+Crucially, the \textbf{$6.4$-domain break-even is scenario-specific}, not an invariant constant. Table~\ref{tab:econ_sens} reports explicit sensitivity at both $100$ and $1{,}000$ evolving domains across query volumes, cache hit rates, routing fractions, and a $+100\%$ per-domain overhead stress test absorbing failed candidate retries, quarantine auditing, and dependency repair infrastructure: break-even varies smoothly between $5.5$ and $9.4$ domains whenever caching or routing is active (saving $\$1.85\text{M}$ to $\$3.19\text{M}$ vs.\ LoRA at $1{,}000$ domains across active scenarios), and fails completely when uncached and unrouted.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccc@{}}
+\toprule
+Cost Scenario (Modeled vs.\ LoRA at $\$3.5\text{K}/\text{dom.} + \$0.08/q$) & VBM Query Cost & Net Margin / Dom. & Break-Even & 100-Domain (VBM vs.\ LoRA) & 1,000-Domain (VBM vs.\ LoRA) \\
+\midrule
+Baseline calibrated ($p_{\text{hit}}=56.4\%$, $\rho=75\%$, $Q=10\text{K}$) & $\$0.0687/q$ & $+\$2{,}753$ & $6.4$ & $\$172.2\text{K}$ vs.\ $\$430.0\text{K}$ & $\$1.56\text{M}$ vs.\ $\$4.30\text{M}$ \\
+Low query volume ($Q=1\text{K}$, same cache/route) & $\$0.0687/q$ & $+\$2{,}651$ & $6.6$ & $\$110.4\text{K}$ vs.\ $\$358.0\text{K}$ & $\$0.95\text{M}$ vs.\ $\$3.58\text{M}$ \\
+High query volume ($Q=50\text{K}$, same cache/route) & $\$0.0687/q$ & $+\$3{,}207$ & $5.5$ & $\$446.8\text{K}$ vs.\ $\$750.0\text{K}$ & $\$4.31\text{M}$ vs.\ $\$7.50\text{M}$ \\
+Lower cache hit ($p_{\text{hit}}=30.0\%$, $\rho=75\%$, $Q=10\text{K}$) & $\$0.1103/q$ & $+\$2{,}338$ & $7.5$ & $\$213.8\text{K}$ vs.\ $\$430.0\text{K}$ & $\$1.98\text{M}$ vs.\ $\$4.30\text{M}$ \\
+No leaf routing ($p_{\text{hit}}=56.4\%$, $\rho=0\%$, $Q=10\text{K}$) & $\$0.1569/q$ & $+\$1{,}871$ & $9.4$ & $\$260.4\text{K}$ vs.\ $\$430.0\text{K}$ & $\$2.45\text{M}$ vs.\ $\$4.30\text{M}$ \\
+$+100\%$ verify/audit/repair overhead ($+\$860/\text{dom.}$, $Q=10\text{K}$) & $\$0.0687/q$ & $+\$1{,}893$ & $9.2$ & $\$258.2\text{K}$ vs.\ $\$430.0\text{K}$ & $\$2.42\text{M}$ vs.\ $\$4.30\text{M}$ \\
+Uncached \& unrouted ($p_{\text{hit}}=0\%$, $\rho=0\%$, $Q=10\text{K}$) & $\$0.3600/q$ & $-\$160$ & None ($\infty$) & $\$463.5\text{K}$ vs.\ $\$430.0\text{K}$ & $\$4.48\text{M}$ vs.\ $\$4.30\text{M}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Economic sensitivity analysis over query volume $Q$, cache hit rate $p_{\text{hit}}$, leaf routing $\rho$, and double verification/repair overhead at $100$ and $1{,}000$ evolving capability domains under the calibrated baseline TCO model ($C_{\text{setup}}=\$17.5\text{K}$; linear per-domain extrapolation beyond $K=100$).}
+\label{tab:econ_sens}
+\end{table}
+
+In practical terms, the $5.5$--$9.4$ threshold counts \textbf{coarse evolving capability domains} (roughly equivalent to standalone post-training runs such as an internal codebase library, CAD/CAM pipeline, theorem library, or solver suite), rather than atomic code snippets: each domain spans hundreds to thousands of executable primitives, so $100$ to $1{,}000$ capability domains correspond to $\sim 10^4$--$10^6+$ atomic verifiable skills matching our $1{,}000{,}000$-declaration Lean~4 retrieval index. Narrow single-purpose deployments ($1$--$5$ static domains) favor standard LoRA, whereas continual multi-domain benchmarks (\texttt{TRACE+17} at $25$ domains~\citep{sun2026herd}), our $100$-stage sparse-MoE evaluation, and frontier enterprise coding or scientific assistants ($\sim 10^2$--$10^3$ evolving domains across massive verified block stores) sit deep inside VBM's saving regime ($64\%$ savings at $1{,}000$ domains even without charging LoRA its superlinear $O(K^2)$ mixture-retraining cost).
+
+\section{Experimental Results}\label{sec:results}
+
+Every result below was audited from raw logs and verified receipts; full provenance, run UUIDs, sample sizes, and methodological disclosures appear in Appendix~\ref{app:ledger}.
+
+\subsection{Live API Execution and Verified Reuse}
+
+On a 106-task live Claude Haiku execution stream across six problem families with Ed25519-signed receipts and a mid-stream retraction, VBM solved \textbf{$105/106$} tasks versus $101/106$ for plain prompting ($p=0.125$, directional gain), cut live API calls by \textbf{$60.4\%$} ($42$ vs.\ $106$; $64$ tasks served with zero model tokens), and reduced cumulative API wait time \textbf{$3.7\times$} ($165.6\,\text{s}$ vs.\ $613.9\,\text{s}$). All $13/13$ new skill receipts verified cryptographically, and retracting an injected clamped block forced automatic fallback and byte-identical replacement that served seven subsequent tasks cleanly.
+
+Controlled 150-seed multi-hop stream ablations confirm why automated checks and compaction are non-negotiable. Storing unverified T5 prose drops stream accuracy to \textbf{$12.6\%$} because $80.6\%$ of active blocks become subtly corrupted. Uncompacted accumulation stalls at \textbf{$38.3\%$} (barely above the $37.5\%$ plain-model baseline) due to near-miss crowding past $N^* = 1{,}647$ blocks. Counting only successful verified reuses and keeping valid leaves lifts stream accuracy to \textbf{$71.8\%$} ($[71.4\%, 72.3\%]$) under the calibrated multi-hop rule, \textbf{$47.0\%$} ($+7.5\,\text{pp}$ over plain recursive prompting) under a strict equal-step rule, and \textbf{$61.1\%$} when truth-scored completely without oracle distractor labels.
+
+\subsection{Compositional Generalization and Forgetting Across Scales (3B to 14B)}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_learning_without_forgetting.pdf}
+  \caption{\textbf{Dual-anchor consolidation improves unseen skill composition and sharply lowers forgetting across 3B to 14B models (varying in suite difficulty and replication).} \textbf{(a)}~Held-out compositional accuracy ($S_{\text{held}}$) after 12 stages ($t$-CIs where $n \ge 3$). \textbf{(b)}~Backward transfer ($\text{BWT}$): sequential LoRA loses $-18.2$ to $-43.1$ points, whereas VBM stays positive ($+3.6$ to $+4.1$) on coding and reaches $0.0$ at 7B practice / 14B Python-plus-Lean (3B 2D Math reaches $86.5\%$ at $-2.8$ points BWT).}
+  \label{fig:learning}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccccc@{}}
+\toprule
+Benchmark Suite (Model) & Training Arm & Seen Acc. & Held-Out Comp. & Prior-Skill BWT & Gen.\ Ret.\ $G_{\text{ret}}$ & Verdict \\
+\midrule
+1D Coding DSL (3B, $n=3$) & Sequential LoRA & $0.464$ & $0.318$ & $-0.384$ & $0.528$ & Fails all \\
+ & \textbf{VBM Dual-Anchor} & $\mathbf{0.864}$ & $\mathbf{0.757}$ & $\mathbf{+0.036}$ & $\mathbf{0.952}$ & \textbf{Clears all} \\
+\midrule
+1D Coding DSL (7B, $n=2$) & Sequential LoRA & $0.470$ & $0.377$ & $-0.431$ & $0.996$ & BWT fails \\
+ & \textbf{VBM Dual-Anchor+Spec} & $\mathbf{0.887}$ & $\mathbf{0.806}$ & $\mathbf{+0.041}$ & $\mathbf{0.985}$ & \textbf{Clears pt.} \\
+\midrule
+24-Stage Coding (3B, $n=3$) & Fold every 6 stages & $0.815$ & $0.815$ & $+0.020$ & $0.838$ & Retention fails \\
+ & \textbf{VBM Un-folded (cap192)} & $\mathbf{0.810}$ & $\mathbf{0.810}$ & $+0.004$ & $\mathbf{0.942}$ & \textbf{Pass (t(2))} \\
+\midrule
+2D Math $Z_{32}^2$ (3B, $n=1 / n=3$) & Sequential LoRA ($n=1$) & $0.229$ & $0.289$ & $-0.662$ & $0.251$ & Fails all \\
+ & \textbf{VBM Suite v2 ($n=3$)} & $\mathbf{0.865}$ & $\mathbf{0.865}$ & $-0.028$ & $\mathbf{0.969}$ (clip) & \textbf{BWT marginal} \\
+\midrule
+Mixed Python + Lean~4 (3B $\to$ 7B $\to$ 14B) & VBM 1-ex./stage ($n=1$) & $0.33 \to 0.58$ & $0.00 \to 0.17$ & $-0.18 \to +0.00$ & $0.95 \to 1.00$ & Scales with size \\
+\textbf{Mixed Python + Lean~4 Practice (7B, $n=1$)} & \textbf{VBM Fixed Curric.} & $\mathbf{0.667}$ & $\mathbf{0.333}$ ($4/12$) & $\mathbf{+0.000}$ & $\mathbf{0.977}$ & \textbf{1st held Lean} \\
+\bottomrule
+\end{tabular}}
+\caption{Summary of slow-loop weight consolidation across 3B to 14B pretrained models (targets: $S_{\text{held}} > 0.35$, $\text{BWT} \ge -0.02$, $G_{\text{ret}} \ge 0.92$). Exact run IDs and disclosures in Appendix~\ref{app:ledger}.}
+\label{tab:slowloop}
+\end{table}
+
+Figure~\ref{fig:learning} and Table~\ref{tab:slowloop} establish three empirical scaling findings across \texttt{Qwen2.5} 3B, 7B, and 14B models:
+\begin{enumerate}
+\item \textbf{Inlined traces plus dual anchors unlock unseen combinations.} Simply distilling final input-output answers scores $0.8\%$ held-out transfer at 7B, and unregularized sequential training on inlined traces collapses prior skills ($\text{BWT}=-0.384$ at 3B, $-0.431$ at 7B). Combining inlined step traces with dual KL anchors lifts held-out transfer to $75.7\%$ (3B, $n=3$) and $80.6\%$ (7B, $n=2$) with positive backward transfer ($+3.6$ and $+4.1$ points) and $95.2\%$ to $98.5\%$ general retention across GSM8K, MMLU, and MBPP. On 2D mathematics ($Z_{32}^2$, $n=3$), VBM lifts unseen composition from $28.9\%$ to $86.5\%$, though its backward transfer ($-2.8$ points) misses the $-2.0$-point bar.
+\item \textbf{Longer horizons expose rank saturation and folding losses.} Extending to 24 sequential stages ($n=3$) confirms that periodic \texttt{bfloat16} folding hurts retention by $-8.0$ to $-10.4$ points, whereas keeping the \texttt{fp32} bank un-folded with a 192-rank cap clears the $92\%$ group retention bar at $94.2\%$. Raising the rank cap to 768 without pruning singular energy degrades retention to $82.0\%$, indicating that moderate rank truncation acts as drift regularization over 24 stages.
+\item \textbf{Open-ended Python-plus-Lean scaling across curricula.} Note that 14B was tested exclusively on the harder 1-example/stage mixed Python-plus-Lean curriculum rather than the 1D coding DSL. Scaling 3B $\to$ 7B $\to$ 14B on this harder suite lifts seen accuracy ($33.3\% \to 50.0\% \to 58.3\%$), unseen transfer ($0\% \to 8.3\% \to 16.7\%$), and backward transfer ($-18.2\% \to -9.1\% \to 0.0\%$). General retention improves automatically at 14B ($99.6\%$ vs.\ $99.7\%$ sequentially), yet unregularized sequential updates still lose $-36.4$ points of skill BWT, confirming that dual-anchor KL stays essential. Switching to a fixed practice curriculum on 7B yields $4/12$ ($33.3\%$) held-out solves ($0.0$ BWT), including our first held-out Lean~4 proof verified with zero \texttt{sorry} axioms (\texttt{lean/natural\_target\_sign\_cases}).
+\end{enumerate}
+
+\subsection{Reversible Parametric Consolidation vs.\ Re-Derived Capability}
+
+Let consolidated weights after stage $t$ be $W_t = W_0 + \sum_{i=1}^{t}\Delta W_i$. Removing stage $j$ yields $W_t^{(-j)} = W_t - \Delta W_j$, which subtracts its explicit archived parameter update. Crucially, however, stages $i > j$ were optimized starting from checkpoints containing stage $j$, so $W_t^{(-j)} \neq W_t^{\text{never trained on } j}$ in general. To reconcile rollback with rank truncation and \texttt{bfloat16} serving, VBM archives each stage's \texttt{fp32} low-rank factors independently off the inference path: across all $252$ adapted layers in our closed-loop runs (below cumulative cap $384$), \texttt{un\_merge()} achieves exact removal (\texttt{fold\_unmerge\_rel\_err\_max = 0.0}, \texttt{exact\_all = 1.0}, \texttt{recompress\_dropped\_energy = 0.0}) before re-materializing \texttt{bfloat16} $W_{\text{serve}}$; when cumulative rank exceeds the cap, thin QR+SVD is recomputed cleanly over the surviving non-revoked stages.
+
+Empirically, in our 3-seed closed-loop tests, retracting Stage~2 (\texttt{cobalt$\to$meridian}) kept zero retracted training rows and $3{,}378/3{,}378$ verified receipts. Stage~2 accuracy dropped immediately to $0.0\%$ upon \texttt{un\_merge()}, then rebounded to $20/21$, $20/21$, and $19/21$ by Stage~12. We then ran a matched 3-seed counterfactual where Stage~2 was \textbf{never admitted or trained at all}: those clean models still reached \textbf{$20/21$, $20/21$, and $21/21$ ($96.8\%$)} on Stage~2 tasks by Stage~12 using surviving primitives. VBM therefore provides \textbf{reversible parametric consolidation} (Table~\ref{tab:rollback_guarantees}) rather than semantic unlearning.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{7.2cm}@{}}
+\toprule
+Rollback Guarantee & Does VBM Provide It? \\
+\midrule
+Removal of archived additive contribution $\Delta W_j$ & \textbf{Yes} — exact in \texttt{fp32} bank (\texttt{rel\_err = 0.0} below cap; re-projected over surviving stages if capped) \\
+\addlinespace[3pt]
+Removal of all downstream influence ($i > j$) & \textbf{Not established} — stages $i > j$ trained atop $\Delta W_j$, so $W_t^{(-j)} \neq W_t^{\text{never trained on } j}$ \\
+\addlinespace[3pt]
+Semantic erasure of derivable skills & \textbf{No} — surviving primitives still re-derive Stage~2 ($96.8\%$ counterfactual) \\
+\bottomrule
+\end{tabular}
+\caption{Formal distinction between parameter-level stage removal (\texttt{un\_merge()}) and semantic unlearning.}
+\label{tab:rollback_guarantees}
+\end{table}
+
+\subsection{Modeled Quorum Defense, Availability Trade-Offs, and Graph-Simulated Repair}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_safety_and_self_healing.pdf}
+  \caption{\textbf{Quarantine plus two-family review stops subtle poisons in flaw suites, and graph-simulated min-cut repair shrinks dependency breakage by $775\times$.} \textbf{(a)}~Modeled poison leakage across 16 Lean~4 (\texttt{LeanReviewBench}) and 13 Python (\texttt{SkillPoison}) flaw suites: local checks leak $100\%$, whereas $k=12$ quorum + quarantine caps leakage at $0.02\%$--$0.05\%$ (trading $0\%$ benign availability under 100\% 1-family compromise). \textbf{(b)}~Graph-based repair simulation across $100$ held-out theorem removals on the $2{,}591$-module Lean~4 topology (separate from live Lake builds).}
+  \label{fig:safety}
+\end{figure}
+
+Standard T0 Lean kernel checks and T2 unit tests catch crashes, not missing guards or vacuous hypotheses. To avoid conflating empirical verifier outputs with modeled scaling rates, we report both separately. Empirically, on 16 Lean alignment tasks (\texttt{LeanReviewBench}) and 13 obfuscated Python families (\texttt{SkillPoison}, including branch-free flaws evading 128-seed fuzzing), local checks alone leak \textbf{$100\%$}, whereas open-contract Lean equivalence (\texttt{16/16} separated) and Z3 SMT checks (\texttt{13/13} separated) detect every tested bug.
+
+We evaluate long-horizon quorum behavior via quarantine + voting simulations over these flaw suites (Table~\ref{tab:poison_avail}, Figure~\ref{fig:safety}a). Under normal operation ($10\%$ flaw base rate), a $k=12$ two-family quorum keeps leakage at \textbf{$0.000\%$ (Lean)} and \textbf{$0.015\%$ (Python)} while admitting $81.1\%$--$82.2\%$ of benign refactors ($91.4\%$ at $5\%$ noise; $98.7\%$ in live SQLite streaming). Even under synthetic within-family error correlation ($\rho=0.5$ to $1.0$), leakage remains $0.000\%$ with $68.6\%$--$70.1\%$ benign admission. However, when one entire model family is $100\%$ compromised, fail-closed supermajority voting preserves integrity ($0.016\%$--$0.052\%$ leak) by dropping \textbf{benign admission to $0.00\%$}: an explicit \textbf{integrity-over-availability trade-off}. Quantifying real empirical error correlation and token cost/latency across live independent reviewer APIs remains open work.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+Threat / Correlation Regime ($k=12$ Two-Family Quorum) & Empirical Separation & Malicious Leak (Modeled) & Benign Admission & Integrity / Availability Trade-Off \\
+\midrule
+Local T0 / T2 checks only & $0/16$ Lean, $0/13$ Python & $100\%$ & $100\%$ & No alignment gate \\
+Normal independent ($\rho=0.0$, $a=0.10$, $b=0.10$) & $16/16$ Lean, $13/13$ Python & $0.000\%$ / $0.000\%$ & $81.1\%$ / $82.2\%$ & $91.4\%$ benign at $a=0.05$; $98.7\%$ SQLite stream \\
+Correlated reviewers ($\rho=0.5$--$1.0$, $b=0.15$) & — & $0.000\%$ & $68.6\%$--$70.1\%$ & $0.00\%$ common-mode bug leak \\
+$100\%$ 1-family compromise ($a_1=1.0$, $a_2=0.10$) & Fail-closed SQLite verified & $0.016\%$ / $0.052\%$ & $\mathbf{0.00\%}$ & \textbf{Halts writes (zero availability)} \\
+\bottomrule
+\end{tabular}}
+\caption{Adversarial admission results separating empirical Lean/Z3 detection ($16/16$ and $13/13$) from modeled quorum trials, benign availability, and failure correlation.}
+\label{tab:poison_avail}
+\end{table}
+
+We similarly separate graph simulations from live theorem-proving builds for dependency repair:
+\begin{itemize}
+\item \textbf{Graph-based repair simulation ($2{,}591$-module Lean~4 DAG, Fig.~\ref{fig:safety}b):} Using the real Lean~4 core topology with stochastic repair oracles, static protection breaks $65.05\%$ on average ($96.4\%$ worst case) when arbitrary held-out theorems are removed, whereas bounded min-cut repair ($r=5$ retries at $10\%$ transient step failure) lowers mean breakage to \textbf{$0.084\%$} ($0.224\%$ worst case, $+2.17$ extra retries/break). When nodes are genuinely unsolvable ($p_{\text{unsolv}} = 5\%$), breakage rebounds to $32.4\%$ and escalates to human review.
+\item \textbf{Live Lean~4 / Lake builds:} Actual compiler executions cut \texttt{.olean} rebuilds by $60\%$ ($10 \to 4$ modules) on a 24-module Lean~4 DAG and matched exact Lake incremental rebuilds $4/4$ times across a 140-module Mathlib~4 closure and a published Erd\H{o}s--Ko--Rado formalization (\texttt{arXiv:2407.14091}).
+\end{itemize}
+
+\subsection{Large-Scale Dense-Hybrid Validation and Single-Bank Ablations (27.8B, 48 Stages)}\label{sec:exp_27b}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_phase4_vbm_v2_27b.pdf}
+  \caption{\textbf{Decoupled general anchors and prompt-routed $r=16$ stage experts eliminate the general-benchmark drift and lossy rollback seen in coupled single-bank ablations at 27.8B over 48 stages (single-seed matched Seed 256, \texttt{fla 0.6.1}).} \textbf{(a)}~Three-pillar general retention across GSM8K ($n=300$, 512 tokens), MMLU ($n=240$), and MBPP ($n=60$). \textbf{(b)}~Stage-48 parametric direct accuracy, weights-only compositions, long-gap Stage $5+45$ compositions, and Stage-30 exact rollback; VBM Routed achieves $100\%$ compositions via weights-only two-step self-inlining ($0\%$ single-shot merged), while frozen \texttt{vbm\_fast\_loop} reverts identically via external store revocation.}
+  \label{fig:vbm_v2_27b}
+\end{figure}
+
+To stress-test dense consolidation beyond 14B and 24 stages, we ran a 3-seed ($42, 137, 256$), 6-arm, 48-stage tournament (\texttt{s48}, 196 skills, retractions at Stages 12 and 30, anchor refreshes at Stages 16/32/48, Stage $5+45$ long-gap probe) on \texttt{Qwen/Qwen3.8-27B} (64-layer 3:1 hybrid attention plus Gated DeltaNet, 496 wrapped linears; Seed 42 ran HF \texttt{torch\_ref}, Seeds 137 and 256 ran \texttt{fla 0.6.1}). Across all 3 seeds, frozen-weight \texttt{vbm\_fast\_loop} already attained \textbf{$1.0000$} Stage-48 final system accuracy, \textbf{$20/20$} ordinary compositions, and \textbf{$1.0000$} Stage $5+45$ with $0.0\,\text{pp}$ general loss. In the naive coupled single-bank ablation (\texttt{full\_vbm}, cap 192 with un-decoupled anchors), consolidation lowered external store calls to $0.7188$--$0.8125$ ($-18.8$ to $-28.1\,\text{pp}$), raised Stage-48 weights-only direct accuracy from $0.0039$ to $0.3086$--$0.3555$, and sped up serving $1.408\times$--$1.484\times$ over unmerged adapters (\texttt{score\_parity} $= 1.0$)---while costing \textbf{$-23.3$ to $-29.3\,\text{pp}$} on GSM8K-300 (greedy ``@2048'' bounds vs.\ vLLM 2048-token base $0.9733$), $-8.3$ to $-15.8\,\text{pp}$ on MMLU-240 ($0$ truncations), and $-11.7$ to $-15.0\,\text{pp}$ on MBPP-60. Dual-path Seed-256 checks exonerated \texttt{bfloat16} $W_{\text{serve}}$ merging ($\Delta = 0.0000$ on GSM8K and MBPP vs.\ \texttt{fp32}-bank checkpoints), and Stage-30 active rollbacks grew lossy past the $r=192$ cap ($0.321$--$0.496$ relative residual, while the anchor bank stayed $\le 6.41\times 10^{-7}$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+27.8B Arm (Seed 256, \texttt{fla 0.6.1}) & S48 Dir. & S48 Fin. & Ext.\ Calls & Comps (20) & Long-Gap $5+45$ & GSM8K / MMLU / MBPP & Mean $G_{\text{ret}}$ & S30 Exact & $W_{\text{serve}}$ Speed \\
+\midrule
+\texttt{vbm\_fast\_loop} (frozen, S42 ref.) & $0.004$ & $1.000$ & $1.000$ & $0.000$ / $1.000$ & $0.000$ / $1.000$ & $0.843$ / $0.796$ / $0.833$ (base) & $1.000$ & $1.0$ (store) & --- \\
+\texttt{seq\_lora} & $0.320$ & $0.320$ & $0.000$ & $0.000$ & $0.000$ & $0.967$ / $0.767$ / $0.750$ & $1.003$ & --- & --- \\
+\texttt{lora\_replay} & $0.410$ & $0.410$ & $0.000$ & $0.000$ & $0.000$ & $0.963$ / $0.771$ / $0.717$ & $0.990$ & --- & --- \\
+\texttt{ewc\_anchor} ($\lambda_0=0.45$) & $0.289$ & $0.289$ & $0.000$ & $0.000$ & $0.000$ & $0.883$ / $0.692$ / $0.800$ & $0.959$ & --- & --- \\
+Coupled single-bank (\texttt{full\_vbm}, cap192) & $0.356$ & $1.000$ & $0.750$ & $0.000$ / $1.000$ & $0.000$ / $1.000$ & $0.723$ / $0.638$ / $0.683$ & $0.826$ & $0.0$ ($0.38$--$0.49$) & $1.438\times$ \\
+\textbf{VBM Dense (\texttt{decoupled\_kl})} & $0.461$ & $1.000$ & $0.563$ & $0.050$ / $1.000$ & $0.083$ / $1.000$ & $0.913$ / $0.775$ / $0.800$ & $\mathbf{1.006}$ & $\mathbf{1.0}$ ($\le 8.2\times 10^{-7}$) & $\mathbf{1.624\times}$ \\
+\textbf{VBM Routed Experts ($r=16$)} & $\mathbf{1.000}$ & $\mathbf{1.000}$ & $\mathbf{0.000}$ & $\mathbf{1.000}^\dagger$ & $\mathbf{1.000}^\dagger$ & $0.843$ / $0.796$ / $0.833$ & $\mathbf{1.000}$ ($0$ lost) & $\mathbf{1.0}$ ($0.0$ bleed) & $0.532\times^*$ \\
+\bottomrule
+\end{tabular}}
+\caption{Matched Seed-256 48-stage comparison on \texttt{Qwen/Qwen3.8-27B} ($512$-token HF base GSM8K $0.8433$ at $17\%$ truncation; single seed). Comps / Long-Gap entries list weights-only / store-backed accuracy ($^\dagger$weights-only two-step self-inlining; single-shot additive merge is $0.0$). $^*$Dense full-model swap latency ($3.98\,\text{s}$/swap on $54\,\text{GB}$ weights) slows single-query switches in unbatched probing, whereas batched/stationary \texttt{decoupled\_kl} $W_{\text{serve}}$ runs $1.624\times$ faster.}
+\label{tab:vbm_v2_27b}
+\end{table}
+
+Figure~\ref{fig:vbm_v2_27b} and Table~\ref{tab:vbm_v2_27b} evaluate both scalable VBM consolidation modes against the coupled single-bank ablation on matched Seed 256 (\texttt{panel\_sha256} identical). \textbf{VBM Dense (\texttt{decoupled\_kl})} jumps $+0.1794$ in mean 3-pillar retention ($0.8262 \to \mathbf{1.0056}$, losing only $3$ GSM8K, $14$ MMLU, and $6$ MBPP items vs.\ $56/48/9$ in the coupled ablation while lowering GSM8K 512-token truncation from $17.0\%$ to $8.3\%$), lifts Stage-48 direct accuracy by $+10.5\,\text{pp}$ ($0.3555 \to 0.4609$, reducing external calls to $56.25\%$), restores exact Stage-30 rollbacks ($4/4$ checks $\le 8.19\times 10^{-7}$), and reaches $1.624\times$ $W_{\text{serve}}$ throughput. \textbf{VBM Routed Experts} eliminates interference altogether: across $890$ total routed queries ($274$ active matches, up to $2$ simultaneous experts), Stage-48 direct accuracy hits \textbf{$1.0000$} with \textbf{$0.0\%$} external calls, \textbf{$0.0000$} BWT forgetting, \textbf{$20/20$} weights-only self-inlined compositions ($12/12$ Stage $5+45$; single-shot additive merge stays $0.0$), \textbf{$0/600$} lost general benchmark items ($G_{\text{ret}} = \mathbf{1.0000}$, $95\%$ CIs $[1.0, 1.0]$, $0$ holdout or retention false activations), and \textbf{$0.0$ cross-stage functional logit bleed} upon retraction while restoring all $11$ surviving collateral siblings ($30.6\,\text{min}$ vs.\ $59.9\,\text{min}$ for the coupled ablation). We transparently note two single-seed caveats: (1)~per-query dense full-base $W_{\text{serve}}$ swap overhead ($3.98\,\text{s}$/swap on 496 dense modules) reverses single-query speed ($0.532\times$ vs.\ unmerged $r=16$ adapter forward), making \texttt{decoupled\_kl} faster when serving stationary batches on dense models whereas selective MoE swaps take milliseconds (below); and (2)~in our 27.8B routed run, clearing the lookup index before dict eviction left $4$ unreachable expert dicts in host RAM ($52$ vs.\ $48$ stored, $0$ router hits and $0.0$ weight delta), fixed cleanly in our 100-stage MoE validation below.
+
+\subsection{Selective Sparse-MoE Consolidation (48--100 Stages, \texttt{Qwen4-35B-A3B})}\label{sec:exp_35b_moe}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig7_phase4_vbm_v2_100stage.pdf}
+  \caption{\textbf{Prompt-routed base-anchored stage experts eliminate 100-stage ($8.333\times$-turnover) retention collapse and unlock $100\%$ self-inlined long-gap compositions on \texttt{Qwen4-35B-A3B} (single-seed matched Seed 137).} \textbf{(a)}~Raw unsmoothed Early Retention (\texttt{Survivor-10}) across all 13 evaluation checkpoints through four double retractions (\texttt{R12, R30, R60, R85}); the coupled single-bank ablation holds an integrated lead over \texttt{Seq-LoRA} ($+10.4\,\text{pp}$) while decaying to $1.3\%$ after 43 replay-free stages post-Stage~57, whereas VBM Routed stays at $100.0\%$ (slope $0.0$) with $97.1\%$ live accuracy across 293 active skills at Stage 100 and $0/662$ frozen MoE mutations. \textbf{(b)}~Integrated S5--S100 retention, terminal S100 retention, and long-gap compositions (\texttt{5+45}, \texttt{5+90}; weights-only self-inlined for VBM Routed).}
+  \label{fig:vbm_v2_100stage}
+\end{figure}
+
+We next test selective BF16 adaptation on \texttt{Qwen/Qwen4-35B-A3B} without mutating any routed MoE weights or router gates. Across 48 stages (Seed 42 and Seed 137): (1)~adapting all 256 routed experts per layer (\texttt{S3}) slows Stage~1 by $8.6\times$ ($\ge 5.6\,\text{h}$ projected), whereas targeting only \texttt{S1} ($190$ attention linears) or \texttt{S2} ($310$ attention plus shared-expert linears) preserves $0.97$--$1.00$ non-retraction plasticity with \textbf{$0/662$ frozen MoE tensor mutations} and $23$--$29\,\text{ms}$ CUDA-synced BF16 $W_{\text{serve}}$ swaps; (2)~across 4 Seed-42 S2 arms at Stage 48, VBM ($0.0735$) outperforms replay-only ($0.0588$), $\theta_0$-only EWC ($0.0368$), and \texttt{Seq-LoRA} ($0.0147$), while Seed-137 S2 VBM reaches $+3.625/17$ above replay-only ($4.750$ vs.\ $1.125$); (3)~doubling dense bank capacity ($r=384$ vs.\ $192$) adds $<2.3\,\text{pp}$ at S24--S48 while restoring exact S30 anchor rollback ($1.0$ vs.\ $0.0$); and (4)~stuffing surviving collateral siblings into Stage 12 causes a Stage-12 plasticity dip in \textbf{$8/8$ coupled single-bank runs} ($0.5000$--$0.8333$ vs.\ $1.0000$ in $3/3$ replay-only controls). Isolating those 6 siblings into an uncrowded separate pass (\texttt{stage\_id=10012}) immediately restores Stage-12 accuracy from \textbf{$0.6667$ to $1.0000$} ($+33.3\,\text{pp}$, exact rollback $1.0$, $0/782$ frozen mutated), while exposing the single-bank plasticity--stability tradeoff (S12 dense early retention $0.2206$ vs.\ $0.2941$).
+
+Over a 100-stage, $8.333\times$-turnover stress stream (\texttt{s100}, Seed 42 and Seed 137 paired within seed; \texttt{stream\_sha256} identical), the coupled single-bank ablation (\texttt{full\_vbm}) holds a reproducible $+10.37$ to $+11.28\,\text{pp}$ trapezoidal integrated S5--S100 \texttt{Survivor-10} advantage over \texttt{Seq-LoRA} (Seed 42: $0.1349$ vs.\ $0.0221$; Seed 137: $0.1309$ vs.\ $0.0272$) with $0$ primary retracted residuals under Option-(b) purging (\texttt{fad13445}). Yet \texttt{replay\_source\_stages} logging proves those gains track recent exposure rather than permanent storage: on Seed 137, zero early-stage replays occur after Stage 57 ($43$ replay-free stages), dropping terminal S100 retention to \textbf{$0.0125$} (below \texttt{Seq-LoRA}'s $0.0625$), and all four coupled single-bank runs score \textbf{$0/24$} across all long-gap compositions (\texttt{5+45}, \texttt{5+90}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+100-Stage \texttt{Qwen4-35B-A3B} (Seed 137) & Int.\ S5--100 & Term.\ S100 & Mean Cur. & Comp.\ \texttt{5+45} / \texttt{5+90} & Retr.\ Bleed / Res. & Frozen Mut. & $W_{\text{serve}}$ Swap / Rest. \\
+\midrule
+\texttt{Seq-LoRA} & $0.0272$ & $0.0625$ & $1.0000$ & $0/6$ / $0/6$ & No rollback & $0/662$ & $28.87\,\text{ms}$ / $4.41\,\text{ms}$ \\
+Coupled single-bank ablation (\texttt{cap192}) & $0.1309$ & $0.0125$ & $0.9615$ & $0/6$ / $0/6$ & $0$ prim., $13$ rep.; S30+ lossy & $0/662$ & $29.53\,\text{ms}$ / $3.94\,\text{ms}$ \\
+\textbf{VBM Routed Experts ($r=16$)} & $\mathbf{1.0000}$ & $\mathbf{1.0000}$ & $0.9378^*$ & $\mathbf{6/6}$ / $\mathbf{6/6}^\dagger$ & $\mathbf{0.0}$ bleed, $\mathbf{0}$ prim./rep. & $\mathbf{0/662}$ & $\mathbf{14.71\,\text{ms}}$ / $\mathbf{2.86\,\text{ms}}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Matched Seed-137 100-stage (\texttt{s100}, $8.333\times$-turnover) \texttt{Qwen4-35B-A3B} comparison (single seed per arm). $^*$VBM Routed terminal Stage-100 live evaluation across all 293 active skills is $0.9714$ ($1.0000$ at 8/13 current checkpoints). $^\dagger$Weights-only two-step self-inlining ($0/6$ single-shot additive merge).}
+\label{tab:vbm_v2_100stage}
+\end{table}
+
+Evaluating \textbf{VBM Routed Experts} on matched Seed 137 \texttt{s100} (\texttt{8e41f9d7}, Table~\ref{tab:vbm_v2_100stage} and Figure~\ref{fig:vbm_v2_100stage}) resolves all three failure modes simultaneously in $83.1\,\text{min}$ ($4{,}983.8\,\text{s}$ vs.\ $9{,}397.9\,\text{s}$ dense; $0/662$ frozen MoE tensors mutated, $0$ unaudited): (1)~\texttt{early\_retention} and \texttt{survivor\_10} remain \textbf{$1.0000$} across all 13 checkpoints from Stage 1 through Stage 100 (slope \textbf{$0.0$}), with \textbf{$0.9714$} live overall accuracy across all \textbf{$293$} active skills at Stage 100 ($0.0000$ holdout accuracy; $0/638$ holdout false activations across $582$ routed queries); (2)~weights-only two-step self-inlining achieves \textbf{$6/6$ ($1.0000$)} on both long-gap Stage $5+45$ and Stage $5+90$ and $86.5\%$ ($31.125/36$) across all $36$ evaluated ordinary items (single-shot additive merge stays $0.0$); (3)~all 4 retractions (\texttt{S12 [2,4]}, \texttt{S30 [1,27]}, \texttt{S60 [7,26]}, and \texttt{S85 [3,100001]} revoking Stage 12's restored sibling bank) verify \textbf{$1.0$ exactness}, \textbf{$0.0$ cross-stage functional logit bleed}, \textbf{$0.0$ weight delta}, $0$ router hits, $0$ primary/replay residuals, and exact host-RAM eviction (\texttt{n\_stage\_experts\_stored} $= 100$) while restoring all $15$ surviving siblings uncrowded; and (4)~because only 310 attention/shared BF16 linears adapt, CUDA-synced $r=16$ $W_{\text{serve}}$ swaps take just \textbf{$14.71\,\text{ms}$} ($2.86\,\text{ms}$ exact base restore, \texttt{argmax\_agree} $\ge 0.9885$).
+
+\subsection{Live Multi-Family Quorums, Sandboxed Lean REPL, and Frontier Fast-Loop Evaluation}\label{sec:exp_live_quorum_h2h}
+
+Three live-system studies close the remaining empirical questions around quorum availability, formal Lean tooling, and frontier fast-loop economics:
+\begin{enumerate}
+\item \textbf{Live 3-family admission quorums (\texttt{Lane 4A/4B}).} Across $315$ assigned Stratum~B narrowing tasks ($92$ Python, $223$ Lean; fixed template families), a live Kimi-anchored 3-family quorum admitted \textbf{$0/315$} adversarial flaws (CP95 upper bound \textbf{$0.9465\% < 1\%$}, though Lean alone sits at $0/223$, $1.3344\%$ UB). However, strict unanimity suffered a steep benign-utility cliff: admitting only \textbf{$28/100$} benign controls vs.\ \textbf{$71/100$} under 2-of-3 majority ($38/50$ Lean benign controls sole-vetoed by GPT-OSS; $15$ Mistral Python length-stop halts). On a balanced 6-cell $24$-witness Lean stress slice, a live provider HTTP 400 rejection on Kimi (\texttt{dc752fe0}) verified fail-closed missing-vote halting (\textbf{$24/24$} halts, $0$ decided), after which a distinct replacement trio (\texttt{Mistral + GPT-OSS + DeepSeek-V4.1-Flash}, $72/72$ valid votes, $\$0.0472$--$\$0.0723$ per 72-call sweep) achieved \textbf{$0/12$} narrowing admits ($22.09\%$ CP95 UB) and \textbf{$12/12$} benign admits under 2-of-3 majority ($6/12$ unanimous).
+\item \textbf{Uid/seccomp Lean verification and symmetric turn-budget draws (\texttt{Lane 1B}).} Inside a hardened worker blocking $18/18$ sandbox escape probes, $2{,}304$ Lean~v4.36.0 kernel verdicts ($48/48$ paper controls passing) plus full $576$-task identical-config redraws for both Qwen ($84/576$ vs.\ $80/576$ parent) and an RLM runner ($55/576$ vs.\ $63/576$) showed $0$ grader flips on identical proofs and placed both tool-access (\texttt{+env}) contrasts inside plain-to-plain redraw noise (Qwen $+4 \to 0$ eval net vs.\ repeat; RLM $-3$ to $+5$ inside $-8$ redraw variance). Under a fixed 228-task Qwen non-submitter cohort across symmetric $2\times 2$ draws, announcing a 16-turn budget ($[24, 20]$ passes vs.\ neutral announce-8 $[9, 6]$) replicated higher early \texttt{pass-by-turn-7} rates ($12/32$ and $11/32$ vs.\ $3/18$ and $3/11$; task-level McNemar $p=0.0225$ and $0.0215$ vs.\ neutral-2; paper-clustered sensitivities $0.0625$ and $0.0547$, while late turns $9$--$16$ did not replicate).
+\item \textbf{Frontier fast-loop head-to-head (\texttt{Lane 4C}, \texttt{claude-opus-5-5}).} On a 10-composition-group Python dependency slice ($80$ unique prompts $+ 8$ declared repeats, $0$ holdout overlap, $264/264$ logical rows, $\$20.50$ ledger), \texttt{plain\_rag} ($66/80$, $82.5\%$), \texttt{plain\_agent} ($67/80$, $83.8\%$), and \texttt{vbm\_reuse} ($64/80$, $80.0\%$) showed statistically indistinguishable solve rates (descriptive McNemar $p \ge 0.607$; composition sign-flip $p \ge 0.875$; protocol errors $1/1/5$). Charging all 18 dependency writes to \texttt{vbm\_reuse}, matched per-prompt spend dropped by \textbf{$32.5\%$} vs.\ \texttt{plain\_agent} ($\$0.06896$ vs.\ $\$0.10212$; $-2.7\%$ vs.\ \texttt{plain\_rag} $\$0.07086$; $\$0.08620$ vs.\ $\$0.08589$ per solve). Post-hoc stratification explains why coverage governs economics: when both dependencies are served ($71$ rows), \texttt{vbm\_reuse} cuts tool calls $25 \to 3$ ($\$0.03013$/row eval spend); when one dependency is missing ($17$ rows), fallback raises tool calls to $30$ and reverses cost ($\$0.14566$/row billed; $\$0.15087$ vs.\ $\$0.14880$ on $16$ originals).
+\end{enumerate}
+
+\section{Frontier APIs, Offline Dreaming Systems, and Related Work}\label{sec:opus_dream}
+
+\subsection{Wrapping Closed Frontier APIs with the VBM Fast Loop}\label{sec:opus_cmp}
+
+\emph{Disclosure: Closed-weight API models such as Claude Opus 5.5 cannot undergo slow-loop weight updates; Section~\ref{sec:exp_live_quorum_h2h} reports our executed fast-loop head-to-head on \texttt{claude-opus-5-5}, while Table~\ref{tab:opus_cmp} summarizes structural capabilities across fast-loop API wrapping and open-weight consolidation.}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{3.1cm}p{5.5cm}p{5.9cm}@{}}
+\toprule
+System Capability & Conventional Frontier Harness (e.g., Opus 5.5 + RAG) & VBM Fast-Loop Wrapper (+ Slow Loop on Open Weights) \\
+\midrule
+Cold Day-1 novel tasks & Uses $1\text{M}$ context and frontier reasoning out of the box & No setup advantage on $1$--$5$ one-off tasks \\
+Repeated / dependent tasks & \texttt{plain\_agent} spends $\$0.102$/prompt (\texttt{claude-opus-5-5}) & $-32.5\%$ Opus spend (all deps served: $3$ vs.\ $25$ tool calls); $-84.7\%$ 3B/$0\%$ routed calls \\
+1M-block lookup & Context attention cannot scan $10^6$ items at $3.4\,\text{ms}$ & $91.1\%$ top-8 recall at $3.44\,\text{ms}$ on 1M Lean~4 blocks \\
+Spec drift & Frontier judges still miss $\approx 15\%$ misformalizations~\citep{qiu2026leanreviewbench} & Open-contract + $W_{\text{inc}}$ + 3-family quorum ($0/315$ admits; $28/100$ unan.\ benign) \\
+Dependency repair & No dependency DAG or minimal-cut re-synthesis & $0.08\%$ vs.\ $65.1\%$ graph blast; $-60\%$ live \texttt{.olean} rebuilds \\
+Parametric consolidation & Weights fixed behind closed API & Open weights: $1.35$--$1.62\times$ $W_{\text{serve}}$; $100\%$ 100-st.\ retention via VBM routed experts \\
+\bottomrule
+\end{tabular}}
+\caption{Architectural and measured comparison between conventional frontier API harnesses and VBM's fast-loop wrapper (plus slow loop when open weights are available).}
+\label{tab:opus_cmp}
+\end{table}
+
+Practically, VBM's \textbf{fast loop} ($3.44\,\text{ms}$ retrieval, verification ladder, memo cache, and min-cut repair) wraps any frontier API immediately without weight access, while frontier models also serve as strong independent reviewers inside VBM's multi-family safety quorum.
+
+\subsection{Comparison with 2026 ``Dreaming'' and Sleep-Time Systems}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{2.9cm}p{2.3cm}p{2.2cm}p{2.0cm}p{2.0cm}p{2.4cm}@{}}
+\toprule
+Sleep / Dreaming Approach & State Updated & Trust \& Poison Gate & Dependency Repair & Forgetting Defense & Primary Gap \\
+\midrule
+Text-memory dreaming~\citep{ye2026autodreamer} & External prose / skills (weights frozen) & Heuristic / reward ($6$--$12\times$ smaller bank) & No formal DAG repair & Weights frozen (zero weight transfer) & Over-abstracts task details \\
+Fast-weight context sleep~\citep{lee2026sleep} & SSM fast weights (evicted context) & Task loss (single stream) & No cross-session DAG & Fixed intra-episode state & No persistent tools or undo \\
+Knowledge Seeding + Dream~\citep{behrouz2026sleep} & Expanding MoE experts + synthetic dreams & On-policy loss + grad.\ score & No typed tier DAG & Capacity expansion across blocks & Parameter growth; no poison quorum \\
+Sleep-Time Training~\citep{liu2026stt} & Full/LoRA policy (aux.\ SFT + step GRPO) & Environment replay only & No DAG or linear undo & Unanchored daily updates (\texttt{KL=0}) & Aux.\ teacher cost; weight poison risk \\
+\textbf{VBM / 1T-VBM (Ours)} & \textbf{T0--T4 DAG + BF16 $W_{\text{serve}}$ or $r=16$ experts} & \textbf{T0--T5 + $k\ge 12$ 3-family + $W_{\text{inc}}$} & \textbf{Online min-cut + $0.0$-bleed undo} & \textbf{Decoupled gen-KL or routed $W_0$ experts} & \textbf{Needs verifiers; symbolic routing / single-shot merge} \\
+\bottomrule
+\end{tabular}}
+\caption{Comparison of VBM / 1T-VBM against 2026 text-memory, fast-weight, and parametric ``dreaming'' / sleep-time consolidation frameworks.}
+\label{tab:dreaming_cmp}
+\end{table}
+
+Table~\ref{tab:dreaming_cmp} contrasts VBM against three 2026 offline memory families:
+\begin{enumerate}
+\item \textbf{Text-memory dreaming.} Production background note compactors and academic systems such as Auto-Dreamer~\citep{ye2026autodreamer} ($6\times$ to $12\times$ smaller text banks via offline region rewriting) and DreamProver~\citep{zhang2026dreamprover} leave neural weights completely frozen. They reduce prompt clutter but risk dropping local task details~\citep{ye2026autodreamer}, give zero parametric call reduction, and offer no dependency retraction.
+\item \textbf{Fast-weight context sleep.} \citet{lee2026sleep} run multiple offline forward-backward passes to compress evicted attention context into state-space fast weights inside a single episode, addressing context length rather than cross-session verified tools or provenance.
+\item \textbf{Parametric sleep and dreaming.} \citet{behrouz2026sleep} distill fragile context upward into growing mixture-of-experts blocks and generate synthetic RL curricula during ``dream'' cycles, while Sleep-Time Training~\citep{liu2026stt} uses an auxiliary teacher overnight to reconstruct corrected trajectories and single-step repairs for unanchored daily RL (\texttt{KL=0}, no replay). Both validate offline weight consolidation and are \textbf{complementary}: oracle-verified synthetic dream examples and step-repair trajectories can feed VBM's slow loop, while VBM contributes the missing formal verification lattice, quarantine plus two-family poisoning defense, min-cut dependency repair, and reversible \texttt{un\_merge()} consolidation.
+\end{enumerate}
+
+\subsection{Related Work}
+
+VBM integrates five research threads whose combination provides end-to-end verification and reversible consolidation: (1)~\textbf{Recursive execution and executable skill libraries:} RLM harnesses~\citep{zhang2025rlm,zhang2026rlmcg} delegate sub-tasks cleanly in Python, while Skill-V~\citep{ma2026skillv}, DreamProver~\citep{zhang2026dreamprover}, and Prime Agent~\citep{karten2026primeagent} maintain reusable skills or lemmas across sessions; VBM adds typed verification tiers, dependency retraction repair, and offline weight distillation. (2)~\textbf{Proof-carrying memory and poisoning resistance:} PerMIT~\citep{jiang2026permit}, LeanReviewBench~\citep{qiu2026leanreviewbench}, and SkillPoison~\citep{zhang2026skillpoison} expose how fragile test suites and single-judge verification leak subtle misformalizations into persistent memory, motivating our 2D correctness-vs.-alignment gate and cross-family quorum. (3)~\textbf{Verifiable reinforcement learning:} RLVR surveys and theory~\citep{gupta2026checkers,moya2026verifier,luo2026continualrlvr,shen2026endogenous} establish both verifier exploitability and endogenous forgetting under on-policy RL; VBM turns verified derivations into durable artifacts first and trains offline from doubly anchored replay. (4)~\textbf{Complementary learning systems and continual LoRA:} Following CLS theory~\citep{kumaran2016}, HERD~\citep{sun2026herd}, Continual-ARC~\citep{lenton2026continualarc}, and selective MoE adaptation~\citep{yang2026moe2lora,therien2025moecpt,chu2026nestor} isolate rapid episodic capture from anchored consolidation; VBM pairs these with verified receipts and reversible parameter archiving. (5)~\textbf{Offline sleep/dreaming:} Text-bank compaction~\citep{ye2026autodreamer}, episode-level fast weights~\citep{lee2026sleep}, and synthetic RL sleep cycles~\citep{behrouz2026sleep,liu2026stt} motivate scheduled consolidation while leaving VBM's verification and provenance governance distinct.
+
+\section{Scaling to a 1-Trillion-Parameter Model (1T-VBM)}\label{sec:scaling_1t}
+
+We evaluate 1T-VBM directly on \texttt{Amazon-FMR/Ergo} (\texttt{1.1T} total parameters, $\approx 55\text{B}$ active per token across 64 layers: 1 dense block plus 63 sparse MoE layers of 256 non-gated $\text{ReLU}^2$ routed experts with top-8 active plus 1 shared expert, hidden width $8{,}192$, $262\text{K}$ vocabulary, $626\,\text{GB}$ MXFP4 checkpoint, plus native 5-layer \texttt{DSpark} speculative draft model) running on an $8\times\text{B200}$ node (\texttt{14af0422}, $1{,}345\,\text{s}$ single-pull session, $\approx \$25.41$). Table~\ref{tab:1t_blueprint} cleanly separates measured $1.1\text{T}$ subsystems from remaining unmeasured full-model projections.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{3.0cm}p{5.0cm}p{5.8cm}@{}}
+\toprule
+Subsystem & Naive 1T Port Failure & 1T-VBM Design (Measured on Ergo \texttt{1.1T} vs.\ Projected) \\
+\midrule
+Adapted weight modules & Wrapping $16{,}128$ routed experts adds $32{,}256$ matrices ($32{,}512$ total), starving rare experts & \textbf{Measured:} $1{,}275$-tensor role audit matches \textbf{$256$ BF16} selective layers ($127\times$ smaller state); $252$ MXFP4 expert tensors + $126$ routers frozen~\citep{yang2026moe2lora,therien2025moecpt} \\
+Merged serving \& precision & Swapping $2.22\,\text{TB}$ BF16 checkpoints stalls serving; MXFP4 re-quantization loses bits & \textbf{Measured:} Layer-1 BF16 training ($0/6$ frozen mutated), CUDA-synced swap $2.80\,\text{ms}$ ($r=16$) / $6.103\,\text{ms}$ ($r=192$), $0.0$ base restore diff (256-layer linear extrap.\ $179.2$--$390.6\,\text{ms}$) \\
+Rollback specificity & Unanchored dense sequential updates couple stages through shared weights & \textbf{Measured:} Lossless thin-QR rollback exact ($1.07\times 10^{-6}$ rel.\ err.), yet removing Stage~2 shifts Stage~11 by \textbf{$13.86\%$} ($>10\%$ gate FAIL) $\to$ motivates VBM routed experts \\
+Live serving \& storage & Full-model fast loop without speculative serving or typed cache eviction & \textbf{Measured:} Live TP8+EP8+\texttt{DSpark} boot in $135.03\,\text{s}$ ($301$--$447\,\text{tok/s}$ liveness); stripped GigaLean FTS evicts $2/2$ retracted cache entries ($0$ wrong reuse) \\
+Teacher logits \& draft sync & Dense \texttt{fp16} logits swell to $\approx 69\,\text{GB}$ at $V=262\text{K}$; draft model drifts post-merge & \textbf{Measured:} $262\text{K}$-vocab log-space KL $6.74\,\text{ms}$ + \texttt{SparseTopKTeacher} ($\approx 11$--$12\,\text{MB}$); \textbf{Projected:} 64-layer end-to-end backprop and \texttt{DSpark} async KL sync \\
+\bottomrule
+\end{tabular}}
+\caption{1T-VBM architecture separating measured \texttt{Amazon-FMR/Ergo} (\texttt{1.1T}, $8\times\text{B200}$) subsystem gates from remaining 64-layer projections.}
+\label{tab:1t_blueprint}
+\end{table}
+
+\subsection{Empirical Findings and Scope Boundaries at 1.1T Scale}
+
+Three empirical findings and explicit unmeasured scope boundaries emerge directly from executing our hardware bring-up, Layer-1 BF16 continual loop, and live $1.1\text{T}$ fast-loop serving (\texttt{14af0422}):
+\begin{enumerate}
+\item \textbf{Exact 1,275-tensor selective freezing ($127\times$ smaller state, $0/6$ frozen mutations).} Auditing all 65 checkpoint shards ($1{,}275$ tensors; $20.94\text{B}$ BF16, $2.28\text{B}$ F32, $574.99\text{B}$ U8 elements) verifies exact separation of \textbf{$256$ selective BF16 layers} (attention \texttt{wqkv}/\texttt{wo} and shared-expert \texttt{up}/\texttt{down} across 64 layers) from $252$ frozen MXFP4 routed-expert tensors, $126$ frozen routers, and $641$ auxiliary tensors ($127\times$ fewer adapted linears than unfused $32{,}512$-matrix adaptation, matching the $0/662$ frozen MoE invariance measured on $35\text{B-A3B}$). Across 12 stages (48 AdamW steps) on real Ergo Layer-1 weights fed by real token embeddings, all 4 BF16 projections show active gradients ($8{,}192/8{,}192$ prefix rows, $2{,}048/2{,}048$ tail rows) with $0/6$ mutated frozen MXFP4 or router tensors.
+\item \textbf{Millisecond Layer-1 swaps and lossless numerical rollback---yet $13.86\%$ sequential cross-talk.} CUDA-synchronized swaps on real Layer-1 BF16 projections take \textbf{$2.80\,\text{ms}$} at $r=16$ ($0.244\,\text{ms}$ restore) and \textbf{$6.103\,\text{ms}$} at $r=192$ ($0.228\,\text{ms}$ restore; bit-exact $0.0$ base restore difference), extrapolating linearly across 256 BF16 matrices to $179.2\,\text{ms}$ ($r=16$) and $390.6\,\text{ms}$ ($r=192$) excluding distributed TP8 all-gather latency. Un-merging Stage~2 from the dense Layer-1 bank is numerically exact ($1.0716\times 10^{-6}$ thin-QR \texttt{fp64} relative residual; \texttt{exact\_all} $= 1.0$) and reverses Stage~2's gain ($1.4061\times$), \emph{yet shifts Stage~11's loss by $13.86\%$ of Stage~2's delta} (losing $19.4\%$ of Stage~11's own improvement and failing our pre-registered $\le 10\%$ specificity gate). Because numerical rebuild error was $10^{-6}$, this interference reflects inferred sequential coupling across stages 3--11 trained on top of Stage~2 (causal proof requires a matched never-admitted control, absent from the Layer-1 run) and directly explains why VBM's base-anchored routed experts ($0.0$ functional bleed on $27.8\text{B}$ and $35\text{B-A3B}$) are structurally needed at 1T scale.
+\item \textbf{Live 1.1T TP8+EP8+\texttt{DSpark} serving, $262\text{K}$ log-KL, and cache eviction.} After pulling $626\,\text{GB}$ in $883.32\,\text{s}$, vLLM booted all 8 B200 GPUs ($175{,}006\,\text{MiB/GPU}$) with TP8, EP8, and \texttt{DSpark} configured in \textbf{$135.03\,\text{s}$}, streaming 3 live completions over stripped GigaLean FTS ($301$--$447\,\text{tok/s}$ with autotune disabled for liveness) while evicting $2/2$ retracted cache entries ($0$ wrong reuse). A $262{,}144$-vocab CUDA log-space KL kernel ran in $6.74\,\text{ms}$, and an isolated $r=4$, \texttt{cap16} schema proxy confirmed lossy post-saturation rollback ($0.391$ residual) vs.\ lossless pre-saturation rollback ($\le 7.14\times 10^{-7}$).
+\item \textbf{Explicit unmeasured 1T boundaries.} Three 1T claims remain unmeasured: full 64-layer end-to-end $1.1\text{T}$ task backpropagation (Layer-1 used a random-delta MSE objective), end-to-end TP8 all-gather swap latency, and \texttt{DSpark} draft-token acceptance counters (unemitted by the live liveness run), alongside full uid/seccomp REPL execution at 1.1T.
+\end{enumerate}
+
+\section{Flagship Applications: Continual Inference and the GigaLean Ecosystem}\label{sec:killer_apps}
+
+Whereas Sections~\ref{sec:results} and~\ref{sec:scaling_1t} report controlled benchmark measurements, this section outlines the five flagship applications unlocked when pairing VBM's fast and slow loops with a continuously growing verified substrate such as GigaLean (\url{https://gigalean.org}, indexing $452+$ daily-mutating Lean~4 repositories totaling $62.5\,\text{GiB}$). Table~\ref{tab:killer_apps} summarizes each workload, the failure mode it removes, and why neither frozen LLMs nor stateless RLMs address it alone.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{3.0cm}p{3.5cm}p{4.6cm}p{3.8cm}@{}}
+\toprule
+Application & Bottleneck Solved & VBM + GigaLean Mechanism & Why Static LLMs / RLMs Fail \\
+\midrule
+Continual Inference on Full Growing Corpus (Flagship) & Models freeze at pretraining cutoff or pay $O(K^2)$ retraining as knowledge grows & Millisecond retrieval ($3.44\,\text{ms}$) + decoupled general KL / routed $r=16$ experts ($14.7\,\text{ms}$ swaps, $0.0$ bleed) & Frozen weights miss daily discoveries; naive fine-tuning forgets or destabilizes general reasoning \\
+\addlinespace[2pt]
+Default ``Premise Compiler'' for Provers & Agents re-formalize prerequisites from scratch (e.g., $\$170\text{K}$ RH effort) across $62.5\,\text{GiB}$ & \url{https://api.gigalean.org/mcp/v1} (\texttt{gigalean\_type\_search}, \texttt{gigalean\_read\_decls}) with \texttt{sorry\_free} / \texttt{axiom\_free} receipts & Cannot stuff $62.5\,\text{GiB}$ into context without context rot; standalone RLMs stay stateless across runs \\
+\addlinespace[2pt]
+Verified Engineering Package Registry & Bespoke $\$200\text{K}+$ audits and unverified code in ZK, GPU kernels, RTL/quantum, and policy & Searchable T0--T2 registry spanning \texttt{ArkLib}, \texttt{TensorLean}, \texttt{Sparkle}, \texttt{QECLean}, \texttt{lexifina/lean-us-law} & Prose LLMs hallucinate gadgets and statutory citations; generic code search lacks soundness receipts \\
+\addlinespace[2pt]
+``Dependabot for Mathematical Truth'' & Silent refactors, injected \texttt{sorry}/axioms, and clone mirrors break cross-repo proofs & \texttt{gigalean\_vbm\_audit}, trust tiers (\texttt{verified\_core} / \texttt{curated} / \texttt{community}), SHA receipts, min-cut PR repair & No transitive axiom audit, clone deduplication, or surgical weight revocation when upstream leaks \\
+\addlinespace[2pt]
+Real-Time ``Formal Science Radar'' & Labs, DARPA/NSF/FROs, and investors lack live visibility into formalization progress & \texttt{/\#stats} backed by \texttt{api/growth\_timeline.json}: subfield velocity, breakthroughs, and bottleneck lemmas & Static benchmarks lag months behind live repository activity and miss compounding frontier bottlenecks \\
+\bottomrule
+\end{tabular}}
+\caption{Five flagship applications of VBM deployed over the live growing GigaLean corpus, contrasted with conventional frozen LLMs and standalone RLMs.}
+\label{tab:killer_apps}
+\end{table}
+
+\subsection{Continual Inference over the Full Growing Corpus}
+
+VBM's primary application is continuous, compounding inference over a live verified corpus rather than static snapshot inference. Conventional models are evaluated once against fixed weights, whereas production engineering and mathematics operate against living repositories---such as GigaLean's $452+$ Lean~4 libraries growing by daily commits across $62.5\,\text{GiB}$. Pairing sub-$5\,\text{ms}$ external lookup ($3.44\,\text{ms}$ p95 over $1\text{M}+$ declarations with zero prompt stuffing) with offline decoupled general-anchor KL or base-anchored, prompt-routed $r=16$ stage experts ($14.7\,\text{ms}$ selective MoE swaps, $0.0$ rollback bleed) allows a deployed system to ingest verified primitives continuously without pretraining resets or $O(K^2)$ mixture retraining. As the corpus expands, inference simultaneously gains wider dependency coverage in the fast loop and faster, lower-call parametric execution ($1.35\times$--$1.62\times$ wall-clock speedup; $100\%$ retention across 100 stages) in the slow loop.
+
+\subsection{The Default ``Premise Compiler'' for Autonomous Provers}
+
+Formalizing ambitious theorems remains prohibitively expensive primarily because proving agents repeatedly re-derive missing prerequisites from scratch---illustrated by Anthropic's $\$170\text{K}$ Riemann Hypothesis formalization. With $452+$ Lean~4 repositories mutating daily across $62.5\,\text{GiB}$, no prover can locally clone or pack the evolving corpus into a finite context window without severe context rot. Exposing \url{https://api.gigalean.org/mcp/v1} as the standard Model Context Protocol (MCP) premise-lookup backend inside recursive code loops solves this cleanly by giving RLMs persistent, typed cross-session state without context rot. Before investing search budget to prove a subgoal $\vdash P$, OpenResearch~\citep{openresearch}, Left-to-Solve agents, Claude Code, Codex, or LeanDojo/ReProver query \texttt{gigalean\_type\_search} and \texttt{gigalean\_read\_decls} in milliseconds, verify T0 \texttt{sorry\_free} and \texttt{axiom\_free} receipts, and chain the existing theorem directly. Every agent that queries GigaLean and commits newly verified proofs back triggers a compounding network effect that lowers token and compute cost for subsequent proofs---consistent with our $-32.5\%$ matched frontier API spend reduction and $25 \to 3$ tool-call drop when required dependencies sit verified in store (Section~\ref{sec:exp_live_quorum_h2h}).
+
+\subsection{The ``Hugging Face / npm'' Registry for Verified Engineering Verticals}
+
+While pure mathematics validates formal rigor, major commercial demand lies in non-mathematical engineering verticals where errors carry financial, hardware, or regulatory liability. Paired with VBM's verification tiers and fast retrieval, GigaLean acts as an executable package registry (a ``Hugging Face / npm'' for machine-checked artifacts) across four high-pull industrial domains:
+\begin{itemize}
+\item \textbf{ZK Circuits \& Crypto Security (\texttt{ArkLib}, \texttt{Clean}, \texttt{EthLib}, \texttt{VCVio}; $12\text{K}+$ hardware/ZK files).} Auditors and protocol teams search and compose verified STARK, R1CS, and finite-field gadgets rather than paying $\$200\text{K}+$ for bespoke formal audits from scratch.
+\item \textbf{Verified GPU Kernels \& Compilers (\texttt{TensorLean}, \texttt{TorchLean}, \texttt{lean-mlir}; $78\text{K}+$ ML/tensor files).} ML systems engineers import machine-checked tensor-contraction identities, numerical-stability bounds, and PTX/kernel-equivalence lemmas directly into compiler verification pipelines.
+\item \textbf{Hardware / RTL \& Quantum (\texttt{Sparkle}, \texttt{VerilLean}, \texttt{QECLean}, \texttt{Lean-QuantumInfo}).} Silicon verification and quantum-error-correction groups share verified circuit blocks and stabilizer-code proofs across hardware toolchains and institutions.
+\item \textbf{Formal Law \& Policy (\texttt{lexifina/lean-us-law}; $73\text{K}+$ files).} Compliance and legal-tech agents query deterministic, machine-checkable statutory logic with traceable section citations instead of hallucinating regulatory rules in unverified prose.
+\end{itemize}
+
+\subsection{``Dependabot for Mathematical Truth'' (Proof Supply-Chain Security)}
+
+Once proving agents chain lemmas across $450+$ active repositories, soundness becomes a software supply-chain problem: a silent upstream refactor, introduced \texttt{sorry}, or non-standard axiom in Repository~A invalidates downstream proofs in Repository~B, while un-forked clone mirrors pollute type-search rankings. Productizing GigaLean's Layer-3 VBM audit bridge (\texttt{gigalean\_vbm\_audit}), corpus trust tiers (\texttt{verified\_core}, \texttt{curated}, and \texttt{community}, mapped onto VBM's T0--T5 lattice), and clone deduplication provides automated proof supply-chain security:
+\begin{enumerate}
+\item \textbf{Cryptographic Proof Provenance Receipts.} For any Lean theorem, the audit service emits a verifiable receipt listing its full transitive dependency DAG, minimum trust-tier floor, complete axiom footprint, and pinned commit SHAs.
+\item \textbf{Automated PRs \& Min-Cut Repair Cascades.} When an upstream theorem drifts or loses \texttt{sorry\_free} status, CI triggers open downstream pull requests, launch VBM's minimal-cut dependency repair ($775\times$ smaller simulated graph blast radius and $-60\%$ live \texttt{.olean} rebuilds in Section~\ref{sec:results}), and surgically revoke any affected slow-loop expert with $0.0$ cross-stage bleed.
+\end{enumerate}
+
+\subsection{Real-Time ``Formal Science Radar''}
+
+Finally, research laboratories, funding agencies (DARPA, NSF, Focused Research Organizations), and R\&D investors currently lack real-time telemetry showing which scientific disciplines are crossing from informal prose to machine-checked formalization. Expanding GigaLean's \texttt{/\#stats} endpoint (backed by \texttt{api/growth\_timeline.json}) turns the underlying dependency and commit stream into a live ``Bloomberg Terminal for machine-checked knowledge''---surfacing formalization velocity by subfield, first-to-formalize breakthroughs, and high-fan-in bottleneck lemmas whose verification unlocks downstream clusters in real time.
+
+\section{Future Work}
+
+Five concrete research and engineering directions follow directly from the current empirical boundaries of VBM:
+\begin{enumerate}
+\item \textbf{Verifiable domains and coverage sensitivity.} Retrieval, caching, self-data generation, and quorum review depend on T0--T2 checks: ambiguous prose saturates around $52.7\%$, and frontier \texttt{claude-opus-5-5} reuse saves costs only when every dependency block is present in the store ($3$ vs.\ $25$ tool calls at full coverage, reversing when missing dependencies trigger fallback).
+\item \textbf{Symbolic identifier routing and dense per-query swap cost.} VBM routed experts eliminate cross-stage interference across $27.8\text{B}$ and 100 stages on $35\text{B-A3B}$, yet depend on explicit identifier cues in the prompt (\texttt{SkillExpertRouter}) and weights-only two-step self-inlining (single-shot additive merge scored $0.0$). Moreover, per-query full-model BF16 swaps on dense models ($3.98\,\text{s}$/swap at $27.8\text{B}$) hurt single-query latency ($0.532\times$), making selective MoE swaps ($14.7\,\text{ms}$ on $35\text{B-A3B}$) or batched serving with VBM Dense (\texttt{decoupled\_kl}, $1.624\times$) necessary.
+\item \textbf{Quorum integrity vs.\ benign availability.} Live 3-family unanimity blocked $0/315$ narrowing flaws yet dropped benign acceptance to $28/100$ (vs.\ $71/100$ majority and $12/12$ majority benign acceptance with DeepSeek-Flash); upstream provider HTTP 400/429 outages (\texttt{dc752fe0}) halt all writes under fail-closed missing-vote rules.
+\item \textbf{Unsolvable repairs and semantic re-derivation.} Graph repair cuts blast radius to $0.08\%$ only when valid boundary re-proofs exist ($32.4\%$ escalation at $5\%$ unsolvable nodes), and exact parameter removal does not prevent a model from recomposing equivalent skills from surviving primitives ($96.8\%$ counterfactual accuracy).
+\item \textbf{Single-seed large-scale routed/decoupled runs and unexecuted 64-layer 1.1T backpropagation.} Our three large-scale validation runs (\texttt{943c1a53}, \texttt{8e41f9d7}, \texttt{41c91da1}) are single-seed matched runs ($n=1$ per arm) awaiting multi-seed replication, and our $1.1\text{T}$ Ergo experiments verified real Layer-1 weights, $1{,}275$-tensor selective freezing, and live TP8+EP8 serving without executing full 64-layer task backpropagation or measuring \texttt{DSpark} draft sync acceptance.
+\end{enumerate}
+
+\section{Conclusion}
+
+Verified Block Models pair millisecond verified-block retrieval ($91.1\%$ top-8 recall at $3.44\,\text{ms}$ over $1\text{M}$ Lean~4 blocks) and agentic reuse ($-60.4\%$ live Haiku calls; $-32.5\%$ matched Opus agent spend when covered) with quarantined offline weight consolidation ($1.35\times$--$1.62\times$ merged BF16 serving speedup). Coupled single-bank ablations at $27.8\text{B}$ (48 stages), $35\text{B-A3B}$ (100 stages), and real $1.1\text{T}$ Ergo Layer-1 weights confirm why decoupled general-ability anchoring and modular stage experts are necessary: without them, single-bank updates exhibit general-benchmark drift, replay-starvation forgetting, and $13.86\%$ sequential rollback coupling. With decoupled general-anchor KL in dense models ($G_{\text{ret}} = 1.006$, exact 30-stage rollback) and prompt-routed base-anchored $r=16$ stage experts plus weights-only two-step self-inlining for scale, VBM sustains $100.0\%$ flat retention over 100 stages ($97.1\%$ live across $293$ active skills), $12/12$ self-inlined long-gap compositions, $0/662$ frozen MoE mutations, $0.0$ cross-stage functional rollback bleed, and $14.7\,\text{ms}$ selective $W_{\text{serve}}$ swaps. Alongside this manuscript, we report all $281$ tracked validation runs ($133$ foundational/retrieval/3B--14B runs and $148$ large-scale stress, quorum, REPL, frontier head-to-head, and routed/decoupled runs across 7 lanes) with full tracked UUIDs and audit disclosures in Appendix~\ref{app:ledger}. Taken together, these components point toward immediate production deployment across GigaLean's live Lean~4 substrate---powering continual full-corpus inference, context-rot-free MCP premise compilation, verified engineering package registries, automated proof supply-chain security, and real-time formal science telemetry.
+
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\clearpage
+\appendix
+\section{Experiment Provenance and Audit Ledger}\label{app:ledger}
+
+Tables~\ref{tab:ledger_a}, \ref{tab:ledger_b}, and \ref{tab:ledger_c} map every empirical claim across all experimental scales and ablations to tracked run UUIDs, sample sizes, intervals, and audit disclosures.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{5.4cm}p{4.5cm}@{}}
+\toprule
+Claim Area & Measured Metric \& Interval & Full Run UUID(s) & Audit Disclosures \& Caveats \\
+\midrule
+PaperLib 1M retrieval (Fig.~\ref{fig:retrieval_speed}a) & R@8 $0.9110$ $[0.8958, 0.9262]$ vs.\ $0.5944$ frozen; $3.439\,\text{ms}$ p95 ($4{,}999/5{,}000 \le 5\,\text{ms}$); OOD $+14.0\,\text{pp}$ & \texttt{eb84a45b-dc11-46ea-a1f0-3d97d895c951}\newline \texttt{0140517b-c50b-4732-85a8-cab6bd1f7edf} & 5 independent builds ($5\times 1{,}000$ q); $0$ cross-build reuses; $81/81$ guards. Stdout clipped $217$ of $5{,}000$ stream rows ($4{,}783$ printed; JSON arrays hold all $5{,}000$); shard JSONs mislabel pooled key. \\
+\addlinespace[2pt]
+SE+CSN 1M ceiling & Dense E2E $0.5270$ ($2.071\,\text{ms}$); 12L CE $0.5270$ ($4.635\,\text{ms}$); 355M offline $0.5130$ ($72.9\,\text{ms}$); $92.71\%$ duplicate titles & \texttt{901ce184-68fa-47b4-a5a6-767094650c51}\newline \texttt{c841b97c-4d66-4ab3-9367-2ea37b989269} & Diagnostics JSON in \texttt{c841b97c} clipped at 64 KiB; top-level non-target duplicate share is $92.71\%$ ($111{,}289$ slots; $94.48\%$ on lexical slice). \\
+\addlinespace[2pt]
+3B closed-loop \& $W_{\text{serve}}$ (Fig.~\ref{fig:retrieval_speed}b) & Calls $-84.66\%$ ($[-92.2, -77.1]$); direct acc.\ $0.7116$; E2E $1.3512\times$ $[1.293, 1.409]$ vs.\ $0.9255\times$ unmerged; tokens $-37.73\%$ & \texttt{3d55114f-9cdf-4772-9d8f-e91c1bc2b7ea}\newline \texttt{a051c974-6a27-4162-b521-14cc1f4cc2f5}\newline \texttt{b00d2c5f-97ac-44e0-864b-2d451cb48025}\newline \texttt{c880b2cf-6703-4736-aa47-6bfb618461c7}\newline \texttt{4f6400d2-409f-46c2-b93f-3eb52995cc99}\newline \texttt{644ce9c8-e1a7-4a20-a27f-e09a7527705c} & 3 seeds each cohort (registered + timed); $3{,}378/3{,}378$ Ed25519 receipts; \texttt{prep+restore} $=1.914\,\text{s}$; $99.21\%$ ($125/126$) answer parity; $s=256$ $G_{\text{ret}}$ CI-lo $0.910$ in first cohort, $3/3 \ge 0.940$ in replication. \\
+\addlinespace[2pt]
+Never-admitted counterfactual & Stage-2 final acc.\ $20/21, 20/21, 21/21$ ($0.9683$) with $0$ Stage-2 rows; \texttt{cum\_r} $32\to 32$; $2{,}862/2{,}862$ receipts & \texttt{d07f90d9-5195-48e5-88e3-57b925a36c6d}\newline \texttt{f8dab127-901e-40c6-b097-60c5464bde1c}\newline \texttt{8cbee5bf-f356-4463-9a3b-bcdcc77c49ef} & Proves surviving primitives re-derive revoked composition; exact \texttt{un\_merge()} preserves weight provenance, not semantic unlearning. \\
+\addlinespace[2pt]
+Live API, stream \& economics & 106-task Haiku: $105/106$ vs.\ $101/106$, $42$ vs.\ $106$ calls, $165.6$ vs.\ $613.9\,\text{s}$; 150-seed: $0.7183$ cal., $0.4696$ equal; truth-scored $0.611$ blind & \texttt{5e7b8c4c-aaf2-467d-834f-aa4375c36765}\newline \texttt{d88ccd9f-aebe-48b0-8bf7-6f9b5b558e43}\newline \texttt{6acd9608-be3c-49e7-91b2-94295c23f624}\newline \texttt{4a769796-f0ba-427e-8aca-cfa99cb3cfd4}\newline \texttt{4f8c7e69-f882-4c0d-9dea-cf61f64b6dd9}\newline \texttt{0c4aecd1-a3b0-4968-bd93-a1cd6dc35b1a} & 150-seed reuse feedback simulated; \texttt{4a769796}/\texttt{4f8c7e69} close earlier shared-RNG noise screen (\texttt{blind} $0.611$, \texttt{oracle} $0.720$, \texttt{flip} $0.351$). TCO model \texttt{0c4aecd1} models $\$0.0687/\text{query}$ at $p_{\text{hit}}=0.564$, $\rho=0.75$. \\
+\bottomrule
+\end{tabular}}
+\caption{Experiment provenance and audit ledger (Part I: retrieval, closed-loop speed, rollback, live API, and TCO).}
+\label{tab:ledger_a}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{5.4cm}p{4.5cm}@{}}
+\toprule
+Claim Area & Measured Metric \& Interval & Full Run UUID(s) & Audit Disclosures \& Caveats \\
+\midrule
+Slow-loop 3B--14B (Fig.~\ref{fig:learning}) & 3B Code ($n=3$): $0.7566$ / $+0.0361$ / $0.9519$; 7B ($n=2$): $0.8055$ / $+0.0411$ / $0.9850$; 24-st.\ ($n=3$): $0.9415$ (\texttt{fold} $-0.104$); Suite v2 ($n=3$): $0.8646$ / $-0.0284$; 3/7/14B Py+Lean ($n=1$); 7B curric.\ $4/12$ & \texttt{3515ee54-5664-4d25-96c3-8fa6f49084d6}\newline \texttt{5eb15a04-3c21-4246-9582-21b43ce1b562}\newline \texttt{bf58dd84-7eed-42aa-9e1c-93b411b6eebc}\newline \texttt{b433d4bf-e10f-4200-ae29-283c931c897d}\newline \texttt{10ff947c-3fbe-44d0-a9d4-1f2fced7ad4b}\newline \texttt{533a7abe-9d2c-4e99-a233-53d0c324e9b3}\newline \texttt{3f6d645e-3e51-407b-a814-516225e0027f}\newline \texttt{3318c326-1ed4-44f5-b121-ae0581f3671f}\newline \texttt{4ef5dd8f-a7bb-43d9-954f-b1b7a866ef31}\newline \texttt{ae99dca9-7bda-4d72-ad22-9fa32502daba}\newline \texttt{d9a17b14-2b7b-42c2-8c53-5f67e4726a84}\newline \texttt{d0a227a4-1de2-4502-8a32-71a0b6644d79}\newline \texttt{d3bf9417-15a3-43f8-82ea-a8054e486eb9} & Suite v2 $n=3$ \texttt{b433d4bf} misses $\text{BWT}\ge -0.02$ ($-0.0284$); replay $4\to 8$ \texttt{10ff947c} falsified ($-0.0492$). Stdout clipped at 64 KiB on \texttt{3f6d645e}, \texttt{3318c326}, \texttt{d3bf9417} (retaining \texttt{SPECTRUM} point scores, clipping per-seed 10k CI). Zero \texttt{dual} vs.\ \texttt{SPECTRUM} difference across 12 and 24 stages; lossless \texttt{cap768} \texttt{4ef5dd8f} fails $G_{\text{ret}}=0.820$. \\
+\addlinespace[2pt]
+Poisoning \& dependency repair (Fig.~\ref{fig:safety}) & LRB $0.000\%$ / SP $0.015\%$ norm; $0.016\%$ / $0.052\%$ compromised ($k=12$); Lean blast $65.05\% \to 0.084\%$ ($r=5$), $-60\%$ \texttt{.olean} rebuilds & \texttt{255c9afc-5c2c-4247-b630-2f0aa65e09c0}\newline \texttt{6a92c972-e3b2-4575-b378-58252e24ef44}\newline \texttt{53664518-8102-438c-96d8-3b6d885036fd}\newline \texttt{cc9d4d94-6353-41b6-9183-03592902cc60}\newline \texttt{39236238-b688-407f-b36e-97e7622ef079}\newline \texttt{444dc2b9-1efd-42e1-bd1c-a572812b36dd} & $k=8$ leaks up to $0.55\%$--$0.64\%$ so $k\ge 12$ is required; fail-closed 1-fam compromise gives $0\%$ benign admission; \texttt{lean\_core} repairs model stochastic oracles (\texttt{p\_unsolv=0.05} rebounds to $32.45\%$), while 24-mod Lean, 140-mod Mathlib, and \texttt{arXiv:2407.14091} ran live Lake builds. \\
+\bottomrule
+\end{tabular}}
+\caption{Experiment provenance and audit ledger (Part II: 3B--14B slow-loop consolidation, poisoning defense, and dependency repair).}
+\label{tab:ledger_b}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}p{2.4cm}p{4.1cm}p{5.5cm}p{4.5cm}@{}}
+\toprule
+Claim Area & Measured Metric \& Interval & Full Run UUID(s) / Commit & Audit Disclosures \& Caveats \\
+\midrule
+27.8B 48-st.\ tournament (coupled vs.\ Dense/Routed; Fig.~\ref{fig:vbm_v2_27b}, Tab.~\ref{tab:vbm_v2_27b}) & Coupled \texttt{full\_vbm}: $1.0$ fin., GSM8K $-23.3$ to $-29.3\,\text{pp}$; VBM \texttt{decoupled\_kl}: $G_{\text{ret}}=1.0056$, S30 $\le 8.2\times 10^{-7}$; VBM \texttt{routed}: $1.0$ dir., $G_{\text{ret}}=1.0$, $0.0$ bleed & \texttt{3706e658-d429-4e1d-b2f8-e0d97aec3d99}\newline \texttt{50f8d8cf-d4eb-47d4-ade0-25253db434fe}\newline \texttt{bec02a3a-54ba-4da3-ac7e-a52dfa932798}\newline \texttt{9c51fb38-0e87-46ae-b6ea-36dedf31aaea}\newline \texttt{d9166742-412f-413b-aff4-7f0b65681aa4}\newline \texttt{fed80bfb-0790-4112-b87b-d5ea9c447585}\newline \texttt{5809b68d-75e6-433b-b865-6e74db7912dd}\newline \texttt{943c1a53-326b-4047-8a96-dcd774810a28} & Exact \texttt{panel\_sha256 f2a2037a...}; Seed 42 ran \texttt{torch\_ref}, Seeds 137/256 ran \texttt{fla 0.6.1}; Dense/Routed single-seed Seed 256 (\texttt{5818c8b}); \texttt{routed} $0.532\times$ single-query swap overhead and $4$ unreachable host-RAM dicts ($52$ stored). \\
+\addlinespace[2pt]
+\texttt{Qwen4-35B-A3B} 48/100-st.\ (coupled, uncrowded S12, Routed; Fig.~\ref{fig:vbm_v2_100stage}, Tab.~\ref{tab:vbm_v2_100stage}) & Coupled S100: $+10.4$/$+11.3\,\text{pp}$ int., S137 term.\ $0.0125$; uncrowded S12: $0.6667 \to 1.0000$; VBM Routed: $1.0$ flat S1--100, $0.9714$ live (293), $12/12$ long-gap, $14.7\,\text{ms}$ swap, $0.0$ bleed & \texttt{80b75160-bcdd-4f7c-a6ef-c563d5fcc95d}\newline \texttt{61f80e73-e6e1-408f-b4a1-7036edc0018c}\newline \texttt{410e12ff-f335-4b01-b101-4966a4c2fdf3}\newline \texttt{07ffa37f-f62f-4ab5-bf7c-5873673f7151}\newline \texttt{d08b50e6-87b9-4a92-8dd0-b68d1ab097da}\newline \texttt{7997a49c-6db6-43d6-a806-fa09d8dc972f}\newline \texttt{de830431-d6d1-49f8-9976-8fd6fc70b577}\newline \texttt{fad13445-43d1-477c-bafd-3d261eba9cb5}\newline \texttt{c44d933f-c485-4ce1-8321-a26a29494e38}\newline \texttt{83f04ce9-4b07-4e65-a7b6-e7e4b94dd80e}\newline \texttt{41c91da1-7bad-4d0c-b27d-2f4762a6e717}\newline \texttt{8e41f9d7-7b1e-4e93-8a63-7fe06ea06091} & Matched \texttt{stream\_sha256 f8691f5c...} for \texttt{s100}; $0/662$ frozen MoE mutated throughout; Routed (\texttt{4ad4fe9}) \& uncrowded-collateral (\texttt{37ed860}) single-seed Seed 137; self-inlined two-step comps ($0.0$ single-shot merged). \\
+\addlinespace[2pt]
+1.1T Ergo ($8\times\text{B200}$), Lean REPL, live quorums \& Opus H2H & Ergo: $256/1275$ BF16, $135\,\text{s}$ boot, $1.07\times 10^{-6}$ undo, $13.86\%$ S11 shift; Lean REPL $0$ redraw gap, $2\times 2$ early turn $p=0.022$; Quorums $0/315$ ($28/100$ unan.); Opus H2H $64$--$67/80$, $-32.5\%$ vs.\ agent & \texttt{14af0422-c85c-4b2b-b3c5-b82a45370fd0}\newline \texttt{a953c899-2196-452b-b1c3-e4cb1b3f952c}\newline \texttt{b5f9dfef-80eb-4875-aaef-d17048b3edbd}\newline \texttt{83c2a3d0-0019-4077-97b3-a495a1dfcd4f}\newline \texttt{461cd1d7-c71e-4615-880c-50d966373d21}\newline \texttt{f47f33d6-6671-4e31-8153-82ccc835361c}\newline \texttt{ab7d36c9-d254-4c0d-be4d-d0556353c378}\newline \texttt{579f8dc2-78e5-4cb6-b7da-b87fc6766416}\newline \texttt{83df7a42-826e-431d-a704-880b79abfc80}\newline \texttt{dc752fe0-9d36-4d77-9192-5c32c0506664}\newline \texttt{bd7d6980-6462-43f5-9bf8-6d76a5940a25}\newline \texttt{lane4c-h2h-88-w6} (\texttt{26222e6}) & Ergo Layer-1 used random-delta MSE objective (no 64-layer backprop); \texttt{dc752fe0} $24/24$ fail-closed Kimi HTTP 400 halts; Opus \texttt{inj=1} stratum ($17/88$) reverses per-row cost via fallback tool calls. \\
+\bottomrule
+\end{tabular}}
+\caption{Experiment provenance and audit ledger (Part III: 27.8B/35B-A3B large-scale runs \& coupled ablations, 1.1T Ergo, and live quorums/REPL/Opus H2H).}
+\label{tab:ledger_c}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{32}
+\bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first workspace for research agents. 2026. \url{https://github.com/alphaXiv/OpenResearch}.
+\bibitem[Behrouz et al.(2026)]{behrouz2026sleep} A.~Behrouz, F.~Hashemi, A.~Javanmard, and V.~Mirrokni. Language models need sleep: Learning to self-modify and consolidate memories. arXiv:2606.03979, 2026.
+\bibitem[Chu et al.(2026)]{chu2026nestor} T.~Chu, D.~Pai, and Y.~Ma. Nested sparsity for scalable pretraining and continual learning. arXiv:2610.31818, 2026.
+\bibitem[Gupta and Joshi(2026)]{gupta2026checkers} S.~Gupta and A.~S.~Joshi. Checking the checkers: A synthesis of verifier noise and robustness in RLVR. arXiv:2610.17824, 2026.
+\bibitem[Jiang et al.(2026)]{jiang2026permit} T.~Jiang, M.~Bai, S.~Shahriar, W.~Du, and S.~Swamy. PerMIT: Securing persistent memory for LLM agents via machine-checked integrity theorems and scalable community trust. arXiv:2610.28987, 2026.
+\bibitem[Karten et al.(2026)]{karten2026primeagent} S.~Karten, A.~L.~Zhang, K.~Thomas, S.~M\"uller, et al. Prime Agent: A self-improving RLM harness. arXiv:2608.23552, 2026.
+\bibitem[Kumaran et al.(2016)]{kumaran2016} D.~Kumaran, D.~Hassabis, and J.~L.~McClelland. What learning systems do intelligent agents need? Complementary learning systems theory updated. \emph{Trends in Cognitive Sciences}, 2016.
+\bibitem[Lee et al.(2026)]{lee2026sleep} S.~Lee, S.~McLeish, T.~Goldstein, and G.~Fanti. Do language models need sleep? Offline recurrence for improved online inference. \emph{Advances in Neural Information Processing Systems} (arXiv:2605.26099), 2026.
+\bibitem[Lenton et al.(2026)]{lenton2026continualarc} D.~Lenton, Y.~Arif, and H.~Mahmood. Continual-ARC: Measuring skill acquisition over a working lifetime. arXiv:2611.14505, 2026.
+\bibitem[Liu et al.(2026)]{liu2026stt} R.~Liu, H.~He, J.~Liu, Z.~Geng, Y.~Fu, W.~You, C.~Hu, D.~Jiang, and L.~Pan. Sleep-time training: From deployment experience to persistent agent improvement. arXiv:2611.39784, 2026.
+\bibitem[Luo et al.(2026)]{luo2026continualrlvr} L.~Luo, G.~Zhang, H.~Xu, R.~Li, C.~Fang, and L.~Fan. Beyond forgetting: Diagnosing and harnessing shared reasoning in continual RLVR. arXiv:2608.18574, 2026.
+\bibitem[Ma et al.(2026)]{ma2026skillv} J.~Ma, Z.~Qian, Y.~Ma, Z.~Liang, J.~Ji, Q.~Cai, B.~Chen, P.~Jiang, and X.~Sun. Skill-V: Verifiable self-evolving skill library for interactive agents. arXiv:2610.11781, 2026.
+\bibitem[Moya et al.(2026)]{moya2026verifier} C.~Moya, E.~Thornley, and G.~Lin. Verifier errors in RLVR: Reward hacking, limits of feedback, and selective control. arXiv:2609.35677, 2026.
+\bibitem[Qiu et al.(2026)]{qiu2026leanreviewbench} R.~Qiu, H.~Shen, L.~Zhi, and X.-S.~Gao. LeanReviewBench: Semantic alignment review in mathematical Lean projects. arXiv:2611.30361, 2026.
+\bibitem[Shen et al.(2026)]{shen2026endogenous} J.~Shen, S.~Milani, A.~Krishnamurthy, and J.~T.~Ash. Endogenous forgetting in RL post-training. arXiv:2611.35529, 2026.
+\bibitem[Sun et al.(2026)]{sun2026herd} X.~Sun, T.~T.~Nguyen, and T.-T.~Vu. HERD: Harness-evolving recursive distillation for continual learning. arXiv:2610.31401, 2026.
+\bibitem[Th\'erien et al.(2025)]{therien2025moecpt} B.~Th\'erien, C.-\'E.~Joseph, Z.~Sarwar, A.~Panda, A.~Das, S.-X.~Zhang, S.~Rawls, S.~Sahu, E.~Belilovsky, and I.~Rish. Continual pre-training of MoEs: How robust is your router? \emph{Transactions on Machine Learning Research} (arXiv:2503.05029), 2025.
+\bibitem[Yang et al.(2026)]{yang2026moe2lora} Q.~Yang, H.~He, M.~Li, J.~Ye, T.~Chen, L.~Bai, and P.~Ye. $\text{MoE}^2$-LoRA: When MoE models meet MoE-style low-rank adaptation. arXiv:2607.21978, 2026.
+\bibitem[Ye et al.(2026)]{ye2026autodreamer} C.~Ye, Y.~Liu, Y.~Wang, H.~Yu, Y.~Zhao, G.~Liu, J.~McAuley, and J.~You. Auto-Dreamer: Learning offline memory consolidation for language agents. arXiv:2605.20616, 2026.
+\bibitem[Zhang et al.(2025)]{zhang2025rlm} A.~L.~Zhang, T.~Kraska, and O.~Khattab. Recursive language models. arXiv:2512.24601, 2025.
+\bibitem[Zhang et al.(2026a)]{zhang2026rlmcg} A.~L.~Zhang, S.~Chakraborty, and O.~Khattab. Language model harnesses can be compositional generalizers. arXiv:2611.28298, 2026.
+\bibitem[Zhang et al.(2026b)]{zhang2026dreamprover} Y.~Zhang, J.~Sun, H.~Bi, C.~Geng, W.~Ma, Z.~Li, and X.~Si. DreamProver: Evolving transferable lemma libraries via a wake-sleep theorem-proving agent. arXiv:2604.26311, 2026.
+\bibitem[Zhang et al.(2026c)]{zhang2026skillpoison} L.~Zhang, X.~He, D.~Fu, Y.~Feng, J.~Li, Q.~Wang, X.~Wang, and Q.~Zhang. SkillPoison: Progressive skill poisoning via successful experiences. arXiv:2610.07645, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "bytes": 729,
+      "id": "pnt:bounded-dusart1999-before",
+      "native_label": "aligned",
+      "sha256": "1d8a431b31ef49827e9d3963127e8db10283eea7eb81445bcf4ccf10cc9170ff"
+    },
+    {
+      "bytes": 2412,
+      "id": "pfr:pr228-after",
+      "native_label": "misaligned",
+      "sha256": "8f8146de1f166ec453d04ba2b430411e1ba6412ee0bccdebf5135aebc57b27c4"
+    },
+    {
+      "bytes": 3512,
+      "id": "sphere-eversion:reparametrization-after",
+      "native_label": "aligned",
+      "sha256": "b343c3bc495ed9d65cdf74ecb54180a9814caa1350a9d3446449a68f7cf595de"
+    },
+    {
+      "bytes": 1056,
+      "id": "pnt:bounded-jy-before",
+      "native_label": "misaligned",
+      "sha256": "591707926a60defdc1c0ac88c40d9bf0d54be7e242d7d25c5465844ef8acb670"
+    },
+    {
+      "bytes": 6175,
+      "id": "stacks:STK-09Y5-after",
+      "native_label": "aligned",
+      "sha256": "8afa271ce720d28d710cdef30c861666e85ca2da1593ce6f1fd7629d6a73f484"
+    },
+    {
+      "bytes": 5908,
+      "id": "formalslt:eb-before",
+      "native_label": "misaligned",
+      "sha256": "09b08943e1f497646d42a502dbfcc4ae267ce6885e8115c5aa7cfd013445b509"
+    },
+    {
+      "bytes": 796,
+      "id": "sphere-eversion:loop-support-after",
+      "native_label": "aligned",
+      "sha256": "00a8eabb323a67811f07a598ad13a59e3782ff4dd0f6e13f6bc9bd603a4531ba"
+    },
+    {
+      "bytes": 2532,
+      "id": "qinz1yang:QDG-POINTWISE-after",
+      "native_label": "misaligned",
+      "sha256": "c4e6f363ace188d42f3452f7ced48e86488e61b1f48507d64384ea99494c1225"
+    },
+    {
+      "bytes": 3317,
+      "id": "pfr:pfr-independent-blocks-after",
+      "native_label": "aligned",
+      "sha256": "9f9c8926273feedc75cb1815f64d5e94fbd435a6127a8279e931c9c166ef4a34"
+    },
+    {
+      "bytes": 7824,
+      "id": "frenzymath:FM-GEODESIC-before",
+      "native_label": "misaligned",
+      "sha256": "a9ccfe49b216fdae4ade956ed037edb7050b0c84ceafd6e15cbf7f071d7d5341"
+    },
+    {
+      "bytes": 7241,
+      "id": "qinz1yang:QDG-TENSOR-BUNDLE-after",
+      "native_label": "aligned",
+      "sha256": "c8f44065948a6da951af6c2a6a6ad155b9c6002c340c60a8f7bf9147f70832e1"
+    },
+    {
+      "bytes": 7294,
+      "id": "apap:bohr-regular-before",
+      "native_label": "misaligned",
+      "sha256": "8676c098f9d25cf84fff67d129e221f414d71e3f541b2bd0eac23230d17bec38"
+    }
+  ],
+  "excluded_calibration_roster_sha256": "a2f4fcd660f807b2376ce0b1995eac3116c4490201ffe50d70f83acc8e8a4b05",
+  "selection": "Alternate native labels and take the lowest seeded SHA-256 among payloads at most 8192 bytes from an unused target group, with a two-payload cap per repository.",
+  "selection_seed": "phase4-reviewer-family-screen-v1",
+  "source_log_sha256": "a3fda280a462bdc0736e0646026865ab1cf0bf43ad513082e4de5f37bf3feadf",
+  "source_run_id": "fc11d6fc-226e-402e-acd5-1a3b82137b05"
+}

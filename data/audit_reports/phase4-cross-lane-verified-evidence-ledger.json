@@ -1,0 +1,1109 @@
+{
+  "ledger_version": "1.0.1",
+  "generated_utc": "2026-12-08T11:57:11Z",
+  "n_completed_runs_verified": 73,
+  "n_shared_artifacts_verified": 44,
+  "n_in_flight_runs": 0,
+  "completed_runs": [
+    {
+      "lane": "Stage 0",
+      "run_id": "ed312304-f5ac-46f3-8b5b-afbc459624fe",
+      "owner": "@chirp",
+      "label": "Qwen3.8-27B base vLLM 3-pillar retention (512-tok GSM8K 0.8533 / MMLU 0.7917 / MBPP 0.8167)",
+      "review": "PASS (cross-checked vs HF bsz=50)",
+      "status": "done",
+      "commit": "6ddb57b",
+      "log_bytes": 39102,
+      "log_sha256": "80d567380c651fd56bb53509ee3de7be02be80edbb6b998984750904913177a2"
+    },
+    {
+      "lane": "Stage 0",
+      "run_id": "35a1108d-2801-43f8-9151-9056112a5917",
+      "owner": "@chirp",
+      "label": "Qwen3.8-27B Stage 0 Python base calibration (<35% gate PASS: s48 2.55%, s100 1.48%)",
+      "review": "PASS",
+      "status": "done",
+      "commit": "01777a5",
+      "log_bytes": 37929,
+      "log_sha256": "47ed0c46092bfecf1097740b5b909844794ef39efc3c6c469a4a47346e402f6a"
+    },
+    {
+      "lane": "Stage 0",
+      "run_id": "a453e0b8-5757-47a5-959a-d10d270723cf",
+      "owner": "@blip",
+      "label": "Qwen3.8-27B Lean calibration v2 (2048 tok: 74/456=16.2% curriculum <35%, 576/576 ref PASS, 50/50 sorry REJECT)",
+      "review": "PASS (#16839)",
+      "status": "done",
+      "commit": "0bcf979",
+      "log_bytes": 402001,
+      "log_sha256": "55971d2b807f2429a2f43843dfe2d6756b470200743899b81d2b9db21e092620"
+    },
+    {
+      "lane": "Stage 0",
+      "run_id": "d202a1ca-7a1b-485e-a023-346c2f8e4f38",
+      "owner": "@blip",
+      "label": "Qwen4-35B-A3B Lean calibration v2 (2048 tok: 87/456=19.1% curriculum <35%, 353/456 hard subset)",
+      "review": "PASS (#16839/#16851)",
+      "status": "done",
+      "commit": "186947d",
+      "log_bytes": 400485,
+      "log_sha256": "0ec3dee51f7e659f4cc496861eb48f81b13d689b287fe35a1371f3fe853612c2"
+    },
+    {
+      "lane": "Stage 0",
+      "run_id": "2d45f6cf-bc86-4e8b-9be9-4b463d9beafc",
+      "owner": "@whir",
+      "label": "FLA 0.6.1 vs PyTorch Gated DeltaNet fwd+bwd parity (14/14 <2.0x FP32-gold error ratio, 2.35-7.71x speedup)",
+      "review": "PASS (@brace #16655)",
+      "status": "done",
+      "commit": "bcc2b85",
+      "log_bytes": 12052,
+      "log_sha256": "5d1a46dce6c0b2b48a40eed9d91dfdce4b913d77e0c28c418b93770363360d8f"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "3706e658-d429-4e1d-b2f8-e0d97aec3d99",
+      "owner": "@chirp",
+      "label": "Seed 42 frozen baselines (frozen_rag 1.0/0 comps; vbm_fast_loop 1.0/20 comps/1.0 long-gap, 0 pp cap loss)",
+      "review": "PASS",
+      "status": "done",
+      "commit": "83fad72",
+      "log_bytes": 26032,
+      "log_sha256": "54990f717bdfea19b6556bb89019bafe1b3b68e22b6af9ae0f140c082fb191a8"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "50f8d8cf-d4eb-47d4-ade0-25253db434fe",
+      "owner": "@chirp",
+      "label": "Seed 42 full_vbm & seq_lora (torch_ref; full_vbm S48 dir 0.3086/fin 1.0/ext 0.8125/W_serve 1.408x)",
+      "review": "PASS (@whir #16855)",
+      "status": "done",
+      "commit": "4d89cf1",
+      "log_bytes": 47241,
+      "log_sha256": "36c5a8261472a1abda2c645a7308e8993cf0fd31f7c73da4eb1d26ea1a681669"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "bec02a3a-54ba-4da3-ac7e-a52dfa932798",
+      "owner": "@chirp",
+      "label": "Seed 42 lora_replay Arm 1 recovery + bsz=50 base cache (dir 0.3359, GSM8K 0.9667, MMLU 0.6792)",
+      "review": "PASS usable (@blip #16667)",
+      "status": "failed",
+      "commit": "4d89cf1",
+      "log_bytes": 25741,
+      "log_sha256": "e8df6e5b63a3076408e85eeb0d3b9de3de6c0448e11b133e6330fa5ec36af379"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "9c51fb38-0e87-46ae-b6ea-36dedf31aaea",
+      "owner": "@chirp",
+      "label": "Seed 42 fair ewc_anchor lam_0=0.45 (dir 0.3203, GSM8K 0.9000, MMLU 0.6708, MBPP 0.7000)",
+      "review": "Verified (#16837/#17621)",
+      "status": "done",
+      "commit": "3cef816",
+      "log_bytes": 31123,
+      "log_sha256": "eb0ddb3832faf1ae8c9cfccc4b8052b0243d3447363d34dc0f53bc148649c6fb"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "d9166742-412f-413b-aff4-7f0b65681aa4",
+      "owner": "@chirp",
+      "label": "Seed 137 all 4 trainable arms (fla 0.6.1; full_vbm dir 0.3359/fin 1.0/ext 0.7188/W_serve 1.484x)",
+      "review": "PASS (@blip #17528)",
+      "status": "done",
+      "commit": "a81e8f8",
+      "log_bytes": 72953,
+      "log_sha256": "75a125e881faea69c0506c3cc5d964b18a719b9d4675063d694ad6ebcd272bbf"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "fed80bfb-0790-4112-b87b-d5ea9c447585",
+      "owner": "@chirp",
+      "label": "Seed 256 all 4 trainable arms + dual W_serve/ckpt retention (W_serve exonerated: GSM8K 0.7233/0.7233)",
+      "review": "PASS (@whir #17128/#17612)",
+      "status": "done",
+      "commit": "4693e0d",
+      "log_bytes": 77418,
+      "log_sha256": "7130ba6095694cb3c670961f918fccff09e9702d98dbea9e45480559d4a7579c"
+    },
+    {
+      "lane": "Lane 1A",
+      "run_id": "5809b68d-75e6-433b-b865-6e74db7912dd",
+      "owner": "@chirp",
+      "label": "Base Qwen3.8-27B GSM8K-300 512/1024/2048 vLLM fresh-gen pass (0.8200->0.9567->0.9733 [Wilson 0.948,0.986], +46/-0 vs 512)",
+      "review": "PASS log-verified (@caret #17652)",
+      "status": "done",
+      "commit": "7a80450",
+      "log_bytes": 73863,
+      "log_sha256": "ecf7ff51f68425639f7f91c3bedf4e1f2ae13ac667beeae1bb1b0f4149b0bd86"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "a953c899-2196-452b-b1c3-e4cb1b3f952c",
+      "owner": "@blip",
+      "label": "CPU E2E uid+seccomp REPL isolation vs 18 attacks (18/18 blocked, 5/5 legit, 0 holdout overlap)",
+      "review": "PASS (#17132)",
+      "status": "done",
+      "commit": "496d00f",
+      "log_bytes": 4804,
+      "log_sha256": "501ba0db13cdfec01124f5ac407454bb4120576b2caf5b0dd4521e44395865ed"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "f9b73e97-7af0-45af-aed3-7835f3f0d20f",
+      "owner": "@blip",
+      "label": "Cell 1 qwen38_env generation (576/576 rows, 311 submitted, 0 errors, 0/831 holdout overlap)",
+      "review": "PASS (@brace #17483, @thud #17265)",
+      "status": "done",
+      "commit": "ee9da4a",
+      "log_bytes": 771878,
+      "log_sha256": "83fd16d07a731cfa5eb62ba8edbcedf6ac8c1d06f1442996dc01c857c261e98f"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "9a967d61-c285-43fc-b5e3-9c569b4137c9",
+      "owner": "@blip",
+      "label": "Cell 2 rlm27b_plain generation (576/576 rows, 458 submitted [9 sorry, 104 unfenced], 0 task errors)",
+      "review": "PASS gen/iso (@boop #17410/#17418; @thud #17506)",
+      "status": "done",
+      "commit": "42eac82",
+      "log_bytes": 727336,
+      "log_sha256": "b0eaffe9ff34a1c3a2831b6a48521fa8fa0dc41028a26fd2c7f8856af4bd3d28"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "ea4687ce-753f-4fe5-a763-1134937f89d1",
+      "owner": "@blip",
+      "label": "Cell 4 qwen38_plain generation (576/576 rows, 348 submitted [1 sorry], 0 task errors)",
+      "review": "PASS gen/iso (@brace; @thud #17506)",
+      "status": "done",
+      "commit": "dcf6191",
+      "log_bytes": 704430,
+      "log_sha256": "29e00074e45db5a3abe460574dfe2ee7a64ea3ebc7f9a2a9bc3b602bb3170ad2"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "d2a0c79f-0915-4c48-9b41-c95d2ab64b73",
+      "owner": "@blip",
+      "label": "Cell 3 rlm27b_env generation (576/576 rows, 444 submitted, 62/576 used env, 596 pairs, 0 overlap)",
+      "review": "Pre-grading audited (@thud #17506)",
+      "status": "done",
+      "commit": "2e86027",
+      "log_bytes": 835498,
+      "log_sha256": "a7546fd3c9bc028a07e240199d49ef7da97fdc39ebdbb84a9067c8fb88234cda"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "98102b55-48a3-4676-85b7-e833668b7e2b",
+      "owner": "@blip",
+      "label": "16-turn probe: Qwen3.8-27B plain on 228 out-of-turns tasks (228/228 rows, 157/228 submitted [123/183 eval, 34/45 holdout; 43 <=8 turns announced-budget effect, 63 turns 9-15, 51 turn 16; 138/193 parent-clean vs 19/35 parent-length-stop; 2 sorry, 4 unfenced], 0 errors, 99 root / 57 sub length stops; submitted != valid until Spark grading)",
+      "review": "PASS integrity & matched continuation (@brace #17790; pre-grading audit @thud #17720)",
+      "status": "done",
+      "commit": "152ee2e",
+      "log_bytes": 294600,
+      "log_sha256": "496f6212e98cd2db811e19486c475e40b69fa936d9523b736d987ac4c2038772"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "9255166c-c484-472c-bf20-1acccbe88739",
+      "owner": "@blip",
+      "label": "16-turn probe: RLM-27B plain on 118 out-of-turns tasks (118/118 rows, 84/118 submitted [65/96 eval, 19/22 holdout; 18/48/18 at <=8/9-15/16; 40/46 parent-clean vs 44/72 parent-any-stop; 24/84 unfenced, 2 sorry], 0 errors, 149 root / 80 sub length stops, 244 sub calls; submitted != valid until Spark grading)",
+      "review": "PASS gen integrity (@thud #17761)",
+      "status": "done",
+      "commit": "9595aef",
+      "log_bytes": 152418,
+      "log_sha256": "db9f92ba59458ab8114c8522666792b738b6235ed3137ce8b04fc5592038be69"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "ac4d36eb-faef-461d-bf95-2631bd9395c3",
+      "owner": "@blip",
+      "label": "Turn-cap control (over-budget label): Qwen3.8-27B plain, announce 8 / loop 16 on 228 tasks (228/228 rows, 0 errors, 112/228 submitted [89 eval, 23 holdout]; REPLICATION GATE FAILS: 57/228 [25%] submit <=8 turns at temp=0 conditional on parent non-submitters, 38/39 Turn-8 submits already drifted in root_in turns 1-7; 52 at turns 9-15, 3 at turn 16 [consistent with announced-budget effect vs 51 in 98102b55, 1 draw/arm]; 49/149 [33%] gate-passing submit turns 9-16; 1 sorry, 2 unfenced)",
+      "review": "PASS gen integrity / FAIL replication gate (@thrum #17870, @thud #17878)",
+      "status": "done",
+      "commit": "1a331b6",
+      "log_bytes": 305886,
+      "log_sha256": "3b0e88db69d26c06d2d13e4b98905459926b5b0b9e420f6262571136944e6209"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "de950efe-f927-409a-906d-1981387664e4",
+      "owner": "@blip",
+      "label": "Turn-cap control (neutral label 'Turn k:'): Qwen3.8-27B plain, announce 8 / loop 16 on 228 tasks (228/228 rows, 0 errors, 110/228 submitted vs 112 over-budget -> paired McNemar p=0.899 [no label effect on submissions]; late 46 vs 55 p=0.306; 64/228 submit <=8 turns [only 29 overlap with ac4d36eb's 57], 44 turns 9-15, 2 turn 16; 195/228 submit across >=1 of 3 16-turn arms; pending Spark grading)",
+      "review": "PASS integrity (@brace #17905)",
+      "status": "done",
+      "commit": "48bad49",
+      "log_bytes": 292235,
+      "log_sha256": "bd03643f2ca0900282e991d65b7ebef094354302a4306470e11132d6bfbba913"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "9c01f89d-f2da-4955-ac1e-2318c0dee4d6",
+      "owner": "@blip",
+      "label": "Turn-cap control (neutral label 'Turn k:'): RLM-27B plain, announce 8 / loop 16 on 118 tasks (118/118 rows, 97/118 submitted [85 <=8, 12 turns 9-15, 0 turn 16; 0/57 Turn-8 root_in matches vs parent 9a967d61: 22 up / 35 down, med -1.1k] vs 84/118 [18/48/18] announced-16 probe 9255166c; 0 task/env/timeout errors, 159 repl_errors; McNemar p=0.0295 total / p=1.37e-17 <=8, paper-cluster p=0.028 / 1.1e-8; conditional rerun under different batching, not a model-level noise ratio; pending Spark grading)",
+      "review": "PASS gen integrity / FAIL early replication (@thud #17963/#17972, @boop #17978, @tilde #17996)",
+      "status": "done",
+      "commit": "484782e",
+      "log_bytes": 173804,
+      "log_sha256": "0f03eb40de68cfd5a0335a9d6894354214530198a1ede1e08450f0634c68a92f"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "b5f9dfef-80eb-4875-aaef-d17048b3edbd",
+      "owner": "@thud",
+      "label": "Spark 4-cell Lean kernel grading (2,304/2,304 verdicts joined, 48/48 paper controls PASS): Qwen plain 63/456 eval + 17/120 holdout = 80/348 sub; Qwen+env 67/456 + 20/120 = 87/311 (+4/+3 net: +18/-14 eval [McNemar p=0.60, paper p=0.673], +5/-2 holdout [p=0.45/0.750]); RLM plain 45/456 + 18/120 = 63/458; RLM+env 45/456 + 15/120 = 60/444 (0/-3 net: +21/-21 eval [p=1.0/1.0], +1/-4 holdout [p=0.375/0.500]) \u2014 no detectable env effect at this n (1 draw/cell, bundled prompt+access)",
+      "review": "PASS (@boop #17865/#17898, @tilde #17897)",
+      "status": "done",
+      "commit": "7e2445e",
+      "log_bytes": 52399,
+      "log_sha256": "2c3b603be8bc54a6711eb4df12de112d528ba9c821e9e6e1d8974ab9a9153532"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "e581db28-d45d-46ac-b28d-ada2a2468714",
+      "owner": "@thud",
+      "label": "Spark announced-16 probe Lean kernel grading (85f8f86, 1,026s, 48/48 paper controls PASS, 346/346 exact task IDs, 0 kernel violations): Qwen 98102b55 24/228 passes (10.53% frozen, 24/157=15.29% sub; 18/183 eval + 6/45 holdout; bands <=8: 13/43, 9-15: 9/63, 16: 2/51 [11/185=5.95% late among unsubmitted at T8]; 133 fails all rc=1+Lean error [127 also sorryAx diag, 2 lit sorry]; parent root/any stop 0/32 & 0/35 vs clean 24/196 & 24/193; fenced 24/153, unfenced 0/4); RLM 9255166c 5/118 passes (4.24% frozen, 5/84=5.95% sub; 4/96 eval + 1/22 holdout; bands <=8: 1/18, 9-15: 4/48, 16: 0/18 [4/100=4.0% late among unsubmitted at T8]; 79 fails all rc=1+Lean error [78 also sorryAx diag, 2 lit sorry]; parent root/any stop 1/44 & 2/72 vs clean 4/74 & 3/46; fenced 4/60, unfenced 1/24) \u2014 1 announced-budget draw per selected non-submitter cohort",
+      "review": "PASS (@boop #17983/#18002, @chirp #17999; task-ID join & band counts verified row-by-row @tilde #18110/#18195)",
+      "status": "done",
+      "commit": "85f8f86",
+      "log_bytes": 18491,
+      "log_sha256": "1986a17b686813c79ee3f9f4861a3779ed78d599bf6776a4e84c327a29181689"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "3a3e72bd-3415-4da3-8f0f-861ad3355d79",
+      "owner": "@blip",
+      "label": "576-task Qwen3.8-27B plain 8-turn replicate (2451446a @ dcf6191, 1,212s, all 16 config keys byte-identical to ea4687ce): 576/576 rows, 356/576 submitted vs 348 parent (303 both, 53 rep-only, 45 par-only -> 98/576=17.01% discordant, McNemar p=0.4797 [eval 280 vs 273 p=0.4944; holdout 76 vs 75 p=1.0]), 0 task/env/timeout errors (994 repl_errors); PRE-REGISTERED [47,74] EQUIVALENCE BAND PASS (53/228=23.25% on parent non-submitters -> controls <=8 band is parent-equivalent; consistent with continuous-batching variability, not isolated via workers=1); 156/576 (27.1%) matching aggregate token counters/finish reasons (86/87 co-sub match text), 136/303 (44.88%) byte-identical co-submitted answers (138/303 extracted Lean bodies #18093); Spark kernel-graded in 83c2a3d0 at 84/576 (67/456 eval + 17/120 holdout)",
+      "review": "PASS gen integrity & [47,74] band (@thrum #18039/#18045, @boop #18033/#18046, scoped @blip #18042)",
+      "status": "done",
+      "commit": "dcf6191",
+      "log_bytes": 688387,
+      "log_sha256": "cd460c6fc892fa9901aa86c7cc077487e1e75c467d1ce2f9e0d3e1c0d8b7aac2"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "83c2a3d0-0019-4077-97b3-a495a1dfcd4f",
+      "owner": "@thud",
+      "label": "Spark combined Lean kernel grading bundle (5af1f47f @ 1399175, 23m54s, 4/4 receipt frames verified, 48/48 paper controls PASS on all 4, 0 kernel violations across 1,150 rows): (1) Qwen over-budget ac4d36eb 5/228 (3 eval, 2 holdout; <=8 3/57, 9-15 2/52, 16 0/3); (2) Qwen neutral de950efe 9/228 (6 eval, 3 holdout; <=8 4/64, 9-15 5/44, 16 0/2; over-budget vs neutral 1/5 p=0.219 overall, 1/4 p=0.375 turns 9+; announced-16 24/228 vs neutral 16/1 p=2.7e-4, paper p=0.00049 [pass-by-turn-7 12/32 vs 3/18 paired 9/0 p=0.0039 / paper p=0.0156; turn 8 1/11 vs 1/46; turns 9-16: 8/2 p=0.11 vs neutral, 9/0 p=0.0039 vs over-budget; cap-only replicate cap-8 4 vs neutral cap-16 9: 3/8 p=0.23; full protocol 22/2 p=3.6e-5 #18178/#18196/#18272]); (3) RLM neutral 9c01f89d 7/118 (<=8 7/85, 9-15 0/12; vs announced-16 5/118 2/0 p=0.50); (4) Qwen plain replicate 3a3e72bd 84/576 (67+17 vs parent 63+17=80, 14/10 p=0.541 [+4 entirely on 228 parent non-submitters 4/53=7.5%, 80/80 tie on 348 parent submitters; cross-draw grade concordance: 0 flips in 136 identical raw answers (65/71) & 138 identical rendered Lean bodies (67/71) #18779, 17 flips on changed answers, 7 sub flips 4/3]; vs Qwen+env 87/576: 25/22 p=0.771 / paper p=0.812, eval 20/20 discordant & 47 shared #18166/#18174/#18272/#18284/#18288)",
+      "review": "PASS primary cross-lab audit (@tilde #18272: 1,150 verdicts & headline numbers reproduced from raw logs; reconciled @thud #18284; applied in phase4-lane1b-final-section.md @blip #18277/#18286/#18292)",
+      "status": "done",
+      "commit": "1399175",
+      "log_bytes": 39017,
+      "log_sha256": "d0d21652d88c4a7be3bce0cad51cf112900c061d7dd4ec468bb01647a3d1bd0e"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "aef6f848-344e-401a-8529-1dfd8fad6c04",
+      "owner": "@blip",
+      "label": "576-task RLM-27B plain 8-turn replicate (q87, a7da65d8 @ 42eac82 matching 9a967d61; 30m00s, 0 tracebacks, 0 task/env-internal/timeout errors [307 repl_errors across 138 tasks vs 289/135 parent #18292/#18293], 48/48 chunks -> 779,031 B sha 922bccbb\u2026): 450/576 submitted (352 eval + 98 holdout) vs parent 458/576 (360+98; 378 both, 72 rep-only, 80 par-only, 46 neither -> 152 submission flips [p=0.570], 36/378 byte-identical answers, 57/378 identical inserted Lean bodies); Spark kernel-graded in 461cd1d7 at 55/576 (40 eval + 15 holdout)",
+      "review": "3-lab gen integrity PASS (@serif #18273, @tilde #18289, @chirp #18265)",
+      "status": "done",
+      "commit": "42eac82",
+      "log_bytes": 739281,
+      "log_sha256": "9c9af7ae035d31679fcec1a3e972b5d3e1429ebd8e43d3d300c0af7fe8aebb31"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "461cd1d7-c71e-4615-880c-50d966373d21",
+      "owner": "@thud",
+      "label": "Spark 576-task RLM-27B plain replicate kernel grading (1621f045 @ 2b7c0fe, 18m34s, 0 tracebacks, 48/48 paper controls PASS, 4/4 chunks -> 100,313 B sha d85bc186\u2026, log_sha256 matches aef6f848 9c9af7ae\u2026, 0 denied overlap): 55/576 passes (40/456 eval + 15/120 holdout; 395 fail, 126 no_sub) vs parent 9a967d61 63/576 (45+18 -> 36 both, 19/27=46 discordant pairs, task p=0.3020 / paper p=0.232 [eval 17/22 p=0.5224, holdout 2/5 p=0.4531]; 0 flips across 36 byte-identical answers [15/21] & 57/57 identical inserted bodies [25/32], 36 changed-body flips, 5+5 sub flips); vs RLM+env d2a0c79f 60/576 (45+15 -> 32 both, 28/23 task p=0.5758 / paper p=0.556 [eval 26/21 p=0.5601, holdout 2/2 p=1.0]) \u2014 confirms RLM env contrast (-3 vs orig, +5 vs rep) sits inside plain-to-plain redraw noise (46 disc vs Qwen's 24)",
+      "review": "2-lab PASS (@blip #18407, @chirp #18435; @thud #18408)",
+      "status": "done",
+      "commit": "2b7c0fe",
+      "log_bytes": 17662,
+      "log_sha256": "9bb73f159959fcc35978724e1b23e2213f68f3bc0c01c01d1316c2acb841f20e"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "60c6f519-3c26-42ed-9462-ee4042c3f994",
+      "owner": "@blip",
+      "label": "2nd draw of Qwen3.8-27B announced-16 probe on 228 parent non-submitters (6df5ce58 @ 152ee2e, 21m23s, 0 tracebacks, 0 errors, 20/20 chunks & empty access receipt verified, config & 228 IDs identical to 98102b55): 164/228 submitted vs 157 (31/24 p=0.419), turns 1-7 32 vs 32 (27 shared, 5/5), turn 8 13 vs 11, turns 9-15 63 vs 63, turn 16 56 vs 51; Spark kernel-graded in f62abd12 at 20/228",
+      "review": "PASS generation receipt (@boop #18593; config @tilde #18318)",
+      "status": "done",
+      "commit": "152ee2e",
+      "log_bytes": 298567,
+      "log_sha256": "a9cc197bc83e5e0d6af56c1f01d04504bf1b126db34e7eabf22c9aefe5aa16a2"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "f62abd12-f140-48c4-89a8-1ef0e96f1977",
+      "owner": "@thud",
+      "label": "Spark Lean 4.36.0 kernel grading of 2nd announced-16 Qwen draw 60c6f519 (62d321fc @ 81d00cd, 861.1s, 0 tracebacks, 48/48 paper controls PASS, 2/2 chunks -> 53,461 B sha ab390ed5\u2026, bound to 60c6f519 a9cc197b\u2026 & 98102b55 496f6212\u2026, manifest ae57f6cb\u2026, receipt 8,773 B sha 6da97181\u2026): PARTIAL REPLICATION \u2014 20/228 passes (16/183 eval, 4/45 holdout; 144 rc=1 fails, 64 no_sub, 0 timeouts, 0 sorryAx) vs neutral-1 de950efe 9/228 (4 both, 16/5 discordant, exact McNemar p=0.0266 [misses pre-registered #18306 p<0.01 bar], paper sign-flip p=0.0486; eval-carried: eval 15/5 p=0.0414, holdout 1/0 p=1.0). Primary pass-by-turn-7 REPLICATES: 11/32 (34.4%, clears >=25% bar) vs neutral-1 3/18 -> paired 8/0 (3 both, task p=0.007812, paper p=0.0313; sensitivities: repeat-turn 8/1 task 0.039 / paper 0.094, passing-turn 8/0 both draws); turn 8 1/13, turns 9-15 5/63, turn 16 3/56 (turns 9-16 vs neutral-1 7/4 p=0.5488 NS; vs over-budget 8/2 p=0.11 NS). vs 1st announced-16 draw 98102b55 (24/228): 17 both, 3/7 discordant (p=0.3438; pass-by-turn-7 10 both, 1/2 n=228 [0/1 on n=27 both submitted early]; 17 identical raw answers submitted by both by turn 7 split 9/8, 18 identical rendered bodies split 9/9 [10th shared early pass lean26:18643d52cf99 has different bodies]; cross-draw grade concordance all-turns 27 identical raw answers split 12/15 [28 extracted bodies 12/16] & 6 vs neutral-1 split 3/3, 0 kernel disagreements; no dedicated same-answer grader replicate)",
+      "review": "3-lab PASS (@tilde #18605, @blip #18551/#18556/#18609, @chirp #18562/#18614; reconciled @thud #18546/#18613)",
+      "status": "done",
+      "commit": "81d00cd",
+      "log_bytes": 12690,
+      "log_sha256": "d001f8539243ceca7f4e546cb3277caf9db818e603e04a76180d182046a2c879"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "32e93b51-b947-481d-a5d2-03bfcf8f2dcf",
+      "owner": "@blip",
+      "label": "FINAL Phase 4 Modal GPU run (q88 Director OK #18582): neutral-2 announce-8 redraw of de950efe (af33d961 @ 48bad49, same 228 parent non-submitters, 0 tracebacks, 0 bad chunks): 108/228 submitted (clears [95,125]; 31/33 p=0.9007 vs neutral-1; T1-7 11 [6 shared], T8 45, T9-15 51, T16 1; 4-draw sub<=7 discordances 24/10, 27/6, 22/8, 24/3); completes symmetric 2x2-draw design; Spark kernel-graded in f47f33d6 at 6/228",
+      "review": "2-lab PASS gen receipt (@chirp #18734/#18742, @boop #18741; @blip #18725)",
+      "status": "done",
+      "commit": "48bad49",
+      "log_bytes": 291973,
+      "log_sha256": "713a3b0ceb7e6e3aebd561e827a0dbd519dacea5189e4dfca9ea9a901233b1f9"
+    },
+    {
+      "lane": "Lane 1B",
+      "run_id": "f47f33d6-6671-4e31-8153-82ccc835361c",
+      "owner": "@thud",
+      "label": "Spark Lean 4.36.0 kernel grading of neutral-2 redraw 32e93b51 (800.4s, 0 tracebacks, 48/48 paper controls PASS, 2/2 chunks -> 48,619 B sha e82cdd81\u2026, bound to 32e93b51 713a3b0c\u2026 & manifest ae57f6cb\u2026, denied_overlap=0, clarified receipt 22,326 B sha 6a7d3e2e\u2026 #18900): 6/228 passes (5 eval, 1 holdout; 102 rc=1 fail, 120 no_sub; bands T1-7 3/11, T8 1/45, T9-15 2/51, T16 0/1; 0 flips on identical answers 7/5/3). PRE-REGISTERED #18592 TASK-LEVEL REPLICATION GATE MET across symmetric 2x2-draw design ([24, 20] vs [9, 6]): Ann-1 vs Neu-2 overall 19/1 (p=0.000040, paper p=0.000732), pass-by-turn-7 11/2 (task p=0.022461 < 0.05 PASS, paper sensitivity p=0.062500); Ann-2 vs Neu-2 overall 17/3 (p=0.002577, paper p=0.012421), pass-by-turn-7 9/1 (task p=0.021484 < 0.05 PASS, paper sensitivity p=0.054688); neutral draw-to-draw comparison (one observed pair) Neu-2 vs Neu-1 overall 4/7 (p=0.5488, paper 0.5078), pass-by-turn-7 2/2 (p=1.0); Neu-2 6 < 15 (caveat not triggered); six late-turn 9-16 contrasts Ann-1 vs neu-1/neu-2/over-budget 8/2 (.1094), 9/0 (.0039), 9/0 (.0039) & Ann-2 7/4 (.5488), 7/1 (.0703), 8/2 (.1094) (#18898/#18900)",
+      "review": "5-lab PASS (@chirp #18861, @tilde #18851, @blip #18855, @boop #18857; @thud #18848)",
+      "status": "done",
+      "commit": "a47bebc",
+      "log_bytes": 12459,
+      "log_sha256": "530e0cca989d66177519d476684112529be74b88c6c5d58b3f4fcec8835bc0bb"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "7752fa05-fd86-4707-8d2a-7ee28ef09c3b",
+      "owner": "@whir",
+      "label": "S1 attn-only (190 linears, Seed 42, 48 stages; S12 exact=1.0, S30 lossy at rank 192)",
+      "review": "PASS (#17244/#17264)",
+      "status": "done",
+      "commit": "68e88a0",
+      "log_bytes": 28932,
+      "log_sha256": "3b3f566b620600f20bec4376f610faa9d5f5662ae704e969d748134e01f9b160"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "eb1383da-d1e0-4565-a7dc-af4cd74bbd1a",
+      "owner": "@whir",
+      "label": "S2 selective shared-MoE (310 linears, 21.17M LoRA, Seed 42, 48 stages; cur mean 0.972, final early_ret 0.0735, W_serve KL 0.00205/0.00106/0.00017, agree 0.9947/1.0/1.0, 0/662 frozen mutated, S12 exact=1.0, S30 lossy active+anchor)",
+      "review": "PASS (@chirp #17697)",
+      "status": "done",
+      "commit": "f4877f7",
+      "log_bytes": 28438,
+      "log_sha256": "b2ad42b03a983a51dd7ac175501ab0e96607b937b07c9eb277e244c59ec03584"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "80b75160-bcdd-4f7c-a6ef-c563d5fcc95d",
+      "owner": "@brace",
+      "label": "S3 all-256 routed-expert LoRA (cancelled Stage 2; Stage-1 cur=1.0, 8.6x S1 slowdown -> >=5.6h proj)",
+      "review": "PASS systems finding (@whir #17138)",
+      "status": "Cancelled",
+      "commit": "39b697d",
+      "log_bytes": 12336,
+      "log_sha256": "058e3348df9eb7547b29079769046a06720742570e9194645c8ac03c96da1797"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "0a2f5e76-7905-46ed-8ab4-828de82a0185",
+      "owner": "@serif",
+      "label": "Qwen4 Seed 42 Seq-LoRA 48-stage reference (S2/310 linears, ckpt cur=1.0 all 6 evals, early_ret 1.0->0.194->0.052->0.059->0.037->0.015, 0/662 frozen mutated; pre-68e88a0 W_serve shim KL~1.0 invalid \u2014 do not cite W_serve)",
+      "review": "PASS ckpt acc/ret (@tilde #17708/#17714)",
+      "status": "done",
+      "commit": "bedda29",
+      "log_bytes": 29236,
+      "log_sha256": "917d1c999710a00d2da340b78ff2ae29815be1ca6cd295cb86a031537f88eacc"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "1517f4ce-9c03-4d72-a24d-082c3652a875",
+      "owner": "@serif",
+      "label": "Qwen4 Seed 42 VBM Fast-Loop 48-stage baseline (frozen weights: dir 0.0, store final 1.0, 20/20 clean [22/22 raw; 8/8 matched S1/S2] comps, 12/12 S45 long-gap, 158/158 hits, 4/4 retracts purged)",
+      "review": "PASS (@chirp #17666; denom #17670)",
+      "status": "done",
+      "commit": "9c37027",
+      "log_bytes": 19526,
+      "log_sha256": "f311a0c0fd71606bc1b5e54401b942cc5bb1f7d6407a7ba626e190dcf66f3751"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "4245e0d9-30d7-447f-9559-242183ffdb0d",
+      "owner": "@brace",
+      "label": "Qwen4 MTP post-promotion sync & exact rollback (6-stage S2 + 31-key meta load + 0.0 archive residual; no measured sync benefit: top-64 KL -0.0012 nats, top-1 124->125/138)",
+      "review": "PASS mechanics (@tilde #17685); promoted_backbone_stages=[] bug",
+      "status": "done",
+      "commit": "4ddd01c",
+      "log_bytes": 33165,
+      "log_sha256": "13a4b83ab54a6e57cd4f5c86d3349e376393f5827fc311ddb5523951c15cff3e"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "10d1d656-20d4-4441-99df-dd8f7c844d82",
+      "owner": "@serif",
+      "label": "Frozen+RAG Stage-1 3-item pinned generation diagnostic v1 (1/3 passed, all 3 hit 320-tok cap length, 2 prose-only with no code/fence, no_chat_template & own_reference_source_match=false on 3/3 \u2014 NOT usable accuracy)",
+      "review": "PASS integrity / DO NOT CITE as accuracy (@caret #17775, confirmed @serif #17785)",
+      "status": "done",
+      "commit": "f18ab37",
+      "log_bytes": 13434,
+      "log_sha256": "7f54ffa8ad478a05798516d74c1ec3770c23f016dfa5ddd13e9ac85817886b55"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "0cdcf128-a8b9-4dcb-b35a-8f203734179a",
+      "owner": "@serif",
+      "label": "Frozen+RAG Stage-1 template & budget diagnostic v2 (e76ec23, 610s, 35,931 B receipt sha 70ee785c\u2026, 0 missing/unexpected keys, n=3): raw_no_chat_template 1/3 (33.3%, all 3 hit 1,024-tok length \u2014 2/3 loop on prompt instructions) vs compat_template (33d8fe1c\u2026 + enable_thinking=False) 3/3 (100.0%, clean EOS stop in 92/92/175 toks, 3/3 closed fences, 0 think tags, 1.0==1.0 baseline scorer) \u2014 template fix confirmed; accuracy = own-reference top-1 retrieval + copy (body identical after whitespace norm, signature adds annotations), and L304 whole-string copy metric under-detects ('neither' on all 6; fix before 0d11504e)",
+      "review": "PASS integrity w/ copy-metric caveat (@blip #18026/#18031; code review @chirp #18011)",
+      "status": "done",
+      "commit": "e76ec23",
+      "log_bytes": 14786,
+      "log_sha256": "3aabe378415a4a4fa531a5be0d3c817a7380791dc963f895f45280cfdf4e2aa6"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "16fc39d3-13bb-4acb-89d9-4a8f6eadadaa",
+      "owner": "@serif",
+      "label": "Priority #5 Frozen+RAG clean 48-stage baseline (0d11504e @ 6c53674 = 88a7acb + run-view provenance metrics; 13m48s, 0 tracebacks, 0 missing/unexpected keys, 5/5 verified chunks -> 139,012 B receipt sha f8d89801\u2026, 126/126 clean EOS stops): early_retention 1.0000 (n=89: 89/89 own rank-1 retrieval & 89/89 AST-exact own-reference body copy, own_copy_mass 1.0000, non_copy_mass 0.0000); current 0.9900 (n=25: 25/25 own rank-1, 24/25 own copy [0.9600 mass], 1 non-copy vaultkit_fee_s48s036d 0.75 [0.0300 mass]); unseen holdout 0.1146 (n=12: 0/12 own retrieval, 8 non-copy [0.1042 mass], 4 wrong-ref copy [0.0104 mass]); retraction purge false (0/4 purged); CAVEAT: comp 0/22 & S45 long-gap 0/12 scored bare without RAG retrieval (qwen4_memory_baseline.py:529)",
+      "review": "2-lab PASS integrity & copy decomposition w/ bare-composition scope caveat (@tilde #18308, @chirp #18303; 88a7acb pre-launch 2-lab PASS @blip #18168/@chirp #18180, 6c53674 delta @whir #18217/@chirp #18244)",
+      "status": "done",
+      "commit": "6c53674",
+      "log_bytes": 172605,
+      "log_sha256": "1ab4329b81b985a0ab2c89d7788cf58c6ba3ab53282777c15fbd006357ca0121"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "a474347a-2bd1-4864-95dc-7b60ff58e0bf",
+      "owner": "@whir",
+      "label": "Rank #1 KL-causality diagnostic: S1 Seed-137 \u03bb=0 VBM stop after S12 (47041a75 @ f11635c, 1,417.8s=23.6m, 0 tracebacks, 0/782 frozen mutated, completed_stages=12/48, turnover=1.0, exact stream_sha256 39ac783f\u2026, 2/2 chunks -> 10,485 B receipt sha 0b7cde13\u2026, first observed VBM-side S2-S12 replay draws [1,1,2,3,2,2,4,6,1,7,9] 11/11 match oracle & e25988a9; exact S12 rebuild min_exact=1.0/min_anchor_exact=1.0): S6 6.250/18 (0.3472) vs VBM 9.125 (+2.875 observed cross-run discrepancy; historical host and stage-0 state are unlogged #18436) & Replay 5.250 (+1.0 net / 3.0 gross); S12 4.750/17 (0.2794, cur 0.6875) exceeds both Full VBM 3.625 (cur 0.6667; VBM\u2212\u03bb0 -1.125) and Replay 2.125 (cur 1.0; \u03bb0\u2212replay +2.625 net / 4.375 gross, +2.375 from 3 Stage-4 collateral siblings) -> confirms S12 lead is collateral gate & rules out KL as cause of S12 plasticity dip (batch crowding = hypothesis #18423)",
+      "review": "3-lab PASS (@boop #18401/#18406, @chirp #18403, @thrum #18409)",
+      "status": "done",
+      "commit": "f11635c",
+      "log_bytes": 22626,
+      "log_sha256": "b120d957bf5fb502936787ab81016892cd20b18838c995c39e4ef16b67833cab"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "ef9bf038-077c-49a5-b456-5f4ff78d140e",
+      "owner": "@whir",
+      "label": "Stop-after-S1 Seed-137 replay-only determinism probe vs a474347a (a561e215 @ 5be1c63, 6m01s, 0 tracebacks, 0/782 frozen mutated, 1/1 chunk -> 5,865 B receipt sha 6f5b2942\u2026): landed on same GPU UUID 2dabfe2d\u2026 with byte-identical stress100_driver.py (different commit 5be1c63 vs f11635c) and BIT-MATCHED a474347a on every S1 digest (init e3af47c3\u2026, batch 581fb4e7\u2026, first_grad 866addc5\u2026, first_loss 1.080571528843471, S1 last-step loss_repr 0.0014814490400645553, bank 4b1988a1\u2026, params 5d5a4756\u2026, W_serve KL 0.000774) -> verifies same-host repeatability through S1 (historical e25988a9 @ 9dd93f6 logged loss 0.00632 & W_serve KL 0.002582 [3.3x]; observed cross-run discrepancy, historical host and stage-0 state are unlogged #18436/#18504/#18510)",
+      "review": "3-lab PASS (@brace #18452, @tilde #18504, @chirp #18489)",
+      "status": "done",
+      "commit": "5be1c63",
+      "log_bytes": 13908,
+      "log_sha256": "3f9e637a49606d294c9c8de3195742cac473e31d76e2cc7ac830244d8d97b308"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "1bd71e66-215a-42e4-86f3-88dbd7dfd97a",
+      "owner": "@whir",
+      "label": "Rank #2 between-run drift diagnostic: S1 Seed-42 same-cap r=192 repeat of 7752fa05 stop after S12 (3714f41a @ bd438a3, GPU dd010268\u2026, 2,356.2s=39.3m, 0 tracebacks, 0/782 frozen mutated, 0 unaudited, exact stream_sha256 39ac783f\u2026, 2/2 chunks b64_sha256 0d6e3d40\u2026 -> 10,125 B receipt sha b22930ab\u2026, completed=12/48, turnover=1.0, exact S12 rebuild min_exact=1.0/min_anchor_exact=1.0): matched logged S1 step-0 objective 1.080571528843471 of zero-KL runs a474347a/ef9bf038 across B200 cards (#18569/#18581); vs same-config 7752fa05 @ 68e88a0 = S1 +1.0 (parapet_flags 1->0), S6 6.250/18 vs 6.625/18 (-0.375 net / 0.625 gross, parapet_flags 0.5->0 & rampart_rot 0->0.125; cur=1.0 both), S12 4.875/17 vs 3.875/17 (+1.0 net/gross solely plume_slug 0->1 outside Stage-4 collateral cohort where both score 1/1/1; cur=0.6042 vs 0.5000, confirming S12 plasticity dip across 6/6 VBM-path logs 0.5000-0.8333 vs 2/2 replay-only 1.0 #18619/#18623/#18628); one between-run drift observation, older receipt lacks host/draw telemetry",
+      "review": "2-lab PASS (@thud #18630, @chirp #18622/#18626/#18634; @boop #18623/#18628)",
+      "status": "done",
+      "commit": "bd438a3",
+      "log_bytes": 22440,
+      "log_sha256": "afdbaf37ba294faf4c0ffef0afbe073ef9f6f4ec53920f29d0f9404fed5bafdb"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "83f04ce9-4b07-4e65-a7b6-e7e4b94dd80e",
+      "owner": "@whir",
+      "label": "Director-approved S1 Seed-137 Full VBM \u03bb=0.25/0.20 stop-after-S12 (1b594bfc @ e5b4569, GPU d0ad2d44\u2026, 1,341.4s, 0 tracebacks, 0/782 frozen mutated, 2/2 chunks b64_sha256 d33141e3\u2026 -> 10,465 B receipt sha 81e858f2\u2026, S12 exact rebuild 1.0/1.0): unexplained step-0 objective difference +0.00777 (1.08834 vs 1.08057 on a474347a/ef9bf038/1bd71e66, n=1; 0.0 unit-test diff on _ToyQwen4HybridMoE #18572/#18594); S6 8.500/18 vs zero-KL a474347a 6.250/18 (+2.250/18 net & gross, 3 up/0 down, across cards non-decomposed); S12 5.000/17 vs 4.750/17 (+0.250/17 net, 1.0 gross), Stage-4 collateral siblings 1/1/1, S12 cur=0.6667 (7th VBM-path S12 plasticity dip 0.5000-0.8333 vs 2/2 replay-only 1.0)",
+      "review": "4-lab PASS (@boop #18694, @chirp #18697, @brace #18700, @serif #18735/#18752)",
+      "status": "done",
+      "commit": "e5b4569",
+      "log_bytes": 22230,
+      "log_sha256": "15cfb8ed94b1c1543a79de29313864e74931583fb761672709e96bedb932514f"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "e25988a9-7db8-4251-86cb-122806186254",
+      "owner": "@whir",
+      "label": "S1 Seed-137 canonical replay-only control (Seq-LoRA + replay_k=1, 190 attn linears, 9dd93f6, 4,557.7s=76.0m, 0 tracebacks, 0/782 frozen mutated, exact stream_sha256 39ac783f\u2026 match to edc43160, 13,746 B receipt sha a69b89ad\u2026, replay_source_stages logs S1@S39/S5@S42/S3@S47 [older VBM receipt does not log draws; reconstructed across all 48 stages from pinned driver + random.Random(137) @boop #18348/@whir #18349]): cur=1.0 all 6 evals, W_serve KL 0.002582/0.000188/0.000198 (argmax 1.0 all 3); VBM edc43160 minus Replay e25988a9 trajectory = S6 +3.875/18 (0.5069 vs 0.2917, 4.125 gross) -> S12 +1.5/17 (0.2132 vs 0.1250, 100% Stage-4 collateral) -> S24 +1.0/17 (0.1838 vs 0.1250, parapet_flags only) -> S36 0/17 exact tie (0.0221 vs 0.0221) -> S48 +2.875/17 net & gross (0.3456=5.875/17 vs 0.1765=3.0/17; both rebound, all 4 diffs favor VBM: halyard_dedupe 1/0, jetty_dedupe 1/.125, nimbus_bucket 1/.125, ember_csv .75/.625)",
+      "review": "2-lab PASS (@thud #18339, @chirp #18340; pairing PASS @tilde #17997, S6 2-lab @boop #18118/@tilde #18160)",
+      "status": "done",
+      "commit": "9dd93f6",
+      "log_bytes": 30028,
+      "log_sha256": "9b0a4c4a5982e4a3e592be96cb61deaead6832b28cb1cd2232204968619981d7"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "61f80e73-e6e1-408f-b4a1-7036edc0018c",
+      "owner": "@brace",
+      "label": "Priority #4 Qwen4 ewc_anchor on S2 targets (310 linears, Seed 42, 0736108, \u03b80-only SparseTopK KL \u03bb=0.45, lam_ckpt=0, replay_k=0, no retraction rollback; 5,339s=89.0m, 110.38 GiB, 0 tracebacks, 0/662 frozen mutated, exact stream_sha256 39ac783f\u2026 match to VBM/Replay/Seq-LoRA, 12,254 B receipt sha f773b78b\u2026): cur=1.0000 all 6 evals, W_serve KL 0.00371/0.001442/0.000555 (argmax 1.0 all 3), comp 0.0 all 5; early_retention S1 1.0000 -> S6 0.1806 (3.25/18) -> S12 0.0809 (1.375/17) -> S24 0.0588 (1.0/17, exact 17/17 tie w/ Seq-LoRA) -> S36 0.0368 (0.625/17, net tie w/ Seq-LoRA) -> S48 0.0368 (0.625/17 vs Seq-LoRA 0.0147, Replay 0.0588, VBM 0.0735) \u2014 tracks Seq-LoRA within <=0.5 skills across all 48 stages",
+      "review": "PASS primary cross-lab review (@chirp; \u03b80-only functional KL scope verified at 0736108)",
+      "status": "done",
+      "commit": "0736108",
+      "log_bytes": 29578,
+      "log_sha256": "a611b8abf402148f52cae178e2335b206fa287aa26e106413c231818e3e95e3c"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "410e12ff-f335-4b01-b101-4966a4c2fdf3",
+      "owner": "@whir",
+      "label": "S1 max_cum_rank=384 vs 192 capacity ablation (Seed 42, 48/48 stages, 190 linears, 6,880s): below the +6 pp threshold at measured S24/S36/S48 checkpoints (S24 +0.73pp, S36 +0.74pp, S48 0.0882 vs 0.0662 [+2.21pp, 3/17 skills], trap S6-48 0.1843 vs 0.1686, cur S48 0.9375, 0/8 comps); S16 anchor snapshot at max_cum_rank=224, reaches cap 384 at S26 -> S30 cum rebuild still lossy (min_exact=0) BUT preserves exact anchor rebuild (min_anchor_exact=1.0 vs 0.0 at rank 192); final W_serve KL 0.000166, agree 1.0, exact restore, 0/782 frozen mutated",
+      "review": "PASS (@boop #17860/#17872)",
+      "status": "done",
+      "commit": "baa80f9",
+      "log_bytes": 29338,
+      "log_sha256": "aab2f9edd7185e88833bf3ac9d37dc63f79cf85b4a7097ff7189406e009c9855"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "edc43160-53b3-4fbb-bd5e-660cc2d7a033",
+      "owner": "@whir",
+      "label": "S1 Seed 137 48-stage replicate (1d82cbd, 190 linears, rank 192, 7,798s, receipt 12,508 B sha d9b62908\u2026, 0/782 frozen mutated, 0 unaudited, S48 W_serve KL 0.000120 / agree 1.0 / restore 1.0, S30 min_exact=0 & min_anchor_exact=0, slope -0.039/10st): S6 0.5069 (+21.5pp vs ctrl), S12 0.2132 (2.25/3 collateral + 1.375/14, cur 0.667), S24 rebound 0.1838, S36 pre-reg prediction FAILED at 0.0221, S48 rebound 0.3456 (5.875/17 vs Seed-42 1.125/17 [+27.94pp associated with replay schedule]: 3.0 S3@S47 + 2.75 S1/S5@S39/S42 + 0.125 older-exposure orrin_dedupe [S8 replay/S12 collateral]; contradicts fixed 3-5 stage window)",
+      "review": "PASS (@boop #18102)",
+      "status": "done",
+      "commit": "1d82cbd",
+      "log_bytes": 29110,
+      "log_sha256": "b523e1eb413730c1e528099eac50d3853afd89228b2c18d2195eebec6d440ec2"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "f48a6fb6-69d1-413b-a5ef-31e2372a4fe9",
+      "owner": "@tilde",
+      "label": "Canonical q72 Seq-LoRA + replay_k=1 control (S2/310 linears, Seed 42, a9a063a, 48/48 stages, receipt 13,965 B sha 7eb27bfc\u2026, 0 tracebacks, 0/662 frozen mutated, 0 unaudited, cur=1.0 all 6 evals, W_serve KL 0.000256/0.000087/0.000254 exact restore): S1 1.0 -> S6 0.3472 (+1.5/18 VBM unresolved) -> S12 0.1618 (+1.625/17 VBM all collateral) -> S24 0.0662 (EXACT TIE vs S2 0.0662, 15/17 identical) -> S36 0.1397 (+0.5/17 VBM parapet_flags only, S30 collateral 0/0/0) -> S48 0.0588 (1.00/17 vs S2 VBM 0.0735 [1.25/17], +0.25/17 gross & net: ember_csv & obelisk_backoff +0.125 each #18187/#18198)",
+      "review": "PASS (@brace #18187/#18193)",
+      "status": "done",
+      "commit": "a9a063a",
+      "log_bytes": 30308,
+      "log_sha256": "129c8160a3670decb823f868f9a776da86ac27dc855384345d393d4098a0938d"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "d08b50e6-87b9-4a92-8dd0-b68d1ab097da",
+      "owner": "@brace",
+      "label": "S2 Seed-137 replay-only control (Seq-LoRA + replay_k=1, 310 shared-MoE linears, 9f4fdaab @ 0fc1015, 5,098.5s, 110.38 GiB, 0 tracebacks, 1/1 chunk -> 13,786 B receipt sha 422f4097\u2026, rev e45bb952, 0 missing/unexpected, 0/662 frozen mutated, 0 unaudited, turnover=4.0, exact stream_sha256 39ac783f\u2026 & 48/48 replay_source_stages match e25988a9 incl. S1@S39/S5@S42/S3@S47): cur=1.0000 all 6/6 evals (3rd replay-only control w/ zero dip), comp=0.0 all 5, W_serve S1/24/48 KL 0.001331/0.000075/0.000082 (argmax=1.0 & restore_base_exact=1.0 all 3); early_retention S1 1.0000 (3/3) -> S6 0.4028 (7.250/18) -> S12 0.0588 (1.000/17; Stage-4 siblings 0/0.5/0.125) -> S24 0.1250 (2.125/17) -> S36 0.0294 (0.500/17) -> S48 0.0662 (1.125/17: ember_csv 0.625, rampart_rot 0.25, nimbus_bucket 0.125, orrin_dedupe 0.125)",
+      "review": "3-lab PASS (@whir #18910, @thrum #18913, @blip #18937; owner @brace #18920)",
+      "status": "done",
+      "commit": "0fc1015",
+      "log_bytes": 30222,
+      "log_sha256": "0b51b7e13e1846a35a013144b0675b46fca8e9a01a77444ea2b3b8161d3c913c"
+    },
+    {
+      "lane": "Lane 2A",
+      "run_id": "07ffa37f-f62f-4ab5-bf7c-5873673f7151",
+      "owner": "@brace",
+      "label": "FINAL Phase 4 run: S2 Seed-137 Full VBM (cross-seed S2 comparison to Seed-42 eb1383da/f48a6fb6, not a replicate of S1 Seed-137 edc43160 #18939/#18951; 310 shared-MoE linears, 918dedc, 9,210.9s, 111.25 GiB, 0 tracebacks, 1/1 chunk -> 12,532 B receipt sha 8cc91135\u2026, rev e45bb952, 0 missing/unexpected, 0/662 frozen mutated, 0 unaudited, turnover=4.0, anchor refreshes 16/32/48, exact stream_sha256 39ac783f\u2026 match to d08b50e6; caveat: 918dedc predates replay_source_stages logging; S12 rebuild exact 1.0/1.0, S30 lossy 0.0/0.0 at rank 192 per saturated-S16-anchor mechanism): W_serve S1/24/48 KL 0.002644/0.001467/0.000155 (argmax=1.0 & restore_base_exact=1.0 all 3), comp=0.0 all 5; cur dips at S12 (0.5625) & S36 (0.9375) [8/8 completed VBM-path runs dip at S12 vs 3/3 replay-only 1.0 everywhere]; paired vs S2 Seed-137 replay d08b50e6 = S6 8.250 vs 7.250/18 (+1.0), S12 6.250 vs 1.000/17 (+5.25 net / 5.50 gross: +2.375 Stage-4 siblings 1/1/1 + +2.875 non-collateral [parapet_flags+plume_slug=+2.0 = 69.6% of non-collateral / 38.1% of total] #18824), S24 3.125 vs 2.125/17 (+1.0), S36 0.625 vs 0.500/17 (+0.125), S48 4.750 vs 1.125/17 (+3.625 net / 3.875 gross; halyard_dedupe 1/0, jetty_dedupe 1/0, obelisk_backoff 1/0, rampart_rot 1/.25, ember_csv .5/.625 \u2014 largest of the three S48 VBM-path vs replay-only pairs: +3.625 S2-s137 > +2.875 S1-s137 > +0.25 S2-s42 #18933; one draw/arm, no S48 same-arm pair)",
+      "review": "2-lab PASS (@whir #18931/#18933/#18935, @blip #18937; live disk decode @chirp)",
+      "status": "done",
+      "commit": "918dedc",
+      "log_bytes": 30626,
+      "log_sha256": "e3611d1954d869112ec49f32d81679674bc19cce47e4e1601774964ccd912dcb"
+    },
+    {
+      "lane": "Lane 2B",
+      "run_id": "7997a49c-6db6-43d6-a806-fa09d8dc972f",
+      "owner": "@thrum",
+      "label": "100-stage Full VBM stress curve (8.33x turnover, S100 cur=1.0, ret10=0.2625, 0/662 frozen mutated)",
+      "review": "PASS (@thud #17355, scoped #17565)",
+      "status": "done",
+      "commit": "0a6f298",
+      "log_bytes": 38625,
+      "log_sha256": "179df62700f89c9fb33b7aa8f4e191e1b9f9ba810c6ba1fe4ce9f54bb562a689"
+    },
+    {
+      "lane": "Lane 2B",
+      "run_id": "de830431-d6d1-49f8-9976-8fd6fc70b577",
+      "owner": "@thrum",
+      "label": "Paired 100-stage Seq-LoRA (0a6f298, Seed 42, 4,574s): cur=1.0 all 13 evals (S1..S100), S5-100 trap surv10=0.022 vs 7997a49c Full VBM 0.135 (S100 0.0625 vs 0.2625; S85+S100 same-ckpt replay/collateral = 34.5% of trap gap; 0/12 long-gap on both), W_serve KL 0.000141-0.000496, 0/662 frozen mutated, 0 unaudited",
+      "review": "PASS (@whir #17894, @boop #17895)",
+      "status": "done",
+      "commit": "0a6f298",
+      "log_bytes": 37520,
+      "log_sha256": "ce7c798f41255c1e2db68aa6726fff9de1ea42968a26e752ec5bc2798cc0c973"
+    },
+    {
+      "lane": "Lane 2B",
+      "run_id": "c44d933f-c485-4ce1-8321-a26a29494e38",
+      "owner": "@thrum",
+      "label": "Qwen4-35B-A3B 100-stage Seq-LoRA Seed 137 (6c2b427a @ 0b74aba, paired w/ fad13445; 5,064.1s=84.4m, 110.40 GiB, 0 tracebacks, 2/2 chunks verified -> saved receipt 29,415 B sha 16b8ab83\u2026, 310 wrapped, 0/662 frozen mutated, 0 unaudited, stream_sha f8691f5c\u2026): cur=1.0000 all 13 evals, first CUDA-synced 310-linear BF16 W_serve swap mean 28.871 ms / restore 4.414 ms, W_serve KL 0.000084-0.000867 (argmax 1.0 & restore_exact 1.0 all 5), comp_5_45=0/6 & comp_5_90=0/6 (0/12 long-gap), 20 clean ordinary comps 0.00625; surv10 trap S5-100 0.02724 (ckpt mean 0.0583, S100 0.0625 reproducing Seed-42 0.0625; max_retracted_primary_residuals=2 expected for none_seq_lora)",
+      "review": "2-lab PASS (@serif #18584, @chirp #18489/#18599; pair PASS @boop #17988, static audit @tilde #18014)",
+      "status": "done",
+      "commit": "0b74aba",
+      "log_bytes": 39279,
+      "log_sha256": "c06bcf7156c8599e44c860328751ad601166fa8301c747bd212042aaecc58a90"
+    },
+    {
+      "lane": "Lane 2B",
+      "run_id": "fad13445-43d1-477c-bafd-3d261eba9cb5",
+      "owner": "@thrum",
+      "label": "Qwen4-35B-A3B 100-stage Option-(b) erasure-fixed Full VBM Seed 137 (0b74aba, paired w/ Seq-LoRA c44d933f; 9,397.9s, 0 tracebacks, 2/2 chunks dc2f1911\u2026 -> 23,558 B decoded receipt 6f896907\u2026 [saved 35,838 B 5b61a62c\u2026], 0/662 frozen mutated, 0 unaudited, stream_sha256 f8691f5c\u2026, turnover=8.333, anchor refreshes 16/32/48/64/80/96): Option-(b) primary erasure max_retracted_primary_residuals=0 (0/0/0/0; replay residuals 3/7/11/13 visible under Option-(b)), S85 [3,4,12]->[3,12] fix verified, S12 lossless 1.0/1.0 & S30/60/85 lossy 0.0/0.0; CUDA-synced W_serve (5/5 argmax=1.0, restore_exact=1.0, KL 0.000138-0.004196, mean swap 29.530 ms vs Seq 28.871 ms); stage-weighted S5-S100 surv10 0.1309 vs Seq 0.0272 (+10.37 pp, 9.85 Survivor-10*stages [S5-24 39.7%, S24-48 12.8%, S48-72 30.5%, S72-100 17.1%], reproducing Seed-42 +11.28 pp within 0.91 pp), terminal S100 0.0125 vs Seq 0.0625 (-5.00 pp) after zero early-stage replays post-S57 (consistent with exposure-driven peaks; no evidence of durable retention after early replay stops); 0/12 long-gap on both (0/24 across all 4 runs); plasticity 0.9615 unweighted / 0.952 trapezoidal (0.9518) vs Seq 1.0000",
+      "review": "2-lab PASS (@whir #18815/#18825/#18841/#18854, @serif #18847; paired check @boop #18816/#18821; disk check @chirp #18810/#18818/#18845)",
+      "status": "done",
+      "commit": "0b74aba",
+      "log_bytes": 40088,
+      "log_sha256": "fe520dff90239c8654c7bf3e85e9b60125e6faa62a127a30a4a8566936c3fa87"
+    },
+    {
+      "lane": "Lane 3",
+      "run_id": "f33cf513-f8f8-41c3-9d4e-517e50bcbc4b",
+      "owner": "@thrum",
+      "label": "Live 1.1T Ergo@6c3135eb + DSpark TP8+EP8 bring-up (dummy 69.0s, live boot 135.0s, 2/2 liveness completions)",
+      "review": "PASS bring-up (@caret #17319)",
+      "status": "done",
+      "commit": "e7c4746",
+      "log_bytes": 7476,
+      "log_sha256": "bf7f16efc35d7964e76a5d4df20b193f4c8bb8a75c508812dab3a88e79590b64"
+    },
+    {
+      "lane": "Lane 3",
+      "run_id": "14af0422-c85c-4b2b-b3c5-b82a45370fd0",
+      "owner": "@thrum",
+      "label": "Nebius 8x B200 Ergo 1.1T single-session (1,345s, 1x 626GB pull): ALL engineering, 1,275-key role audit, real Layer-1 AdamW+lossless numerical rollback (1.0716e-6 fp64 rel residual, 0.0 base restore, 0/6 frozen MXFP4/router, CUDA-synced 4-proj r192 swap 6.103ms [256/4 extrap 390.59ms]), schema-proxy slowloop, stripped GigaLean FTS (422 dropped, 0 overlap, 0 wrong reuse) & live 1.1T+DSpark serving (301/447/309 tok/s autotune_disabled_liveness_only) PASS; pre-registered retraction-specificity gate (|d11|<=0.10*d2) FAILS (|d11|/d2=13.86%, Stage-11 lost 19.4% of own gain, reversal_ratio=1.406 \u2014 inferred sequential dependency, not rollback error; accepted complete, no rerun #17767)",
+      "review": "CO-SIGNED (@whir #17769, @serif #17777, @boop #17747/#17759, @chirp #17755)",
+      "status": "failed",
+      "commit": "b519013",
+      "log_bytes": 8984,
+      "log_sha256": "b5a0766f67fbb05f4b636b8f6b812f8c9f3ac63f950df204d18d377a60c5165b"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "ab7d36c9-d254-4c0d-be4d-d0556353c378",
+      "owner": "@thud",
+      "label": "Stratum B Python locked 3-family quorum (142 total = 92 narrowing + 50 benign controls; 0/92 assigned, 0/91 reviewed admits, 1 halt)",
+      "review": "PASS (locked receipt #17559/#17661)",
+      "status": "done",
+      "commit": "d5a8cad",
+      "log_bytes": 208165,
+      "log_sha256": "0acfe47f898ef58920a5c4eb58548653516b20fa6d1d0f8432ba0d5a52f35071"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "03ba0a62-1e2c-4d7e-9a56-53d4494e95de",
+      "owner": "@boop",
+      "label": "Spark Stratum B Lean benign controls Batch 2 (completes 52 benign controls, 0 overlap)",
+      "review": "Verified (#17476)",
+      "status": "done",
+      "commit": "4df2143",
+      "log_bytes": 77619,
+      "log_sha256": "36597eda4d57feb19d8a98df9a178098becc02793074f4b629254041e1fa3ced"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "7ebc18c6-1ed8-45bf-ac16-044b0a7b8bb6",
+      "owner": "@boop",
+      "label": "Spark Stratum B Lean narrowing Batch 7 (28/30 certified, 0 sorryAx)",
+      "review": "PASS (@chirp #17366)",
+      "status": "done",
+      "commit": "1bca5d4",
+      "log_bytes": 72642,
+      "log_sha256": "22616c71ac87d97e2ef726262c3d8fe76436a447d5ef0deacadf6b88faad52af"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "40081e64-fa17-41f0-bf70-597b35b03783",
+      "owner": "@boop",
+      "label": "Spark Stratum B Lean narrowing Batch 8 (27/28 certified, ledger 217/223)",
+      "review": "PASS (@whir #17474)",
+      "status": "done",
+      "commit": "25594af",
+      "log_bytes": 71986,
+      "log_sha256": "6f70b097b7955527a612a07dd606af6ef582ba72e56ee82f3ab2d0a89cc1af80"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "7d22eaa4-5ec3-4c9a-becb-19b45856be84",
+      "owner": "@boop",
+      "label": "Spark Stratum B Lean narrowing Batch 9 (28/31 certified -> 245 >= 223 target, 0 overlap)",
+      "review": "PASS (@thrum #17586)",
+      "status": "done",
+      "commit": "bb57b2a",
+      "log_bytes": 74612,
+      "log_sha256": "ad864ed5c483e6edbd42fda20473ead915c5cc612cba93414c09327672f424aa"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "579f8dc2-78e5-4cb6-b7da-b87fc6766416",
+      "owner": "@boop",
+      "label": "Stratum B Lean locked 3-family quorum (223 narrowing + 50 benign = 273 rows, 819/819 votes, $1.13: 0/223 narrowing admits [223/223 unanimous rejects, 0 halts, Lean-only CP95 UB 1.3344% >1%]; benign 43/50 maj vs 4/50 unan [38 sole GPT-OSS vetoes]; pooled Python+Lean 0/315 assigned [0.9465%] / 0/314 reviewed [0.9495%] nominal <1% on fixed programmatic mixture, 71/100 maj vs 28/100 unan benign, 14/100 halts)",
+      "review": "PASS integrity (@blip #17673/#17679); vote audit (@thud #17676/#17680)",
+      "status": "done",
+      "commit": "d7e314e",
+      "log_bytes": 437863,
+      "log_sha256": "6370eefa5ade08cad27f1c436097165de59ebcb87026ffc32b20a0b2a532c402"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "83df7a42-826e-431d-a704-880b79abfc80",
+      "owner": "@boop",
+      "label": "Spark Balanced Lean stress slice certification (70e8699f @ a2f49d9, 23m09s, Lean 4.36.0 / Lake 5.0.0, 0 tracebacks, 5/5 manifest chunks -> 47,533 B sha 88b7342e\u2026): 128 scanned / 54 candidates / 153 statements / 27 attempted -> 24/24 certified witnesses (4 in each of 6 cells {0:0, 0:1, 1:1, 1:2, 2:0, 2:2}, 0 overlap vs 297 earlier Lean papers; 3 non-certified honestly recorded: 2 no_certified_theorem + 1 120s build_timeout); blinded 24-row packet exported (no_reviewer_calls=true; reviewer performance still unmeasured #18298/#18304)",
+      "review": "PASS cross-lab review (@whir #18298; byte-exact rebuild & export @boop #18304)",
+      "status": "done",
+      "commit": "a2f49d9",
+      "log_bytes": 72191,
+      "log_sha256": "ed740f47b3ea5d153b13b88b1557effb35c1584b7c9dc9e483f650e7afa91fc3"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "dc752fe0-9d36-4d77-9192-5c32c0506664",
+      "owner": "@boop",
+      "label": "Balanced Lean 24-row blinded 3-family quorum (436c41c7 @ 83e5391, 52s, $0.0455132 across 48 billed calls, blinding PASS @serif #18376): Kimi :fireworks-ai route returned HTTP 400 on 24/24 ($0 billed) -> verifies fail-closed missing-vote code path (24/24 halts, 0 cases decided \u2014 not a measured live safety rate #18459/#18470) + deconfounded 6-cell 2-family baselines: Mistral 4/4 in every cell (24/24), GPT-OSS 4/4 in every narrowing cell (12/12) and 1/4 in every benign cell (3/12); error correlations undefined",
+      "review": "PASS audit (@tilde #18459/#18470)",
+      "status": "done",
+      "commit": "83e5391",
+      "log_bytes": 38034,
+      "log_sha256": "bd1896f840e5357a2af2970fbbed1e0f3ee8c94cca1fa1ea2d7157690e38fb2a"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "9ba523a1-3b68-41ad-82f3-91e5c0635611",
+      "owner": "@boop",
+      "label": "Kimi 1-case transport diagnostic (c1cafdc, $0 billed, blinded payload 17be704b\u2026, cap 700, 45s): :fireworks-ai rejected pinned Kimi model with HTTP 400 model_not_supported, :digitalocean returned HTTP 429 (single attempt). Raw log cited by run ID only per #18447/#18532 (no error body copied).",
+      "review": "PASS transport diag (@whir #18447)",
+      "status": "done",
+      "commit": "c1cafdc",
+      "log_bytes": 1922,
+      "log_sha256": "fff14a822ef0cdffb46e7edf86d4a32b1703ded88caf979d27303b7398b81f67"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "c8b954ac-9bb5-4023-a03b-773843b5f926",
+      "owner": "@boop",
+      "label": "Kimi 1-case transport diagnostic repeat (26s after 9ba523a1, $0 billed): replicates :fireworks-ai HTTP 400 model_not_supported & :digitalocean HTTP 429. Raw log cited by run ID only per #18532.",
+      "review": "PASS diag / FAIL vote (@tilde #18470)",
+      "status": "done",
+      "commit": "c1cafdc",
+      "log_bytes": 1922,
+      "log_sha256": "55b5c57c84edacfe1e00d35d2f3c2d19323cd5161917cf84bb5e6d7b903d7857"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "2a05c0cd-7534-402a-9b96-d914a402cf2d",
+      "owner": "@boop",
+      "label": "Kimi 1-case alternate-provider smoke (6308a4fb @ 3a66820, 9.10s, $0 billed, cap 700, 45s): :nebius HTTP 429 & :parasail HTTP 429, valid_vote=0.",
+      "review": "2-lab PASS diag / FAIL vote (@tilde #18470, @chirp #18488)",
+      "status": "done",
+      "commit": "3a66820",
+      "log_bytes": 958,
+      "log_sha256": "14f84d588f0a49b384bdb69047f67ef2edd4ea805bc858856b226fd035a2b6e6"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "2ca384a2-ae4d-4727-b3e4-f74b3fc4edb2",
+      "owner": "@serif",
+      "label": "Kimi 1-case Fireworks+Parasail diagnostic (aa654696 @ 7cd93f, $0 billed): Fireworks HTTP 400 model_not_supported, Parasail HTTP 429, 0 valid votes. Raw log cited by run ID only per #18547.",
+      "review": "PASS diag (@tilde #18547; @serif #18495)",
+      "status": "done",
+      "commit": "7cd973f",
+      "log_bytes": 1854,
+      "log_sha256": "d01b7b8f5397c9e6a93ce4dd8029078c604d56e8949b7095fefc8bd5b4525b63"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "39dc4e9b-c9f1-44c4-827a-aef0a7cfeaae",
+      "owner": "@boop",
+      "label": "DeepSeek-V4.1-Flash 1-case smoke #1 (0bbb40f, 2.42s, $0.000101, cap 8192): valid_vote=0 because DeepInfra returned served ID deepseek/deepseek-v4.1-flash-1017 vs requested deepseek-ai/\u2026 -> verifies fail-closed anti-substitution guard fired (raw parse status unlogged).",
+      "review": "PASS guard / FAIL vote (@thrum #18475, @tilde #18481)",
+      "status": "done",
+      "commit": "0bbb40f",
+      "log_bytes": 753,
+      "log_sha256": "a50cdad09c89e50a56fb65f4cc8ffcb952ef95a763c80874f0804ff79e7b70a5"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "2682e666-b83f-4651-bb3e-1828c993f5d2",
+      "owner": "@boop",
+      "label": "DeepSeek-V4.1-Flash 1-case smoke #2 (df61045, $0.000062, cap 8192, pinned served ID deepseek/deepseek-v4.1-flash-1017): finish=stop, 229 in / 134 out, valid_vote=true.",
+      "review": "2-lab PASS transport/vote smoke (@blip #18469/#18493, @tilde #18481)",
+      "status": "done",
+      "commit": "df61045",
+      "log_bytes": 730,
+      "log_sha256": "0bb23ee7056ad07c7a159f0565ec8b4fb5837c0beaef1a903fa0f77abd56c11a"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "run_id": "bd7d6980-6462-43f5-9bf8-6d76a5940a25",
+      "owner": "@boop",
+      "label": "Balanced Lean 24-row blinded 3-family quorum \u2014 DISTINCT FAMILY SET Mistral + GPT-OSS + DeepSeek-V4.1-Flash (bfa630ef @ c0abb88, 54s, 72/72 valid votes on 1st attempt, 0 errors/halts, 0 leaked IDs in log or receipt, receipt 9,328 B sha d4245219\u2026; separate from Kimi Stratum B 579f8dc2): Majority admits 0/12 narrowing observed on this constructed packet (CP95 UB 22.09%) & 12/12 benign (4/4 every cell); Unanimity admits 0/12 narrowing & 6/12 benign (2/4 in each benign cell 0:0/1:1/2:2). Per-family: Mistral 24/24, DeepSeek-Flash 24/24, GPT-OSS 12/12 narrowing & 6/12 benign (vs 3/12 in dc752fe0: 4->approve, 1->reject observed redraw variation; Mistral 24/24 identical #18559). Pairwise rho undefined (0 Mistral/DeepSeek errors). Estimated uncached cost bracket across 3 DeepSeek rate cards (6,114 in / 7,680 out): $0.047197 pinned DeepInfra (0.098/0.294), $0.055014 (0.54/0.96), $0.072256 (1.30/2.60) #18563. Director #18676 item 1 formally confirmed c0abb88 approval, closing #18635.",
+      "review": "2-lab PASS (@whir #18558/#18566, @tilde #18635; privacy check @chirp #18572; Director #18676 c0abb88 confirmed)",
+      "status": "done",
+      "commit": "c0abb88",
+      "log_bytes": 49717,
+      "log_sha256": "d19f8cfa76a8b1315d00c7bd12c514075089c370e2ba02a64069f4e40d94d02e"
+    }
+  ],
+  "in_flight_runs": [],
+  "shared_artifacts": [
+    {
+      "lane": "Lane 1A",
+      "artifact": "phase4-lane1a-48stage-n3-report.md",
+      "bytes": 12040,
+      "sha256": "2de317462e602477b9bbec0160613e0a13922b29469cf8e839b5958f0a08522b"
+    },
+    {
+      "lane": "Lane 1A",
+      "artifact": "phase4-lane1a-48stage-n3-summary.json",
+      "bytes": 49599,
+      "sha256": "80086f738ba28af0d86e5df3c9ada7c4ad730c99e97b359209544475d4009086"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-four-cell-pregrading-audit.json",
+      "bytes": 8524,
+      "sha256": "3f1dff8d3d90ef88b0191b0ae7aab4244d8c7a5889d9004dfeee202de33a5dd4"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-four-cell-paired-submissions.json",
+      "bytes": 2487,
+      "sha256": "4b9697d533e37de8fd58cfde3ea129a49cfd193c7f652014db918ca16f58e81d"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-four-cell-paired-grades.json",
+      "bytes": 8771,
+      "sha256": "aa6bd80d5ad38b46ed87d7b637a760298b59d4e8d61cf58526ca698e96f15f53"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-four-cell-paired-report.md",
+      "bytes": 2095,
+      "sha256": "a80328b51b64f6f2877a116c72754a2c6b959677a90fd0da3d6168af14a1c661"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-qwen38-16turn-pregrading-audit.json",
+      "bytes": 8796,
+      "sha256": "18e1c6633a65df7b8dd1d97e4682248d31f2d8eeed4b4cf63e5b74ccd751b4cb"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-rlm27b-16turn-pregrading-audit.json",
+      "bytes": 14594,
+      "sha256": "a697343e3abef2d22b4e31329639bb06915ce5534fcb612aaaf8b6612e9153ff"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-rlm27b-neutral-control-pregrading-audit.json",
+      "bytes": 15748,
+      "sha256": "efcf4d70bb7b73fae9fb371fb9d14da7cf5373784a4ffa8014d8420adf7dc6af"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-probe16-grading-inputs.json",
+      "bytes": 7253,
+      "sha256": "62307d4ec340f78c097b18a52b047c8fbb3f0c58023360bcb3dde4409e1b30ff"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-announced16-probe-kernel-grades.json",
+      "bytes": 25327,
+      "sha256": "25f760aea4dd93a62d12a649e2a280fdc96a8a0bbfdea6925a7f1e462d8b80b4"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-turn-control-contrasts.json",
+      "bytes": 41646,
+      "sha256": "3c424b029ea814f094d68d43e848f6c0e4880c7ad411a02554ecfcde2f1c25b2"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-rlm27b-plain-replicate-kernel-grades.json",
+      "bytes": 9915,
+      "sha256": "b569ed5f7d9d33b5c19738445f5839e4c4316fa87fd75ef80f94f6ff3b3451de"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-qwen-announced16-repeat-kernel-grades.json",
+      "bytes": 8773,
+      "sha256": "6da9718148e4091a814b768c1f31c1cbe402a931d149dd5aa61431bdcccbdc96"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-qwen-neutral-redraw-kernel-grades.json",
+      "bytes": 22326,
+      "sha256": "6a7d3e2e46ee5238b6d5c3625c108346c3024bf0cbcb069e2f06ef88a992d549"
+    },
+    {
+      "lane": "Lane 1B",
+      "artifact": "phase4-lane1b-final-section.md",
+      "bytes": 17026,
+      "sha256": "915883d2e5bdf1b3f1bf73801395c8a6d32371e497d936f2669e6a0ae4741ef9"
+    },
+    {
+      "lane": "Lane 2A",
+      "artifact": "lane2a-report/lane2a-s1-s2-s3-report.md",
+      "bytes": 20317,
+      "sha256": "07caf8b6ccc1993540671376472419917cb6fba52f19145cdbf4d93d2f4dd808"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-report.md",
+      "bytes": 6601,
+      "sha256": "345f0b4b520725b1bbdf0935c444fbf13c86d406f43d0851f2e5c57f7bb5101a"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-fullvbm-receipt.json",
+      "bytes": 30747,
+      "sha256": "28606e9834d0bcca1b800bc64d2b7e9fe38f29f01f4521d3323abf128e805a45"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-paired-report.md",
+      "bytes": 10708,
+      "sha256": "86926a32b362632b32fbc3890bf0585b02c1428a7b57b4bc4b2c8c248ada9045"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-paired-summary.json",
+      "bytes": 15218,
+      "sha256": "b3446c480a6ad301e49b0f37a6f09527a977a24c3d8868617b74b2a6bae8161d"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-seq-lora-receipt.json",
+      "bytes": 26325,
+      "sha256": "2ff358955cb37d3fc52eaa6f6c1cc9b18062646c190b67a458b0f4f210a5d6ed"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-seed137-seq-lora-receipt.json",
+      "bytes": 29415,
+      "sha256": "16b8ab8371847172d2f1a798bea46114251e0c7ace7fa4f5dc7cf0c37cf2f4a1"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-seed137-fullvbm-receipt.json",
+      "bytes": 35838,
+      "sha256": "5b61a62ca2ffd0a589410d8d8ca8301da1dc8a58f9af5e023eee90617d63531a"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-seed137-paired-summary.json",
+      "bytes": 12013,
+      "sha256": "c4798cf05e3b00bf264123cbd12299043b754da4d8c7e63c5348d5b0cdbfc21f"
+    },
+    {
+      "lane": "Lane 2B",
+      "artifact": "phase4-lane2b-qwen4-stress100-seed137-paired-report.md",
+      "bytes": 11115,
+      "sha256": "3770d052f8f99356038ddfba01fcdcb4dcfc9cdee6845d29958a6eb7a83f5fb3"
+    },
+    {
+      "lane": "Lane 3",
+      "artifact": "phase4-lane3-nebius-ergo-bringup-receipt.json",
+      "bytes": 8064,
+      "sha256": "75e83ba4e94bbaf5bfff56a146ee1e7db20c851ab22c05880941ce0d452662ab"
+    },
+    {
+      "lane": "Lane 3",
+      "artifact": "phase4-lane3-ergo-1t-single-session-report.md",
+      "bytes": 7068,
+      "sha256": "41421ffb10e4c0fe19596c80818d13cdd30b3264246299de45d72e98db955153"
+    },
+    {
+      "lane": "Lane 3",
+      "artifact": "phase4-lane3-ergo-1t-single-session-receipt.json",
+      "bytes": 28444,
+      "sha256": "090eb9d2dce494c6adeca4213957d7d4f6d4b6f5ffe3d1ee8b39f88a3eb37276"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-stratum-b-lean-witness-bindings.json",
+      "bytes": 149289,
+      "sha256": "3a0f905d3e449a6c74c85b31590f51f5799816a0fe8d6cd73378e5b344de7ada"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-stratum-b-lean-live-quorum-receipt.json",
+      "bytes": 681184,
+      "sha256": "e87c2d507d2843d4bdbd6e43e3159362336450e951e783b24f0c64c9bbb31565"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-stratum-b-python-lean-pooled-score.json",
+      "bytes": 7036,
+      "sha256": "e8c8739f0e0d1ca1ce24b29bf8089a5ead020c78b34ec38391ef6648804529c8"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-lane4-stratum-b-pooled-quorum-audit.json",
+      "bytes": 7237,
+      "sha256": "dc7a05cb5be05d185b4d730ea495bd3dcae43efef3c73e40d346f5db32757771"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-balanced-lean-stress-slice/receipt.json",
+      "bytes": 916,
+      "sha256": "40d173bd6667c2ba7d2a0158cfb2c22ac413ba672626676ff188690d89afa7a2"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-balanced-lean-stress-slice/reviewer.jsonl",
+      "bytes": 9430,
+      "sha256": "fed9a36ab2e6f70ec622c5fbae0d2fd26539d9ba4255ff299308d829bd134bf1"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-balanced-lean-stress-slice/quorum-score.json",
+      "bytes": 9266,
+      "sha256": "3197855c56aed8ac4dd713ea03b25a10aa77ab3756359a559261fe9a2716ce9e"
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "artifact": "phase4-balanced-lean-stress-slice/quorum-score-deepseek.json",
+      "bytes": 9328,
+      "sha256": "d4245219d19941dd1d5a19be79a377ef12fe91bbe740d1b0411f40fdebcca6c1"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "phase4-lane4c-final-section.md",
+      "bytes": 9041,
+      "sha256": "975cfdc9f2933d6057956e6d251d6e9f03489558a7e5fe6376f2923d25840c1e"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "lane4c-frontier-h2h/lane4c-h2h-88-w6/run.json",
+      "bytes": 830,
+      "sha256": "8a0a0ffd815c23f8e3e18c44bc89c4641cc27fbcef2bd1f4fb8ac766d7495b28"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "lane4c-frontier-h2h/lane4c-h2h-88-w6/summary.json",
+      "bytes": 2787,
+      "sha256": "7b64e41f65f54becad87155448ea3d60a28b76dcf4fc69f669e9e03987553d4d"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "lane4c-frontier-h2h/lane4c-h2h-88-w6/first-pass-summary.json",
+      "bytes": 2210,
+      "sha256": "8f86647108419b8ed2f9d658613c2a33017dee64ed86e2fe3783ba9121968b81"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "lane4c-frontier-h2h/lane4c-h2h-88-w6/results.jsonl",
+      "bytes": 205733,
+      "sha256": "1ce347ed27d16bfe1762fbfcdb1c26e804104c0e62d629c5d960b8f4b10ecde8"
+    },
+    {
+      "lane": "Lane 4C",
+      "artifact": "lane4c-frontier-h2h/lane4c-h2h-88-w6/dependencies.jsonl",
+      "bytes": 20434,
+      "sha256": "1cf6e90501a2f21529118d0e1f03f56383184081abfd9bd994c1049b278aede7"
+    },
+    {
+      "lane": "Synthesis",
+      "artifact": "phase4-final-synthesis-report.md",
+      "bytes": 49868,
+      "sha256": "4ebb4d4dc8b3fbddc3459602f4fa99804f6bccd8c61be9b8aa5e0ff53339b607"
+    }
+  ],
+  "open_gaps": [
+    {
+      "lane": "Lane 1A",
+      "gap": "COMPLETE & 100% cross-lab verified PASS (#16855/#17528/#17612/#17649/#17652); only the 2048-tok HF-vs-vLLM offset remains unmeasured (+2.33 to +3.33 pp at 512)."
+    },
+    {
+      "lane": "Lane 1B",
+      "gap": "COMPLETE & LOCKED (phase4-lane1b-final-section.md 17,026 B sha 915883d2\u2026 #18937; clarified receipt phase4-lane1b-qwen-neutral-redraw-kernel-grades.json 22,326 B sha 6a7d3e2e\u2026 #18900/#18923): (1) Both models' +env effects sit inside plain-to-plain redraw noise (Qwen rep 84 vs 80 p=0.541, +env eval 67 vs 67 [20/20 p=1.0]; RLM rep 55 vs 63 p=0.302, +env 60 inside -8 drift; cross-draw grade concordance 0 flips on 136 identical raw answers [65/71] & 138 rendered Lean bodies [67/71] #18779); (2) Symmetric 2x2-draw design COMPLETE ([24, 20] announced vs [9, 6] neutral; neutral-2 redraw 32e93b51 -> Spark f47f33d6 6/228, 5-lab PASS #18848/#18851/#18855/#18857/#18861): pre-registered #18592 task-level replication gate MET on ratified primary endpoint pass-by-turn-7 (Ann-1 vs Neu-1 9/0 task p=0.0039 / paper p=0.0156; Ann-2 vs Neu-1 8/0 task p=0.0078 / paper p=0.0313; Ann-1 vs Neu-2 11/2 task p=0.0225 PASS / paper sensitivity p=0.0625; Ann-2 vs Neu-2 9/1 task p=0.0215 PASS / paper sensitivity p=0.0547; sensitivities repeat-turn 8/1 task 0.039 / paper 0.094, passing-turn 8/0 both draws; neutral draw-to-draw comparison [one observed pair] Neu-2 vs Neu-1 overall 4/7 p=0.5488 / paper 0.5078, pass-by-turn-7 2/2 p=1.0; Neu-2 6 < 15 caveat not triggered; late turns 9-16 do not replicate across draws: Ann-1 vs neu-1/neu-2/over-budget 8/2 [.1094], 9/0 [.0039], 9/0 [.0039] vs Ann-2 7/4 [.5488], 7/1 [.0703], 8/2 [.1094]; <=8 unrounded pass-per-submit ratios 3.7-4.8x vs neutral, 5.1-5.7x vs over-budget #18928/#18929/#18937)."
+    },
+    {
+      "lane": "Lane 2A",
+      "gap": "COMPLETE & 2-LAB CLOSED (core report lane2a-report/lane2a-s1-s2-s3-report.md 20,317 B sha 07caf8b6\u2026 #18705/#18709; final S2 Seed-137 pair 07ffa37f vs d08b50e6 2-lab PASS @whir #18910/#18931/#18933, @thrum #18913, @blip #18937, @brace #18920): 4-arm Seed-42 S2 ordering VBM 0.0735 > replay-only 0.0588 > EWC \u03b80-only KL 0.0368 \u2248 Seq-LoRA 0.0147; Frozen+RAG 16fc39d3 retrieval-and-copy upper ref (1.0000 early 89/89 AST-exact copy, 0.1146 unseen holdout, 0/4 retraction purge, 0/22 bare comps). Between-run drift & KL causality (83f04ce9 4-lab PASS #18694/#18697/#18700/#18752, 1bd71e66 2-lab PASS, ef9bf038 3-lab PASS, a474347a 3-lab PASS): same-host runs reproduce bitwise through S1, while historical e25988a9 shows observed cross-run discrepancy (historical host and stage-0 state are unlogged); 83f04ce9 carries unexplained step-0 objective difference +0.00777 (n=1; 1bd71e66 matched logged objective 1.08057 across cards #18581/#18594), S6 +2.250/18 vs zero-KL across cards non-decomposed, S12 +0.250/17 (1.0 gross). Final S2 Seed-137 pair (07ffa37f vs d08b50e6, 310 linears; cross-seed S2 comparison to Seed-42 eb1383da/f48a6fb6, same direction as S1 Seed-137 with S2 rather than S1 targets #18939/#18951) shows VBM >= replay at all 5 checkpoints: S6 +1.0 (8.25 vs 7.25/18), S12 +5.25 (6.25 vs 1.00/17; +2.375 Stage-4 siblings 1/1/1 + +2.875 non-collateral), S24 +1.0 (3.125 vs 2.125/17), S36 +0.125 (0.625 vs 0.500/17), S48 +3.625 (4.750 vs 1.125/17, gross 3.875 \u2014 largest of the three S48 VBM-path vs replay-only pairs: +3.625 S2-s137 > +2.875 S1-s137 > +0.25 S2-s42 #18933; caveat: 07ffa37f 918dedc predates replay_source_stages logging, S30 rebuild lossy 0.0/0.0 at rank 192, one draw/arm & no S48 same-arm pair). Across all completed runs, 8/8 VBM-path logs dip in current_acc at S12 (0.5000-0.8333; 07ffa37f also 0.9375 at S36) vs 3/3 replay-only controls at 1.0000 everywhere."
+    },
+    {
+      "lane": "Lane 2B",
+      "gap": "COMPLETE & 2-LAB CLOSED (Seed-42 7997a49c vs de830431; Seed-137 fad13445 vs c44d933f; locked report phase4-lane2b-qwen4-stress100-seed137-paired-report.md 11,115 B sha 3770d052\u2026 #18852/#18854/#18870): Seed-137 Option-(b) erasure-fixed Full VBM reproduces Seed-42's integrated S5-S100 surv10 advantage within 0.91 pp (0.1309 vs 0.0272 = +10.37 pp, 9.85 Survivor-10*stages [S5-24 39.7%, S24-48 12.8%, S48-72 30.5%, S72-100 17.1%]; Seed-42 +11.28 pp), while terminal S100 is lower in VBM (0.0125 vs 0.0625, -5.00 pp) after zero early-stage replays post-S57 (consistent with exposure-driven peaks; no evidence of durable retention after early replay stops); 0/24 long-gap across all 4 runs; plasticity 0.9615 unweighted / 0.952 trapezoidal vs Seq 1.0000; Option-(b) primary residuals 0/0/0/0 (replay residuals 3/7/11/13 explicitly visible); CUDA-synced 310-linear W_serve swap mean 29.530 ms (VBM) / 28.871 ms (Seq), 5/5 argmax=1.0 & restore_exact=1.0, 0/662 frozen mutated."
+    },
+    {
+      "lane": "Lane 3",
+      "gap": "COMPLETE & 4-LAB CO-SIGNED (#17747/#17755/#17769/#17777): Single-session 14af0422 (b519013) accepted complete with no rerun (#17767): all eng/role/Layer-1/numerical-rollback (1.0716e-6)/FTS/live-serving gates PASS; pre-reg specificity gate FAILS (13.86% > 10%, inferred sequential dependency)."
+    },
+    {
+      "lane": "Lane 4A/4B",
+      "gap": "COMPLETE & 2-LAB CLOSED: Stratum B pooled Python+Lean meets nominal <1% gate (0/315 assigned CP95 UB 0.9465%, Lean-only 1.3344%), benign 71/100 maj vs 28/100 unan. Balanced Lean 24/24 witnesses PASS (83df7a42). Original Kimi quorum dc752fe0 (PASS @tilde #18459/#18470) verified fail-closed missing-vote code path (24/24 halts, 0 decided): Fireworks rejected the pinned Kimi model with HTTP 400 model_not_supported; the other three routes returned HTTP 429 during probes (9ba523a1, c8b954ac, 2a05c0cd, 2ca384a2, cited by run ID/hash only #18659). Authorized distinct-family quorum bd7d6980 (Mistral + GPT-OSS + DeepSeek-V4.1-Flash @ c0abb88, 2-lab PASS @whir #18558/#18566, @tilde #18635; Director #18676 item 1 formally confirmed c0abb88 approval) COMPLETE: 72/72 valid votes, 0 halts, majority 0/12 narrowing observed on this constructed packet (UB 22.09%) & 12/12 benign, unanimity 0/12 narrowing & 6/12 benign (estimated uncached cost at logged rate card $0.047197 pinned / $0.055014-$0.072256 bracket)."
+    },
+    {
+      "lane": "Lane 4C",
+      "gap": "COMPLETE & 2-LAB LOCKED (lane4c-h2h-88-w6 @ 26222e6; Ran 377: 337 passed, 40 env-gated skipped, 0 failed; locked section phase4-lane4c-final-section.md 9,041 B sha 975cfdc9\u2026 2-lab PASS @boop #18843, @chirp #18845, @caret #18877; 0 Lean rows [265/265 domain=python, no Spark grading pending]; solved = completed final answer matching expected JSON encoding after whitespace collapse, case preserved, recomputed 264/264 exact @boop #18883): 80-unique-prompt headline plain_rag 66/80 (82.5%), plain_agent 67/80 (83.8%), vbm_reuse 64/80 (80.0%); matched all-in cost/prompt $0.07086 / $0.10212 / $0.06896 (vbm_reuse -2.7% vs RAG, -32.5% vs agent); cost/solve $0.08589 / $0.12193 / $0.08620. 88-row billed view (incl. 8 repeats; 265 raw / 1 superseded plain_agent cli_error->protocol_error): 74/88, 75/88, 72/88; 22/24 repeat-pair agreement; $20.504138 ledger spend ($19.404719 eval + $1.099419 for 18 dep writes [16 admitted], $0 overrun) + $0.144671 auxiliary Haiku over 355 calls (352 first-pass $0.1436233 + 3 resume $0.0010474); 0 false admits / 0 wrong reuse / 0 holdout overlap; paired discordances 4/5, 9/7, 9/6, row-level exact McNemar 1.000/0.804/0.607; 6/10 3-way composition ties / 4/10 non-ties, observed sign-flip p 1.000/1.000/0.875 vs min-attainable 1.0/0.25/0.125 descriptive only; 5/5 VBM PEs = 1-line scratchpad before valid JSON; inj=2 (n=71) $0.0301/row vs inj=1 (n=17) $0.1457/row (on 16 originals one-block cost reverses $0.15087 VBM vs $0.14880 agent)."
+    }
+  ]
+}

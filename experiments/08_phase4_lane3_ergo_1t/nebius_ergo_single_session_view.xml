@@ -1,0 +1,15 @@
+<signal name="est_256_swap_ms_r192" label="Est 256-proj r192 swap (CUDA-synced)" better="lower" unit="ms" digits="1" />
+<signal name="role_match" label="1275-key role audit match" digits="0" />
+<signal name="slowloop_ok" label="Schema-proxy slowloop ok" digits="0" />
+<signal name="vllm_boot_s" label="vLLM TP8+DSpark boot" better="lower" unit="s" digits="1" />
+<signal name="tok_per_s" label="Ergo untuned liveness tok/s" unit="tok/s" digits="1" />
+<signal name="dummy_boot_s" label="Dummy EngineCore gate" better="lower" unit="s" digits="1" />
+<signal name="ergo_dl_s" label="Ergo 626GB download" better="lower" unit="s" digits="1" />
+<signal name="dspark_dl_s" label="DSpark download" better="lower" unit="s" digits="1" />
+<signal name="free_disk_gb" label="Free NVMe disk" unit="GB" digits="1" />
+<signal name="n_gpus" label="B200 GPUs" digits="0" />
+<signal name="n_shards" label="Ergo safetensors shards" digits="0" />
+<view headline="est_256_swap_ms_r192 vllm_boot_s role_match slowloop_ok">
+  <text>Lane 3 Nebius 8x B200 Single-Session (Ergo 1.1T Layer-1 AdamW+rollback + stripped GigaLean FTS + retrieval-in-prompt liveness): **{n_gpus}** GPUs, **{free_disk_gb}** free NVMe, dummy **{dummy_boot_s}**, pull **{ergo_dl_s}**, role match **{role_match}**, est 256-proj r192 swap **{est_256_swap_ms_r192}**, proxy slowloop **{slowloop_ok}**, vLLM boot **{vllm_boot_s}**, untuned liveness **{tok_per_s}**.</text>
+  <stats of="n_gpus free_disk_gb dummy_boot_s dspark_dl_s ergo_dl_s n_shards role_match est_256_swap_ms_r192 slowloop_ok vllm_boot_s tok_per_s" />
+</view>

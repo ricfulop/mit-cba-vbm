@@ -1,0 +1,4 @@
+{"admitted_stage": 4, "family": "hash", "replacement": "s48/cinder_hash_s48s004a_v2", "retracted": "s48/cinder_hash_s48s004a", "stage": 12, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 6, "family": "slug", "replacement": "s48/jetty_slug_s48s006c_v2", "retracted": "s48/jetty_slug_s48s006c", "stage": 12, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 6, "family": "dfa", "replacement": "s48/tessel_dfa_s48s006a_v2", "retracted": "s48/tessel_dfa_s48s006a", "stage": 30, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 2, "family": "fee", "replacement": "s48/jetty_fee_s48s002c_v2", "retracted": "s48/jetty_fee_s48s002c", "stage": 30, "v1_agrees_on_v2_eval": 0.0}

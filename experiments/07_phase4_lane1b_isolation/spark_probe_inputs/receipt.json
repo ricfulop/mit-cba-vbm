@@ -1,0 +1,33 @@
+{
+  "cohort": "qwen_neutral_repeat",
+  "expected_generation_run_id": "32e93b51-b947-481d-a5d2-03bfcf8f2dcf",
+  "first_neutral_log": {
+    "bytes": 292235,
+    "filename": "de950efe-f927-409a-906d-1981387664e4.log",
+    "sha256": "bd03643f2ca0900282e991d65b7ebef094354302a4306470e11132d6bfbba913"
+  },
+  "generation_inputs": [
+    {
+      "announced_turns": 8,
+      "arm": "qwen38_plain",
+      "extra_turn_label": "neutral",
+      "generation_commit": "48bad49",
+      "log": {
+        "bytes": 291973,
+        "filename": "32e93b51-b947-481d-a5d2-03bfcf8f2dcf.log",
+        "sha256": "713a3b0ceb7e6e3aebd561e827a0dbd519dacea5189e4dfca9ea9a901233b1f9"
+      },
+      "run_id": "32e93b51-b947-481d-a5d2-03bfcf8f2dcf",
+      "selection": {
+        "bytes": 5364,
+        "filename": "lane1b_probe16_qwen38_plain_task_ids.json",
+        "sha256": "8992151a70cc2bbeceba09da0ecd3b0c3ca1631a45ca3d5be10f765ddaf6ce03"
+      }
+    }
+  ],
+  "selection": {
+    "bytes": 5364,
+    "filename": "lane1b_probe16_qwen38_plain_task_ids.json",
+    "sha256": "8992151a70cc2bbeceba09da0ecd3b0c3ca1631a45ca3d5be10f765ddaf6ce03"
+  }
+}

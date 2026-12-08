@@ -1,0 +1,126 @@
+{
+ "all_gates_pass": true,
+ "audits": {
+  "s100": {
+   "composition_cases": 288,
+   "composition_reference_mismatch": 0,
+   "composition_root_input_violations": 0,
+   "composition_subcall_violations": 0,
+   "compositions_invalidated_by_retraction": 5,
+   "eval_stage_compositions": 24,
+   "family_counts": {
+    "backoff": 19,
+    "biz": 27,
+    "bucket": 18,
+    "csv": 17,
+    "dedupe": 21,
+    "dfa": 30,
+    "digit": 23,
+    "fee": 22,
+    "flags": 27,
+    "hash": 24,
+    "roll": 26,
+    "rot": 30,
+    "slug": 24
+   },
+   "holdout_name_collision_violations": 0,
+   "holdout_param_collision_violations": 0,
+   "info_holdout_eval_inputs_seen_by_other_skills": 19,
+   "long_gap_compositions": {
+    "long_gap_5+45": 6,
+    "long_gap_5+90": 6
+   },
+   "n_train_skills_v1": 300,
+   "natural_default_eval_pass_ge_0p5": 11,
+   "natural_default_eval_pass_max": 0.875,
+   "natural_default_eval_pass_mean": 0.0536,
+   "reference_mismatch_violations": 0,
+   "retractions": 8,
+   "skills_checked": 320,
+   "skills_with_3_controls": 308,
+   "skills_with_all_controls_discriminated": 308,
+   "train_eval_input_overlap_violations": 0,
+   "unique_names": true,
+   "unique_params": true,
+   "v1_agreement_on_v2_eval_mean": 0.0312
+  },
+  "s48": {
+   "composition_cases": 176,
+   "composition_reference_mismatch": 0,
+   "composition_root_input_violations": 0,
+   "composition_subcall_violations": 0,
+   "compositions_invalidated_by_retraction": 2,
+   "eval_stage_compositions": 10,
+   "family_counts": {
+    "backoff": 9,
+    "biz": 14,
+    "bucket": 14,
+    "csv": 20,
+    "dedupe": 11,
+    "dfa": 15,
+    "digit": 16,
+    "fee": 15,
+    "flags": 14,
+    "hash": 19,
+    "roll": 18,
+    "rot": 16,
+    "slug": 15
+   },
+   "holdout_name_collision_violations": 0,
+   "holdout_param_collision_violations": 0,
+   "info_holdout_eval_inputs_seen_by_other_skills": 26,
+   "long_gap_compositions": {
+    "long_gap_5+45": 12
+   },
+   "n_train_skills_v1": 192,
+   "natural_default_eval_pass_ge_0p5": 13,
+   "natural_default_eval_pass_max": 0.875,
+   "natural_default_eval_pass_mean": 0.0619,
+   "reference_mismatch_violations": 0,
+   "retractions": 4,
+   "skills_checked": 208,
+   "skills_with_3_controls": 196,
+   "skills_with_all_controls_discriminated": 196,
+   "train_eval_input_overlap_violations": 0,
+   "unique_names": true,
+   "unique_params": true,
+   "v1_agreement_on_v2_eval_mean": 0.0
+  }
+ },
+ "files": {
+  "s100/compositions.jsonl": "1bfc6c6abc1c325accdbbd5192f352d1c326fb883d082ec8a2899cbde4fe37e9",
+  "s100/holdout.jsonl": "04959d4511b94e358846ea3802fe4421f44d62983045802f7f7e9b30c02a1257",
+  "s100/retractions.jsonl": "c5a11dc074fdf8eab997eb7d4cb98370aa72687cc11208063fd06d33dc8a72f4",
+  "s100/schedule.json": "504f53120ba396187498bcbce49679ee6d01b430712d32dad45b10dcde68c06d",
+  "s100/skills.jsonl": "d2211ea0697cdac4dfda980281d2b76f5e31b7c58b6697a8fd0f8637e7be0cb5",
+  "s48/compositions.jsonl": "0a4b1176862cf4a32644ae08b5942f5ed4a1abbabb0bdb82a67aaf8a5f87c6cf",
+  "s48/holdout.jsonl": "b8cab5f37b8d5f501f48294a2b716b8d4dcae2dc4ccae5114e22a7a2feb9e271",
+  "s48/retractions.jsonl": "647da45efe3fca3c67f7c93aa86893c897a3611b1e749c1e791df83d443fac08",
+  "s48/schedule.json": "e5c5a2693073245dec0c8f25d649a21591c4868de5f84db2e74d0b369de27b49",
+  "s48/skills.jsonl": "c6b8053195c97a25ab6f309fdb5efd873278c22136fab408d1916c1298f651cc"
+ },
+ "gates": {
+  "s100": {
+   "all_controls_discriminated": true,
+   "deterministic_rebuild": true,
+   "long_gap_present": true,
+   "natural_default_below_35pct": true,
+   "skill_count_ok": true,
+   "unique": true,
+   "zero_violations": true
+  },
+  "s48": {
+   "all_controls_discriminated": true,
+   "deterministic_rebuild": true,
+   "long_gap_present": true,
+   "natural_default_below_35pct": true,
+   "skill_count_ok": true,
+   "unique": true,
+   "zero_violations": true
+  }
+ },
+ "generator_sha256": "90c1358ba189ccbfe712f53b0332df163343e4211b9a28879a5d45b33323897f",
+ "gigalean_commit": "423f3d4973f31aac82f408780025cd1cc148026a",
+ "python": "3.13.7",
+ "repo_commit": "615d6bf7db379f969080916b91ed11b964c12991"
+}

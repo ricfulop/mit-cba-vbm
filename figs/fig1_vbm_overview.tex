@@ -1,0 +1,80 @@
+% Pure TikZ architecture diagram for the Verified Block Model (VBM).
+% Compile: pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex
+
+\documentclass[border=2pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc, shapes.geometric}
+
+\definecolor{orxblue}{HTML}{0072B2}
+\definecolor{orxorange}{HTML}{E69F00}
+\definecolor{orxgreen}{HTML}{009E73}
+\definecolor{orxred}{HTML}{D55E00}
+\definecolor{orxpurple}{HTML}{CC79A7}
+
+\tikzset{
+  orx/.style={
+    font=\sffamily\footnotesize,
+    >={Stealth[round, length=4pt, width=3pt]},
+    line width=0.55pt,
+    node distance=7mm and 8.5mm,
+  },
+  block/.style={
+    draw=black!55, fill=white, rounded corners=1.5pt,
+    minimum height=7.5mm, minimum width=18mm, inner sep=3.5pt, align=center,
+  },
+  ours/.style={block, draw=orxblue, fill=orxblue!8, line width=0.8pt},
+  muted/.style={block, draw=black!30, fill=black!3, text=black!65},
+  data/.style={
+    draw=black!45, fill=black!4, trapezium, trapezium left angle=74,
+    trapezium right angle=106, trapezium stretches body,
+    minimum height=7mm, inner sep=3pt, align=center,
+  },
+  flow/.style={->, draw=black!70},
+  backflow/.style={->, draw=orxorange, dashed, line width=0.75pt},
+  edgelbl/.style={font=\sffamily\scriptsize, text=black!65, inner sep=1.5pt, fill=white},
+  stage/.style={draw=black!28, dashed, rounded corners=2.5pt, inner sep=5.5pt},
+  stagelbl/.style={font=\sffamily\scriptsize\itshape, text=black!60},
+}
+
+\begin{document}
+\begin{tikzpicture}[orx]
+
+  % Top row: Fast loop (left-to-right)
+  \node[data] (task) {User\\task};
+  \node[block, right=7mm of task] (model) {Base model +\\code runner};
+  \node[ours, right=9mm of model] (lib) {Verified block\\library + cache\\{\scriptsize 1M blocks, 3.4\,ms}};
+  \node[block, right=9mm of lib] (verify) {Automated\\checks\\{\scriptsize proofs, tests, units}};
+  \node[data, right=7mm of verify] (out) {Verified\\answer};
+
+  \draw[flow] (task) -- (model);
+  \draw[<->, draw=black!70] (model) -- node[edgelbl, above] {lookup} (lib);
+  \draw[flow] (lib) -- node[edgelbl, above] {run} (verify);
+  \draw[flow] (verify) -- node[edgelbl, above] {pass} (out);
+
+  % Bridge: Quarantine + 2-family review (right side, flowing cleanly downward)
+  \node[ours, below=9mm of verify] (gate) {Quarantine +\\2-family review\\{\scriptsize stops subtle poison}};
+  \draw[flow] (verify) -- node[edgelbl, right=1.5pt] {new skills} (gate);
+
+  % Bottom row: Slow loop (right-to-left directly underneath so ZERO arrows cross)
+  \node[block, below=10mm of gate] (traces) {Clean step\\traces\\{\scriptsize verified only}};
+  \node[block, left=10mm of traces] (update) {Dual-anchor\\weight update\\{\scriptsize keeps old skills}};
+  \node[block, left=10mm of update] (merge) {Merged fast\\weights\\{\scriptsize 1.35$\times$ faster, undo}};
+
+  \draw[flow] (gate) -- node[edgelbl, right=1.5pt] {admit} (traces);
+  \draw[flow] (traces) -- node[edgelbl, above] {distill} (update);
+  \draw[flow] (update) -- node[edgelbl, above] {merge} (merge);
+  \draw[backflow] (merge.north) -- node[edgelbl, left=1.5pt] {promote} (model.south);
+
+  % Stage frames
+  \begin{scope}[on background layer]
+    \node[stage, fit=(task)(model)(lib)(verify)(out), inner ysep=6pt] (fastbox) {};
+    \node[stage, fit=(merge)(update)(traces), inner ysep=6pt] (slowbox) {};
+  \end{scope}
+  \node[stagelbl, anchor=south west] at ([yshift=1pt]fastbox.north west)
+    {Fast loop: during live use (milliseconds, base weights frozen)};
+  \node[stagelbl, anchor=north west] at ([yshift=-1pt]slowbox.south west)
+    {Slow loop: offline sleep update (internalizes common patterns without forgetting)};
+
+\end{tikzpicture}
+\end{document}

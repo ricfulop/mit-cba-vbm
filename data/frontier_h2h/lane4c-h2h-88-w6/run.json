@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "plain_rag",
+    "plain_agent",
+    "vbm_reuse"
+  ],
+  "backend": "cli",
+  "call_timeout_s": 240.0,
+  "denylist_sha256": "6fdad7cd6e4f86d5d34022b54bb50cb1c393f663d5ac02ee0f7043c44b8cc6d2",
+  "dep_pack_sha256": "e6bc296a2b8f26bcb02f4da0a60db82276f49e4a09e7c4e68c3c2c53cbc542d6",
+  "dep_receipt_sha256": "298a13cf693b4d7c0ecd06d9fbdd04ac32a696e85a1200eba40e99bf80a7a20c",
+  "effort": "medium",
+  "eval_task_ids_sha256": "97707e557680d7ac071e15d80d39a5c82c0e16c869b9e36ee30baab461d8c8e6",
+  "generate_only": false,
+  "lane1b_sha256": "45950fd9dcd08308f5878329f540a217160b57f50696916da95f4135f7c059f5",
+  "lean_side": false,
+  "live": true,
+  "manifest_sha256": "0a74fdff8e34aee02d1de5decaaa23f3770462324d0bbcaca32a401b0de156b4",
+  "max_output_tokens": 16384,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "top_k": 8
+}

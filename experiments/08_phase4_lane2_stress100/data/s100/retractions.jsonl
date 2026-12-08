@@ -1,0 +1,8 @@
+{"admitted_stage": 4, "family": "fee", "replacement": "s100/rampart_fee_s100s004a_v2", "retracted": "s100/rampart_fee_s100s004a", "stage": 12, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 2, "family": "roll", "replacement": "s100/orrin_roll_s100s002a_v2", "retracted": "s100/orrin_roll_s100s002a", "stage": 12, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 1, "family": "csv", "replacement": "s100/ledgr_csv_s100s001b_v2", "retracted": "s100/ledgr_csv_s100s001b", "stage": 30, "v1_agrees_on_v2_eval": 0.25}
+{"admitted_stage": 27, "family": "hash", "replacement": "s100/nimbus_hash_s100s027c_v2", "retracted": "s100/nimbus_hash_s100s027c", "stage": 30, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 26, "family": "digit", "replacement": "s100/parapet_digit_s100s026a_v2", "retracted": "s100/parapet_digit_s100s026a", "stage": 60, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 7, "family": "hash", "replacement": "s100/ledgr_hash_s100s007a_v2", "retracted": "s100/ledgr_hash_s100s007a", "stage": 60, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 4, "family": "rot", "replacement": "s100/isthmus_rot_s100s004c_v2", "retracted": "s100/isthmus_rot_s100s004c", "stage": 85, "v1_agrees_on_v2_eval": 0.0}
+{"admitted_stage": 3, "family": "slug", "replacement": "s100/jetty_slug_s100s003a_v2", "retracted": "s100/jetty_slug_s100s003a", "stage": 85, "v1_agrees_on_v2_eval": 0.0}

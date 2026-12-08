@@ -1,0 +1,3 @@
+{"model": "Qwen/Qwen4-35B-A3B", "manifest": "stage0_lean_manifest_preverify.json", "max_model_len": 16384, "max_tokens": 1024,
+ "language_model_only": false, "pip": ["tiktoken"],
+ "vllm_extra": ["--trust-remote-code", "--enforce-eager", "--limit-mm-per-prompt", "{\"image\": 0, \"video\": 0}"]}

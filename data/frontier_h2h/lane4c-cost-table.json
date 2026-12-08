@@ -1,0 +1,231 @@
+{
+  "as_of": "2026-12-07",
+  "assumptions": {
+    "heavy": {
+      "cached_frac": 0.3,
+      "calls": 5,
+      "input_per_call": 12000,
+      "output_per_call": 3000
+    },
+    "lean": {
+      "cached_frac": 0.7,
+      "calls": 2,
+      "input_per_call": 6000,
+      "output_per_call": 1200
+    },
+    "typical": {
+      "cached_frac": 0.5,
+      "calls": 3,
+      "input_per_call": 8000,
+      "output_per_call": 2000
+    }
+  },
+  "prices": {
+    "claude-opus-5-5": {
+      "cache_read_per_m": 0.2,
+      "cache_write_mult": 1.25,
+      "input_per_m": 4.0,
+      "long_cache_read_per_m": null,
+      "long_input_per_m": null,
+      "long_output_per_m": null,
+      "long_threshold_tokens": 272000,
+      "output_per_m": 20.0,
+      "source": "platform.claude.com pricing page, fetched 2026-12-07: base $4, 5m cache write $5 (1.25x), cache hit $0.20, output $20; batch $2/$10; no long-context tier",
+      "verified": true
+    },
+    "gpt-6.2-astra": {
+      "cache_read_per_m": 0.4,
+      "cache_write_mult": 1.0,
+      "input_per_m": 8.0,
+      "long_cache_read_per_m": 0.8,
+      "long_input_per_m": 16.0,
+      "long_output_per_m": 60.0,
+      "long_threshold_tokens": 272000,
+      "output_per_m": 40.0,
+      "source": "developers.openai.com pricing page, fetched 2026-12-07: Standard $8 in / $0.40 cached / $40 out (<= 272K input); long context $16/$0.80/$60; batch is half of Standard",
+      "verified": true
+    },
+    "gpt-6.2-sol": {
+      "cache_read_per_m": 0.1,
+      "cache_write_mult": 1.0,
+      "input_per_m": 2.0,
+      "long_cache_read_per_m": 0.2,
+      "long_input_per_m": 4.0,
+      "long_output_per_m": 15.0,
+      "long_threshold_tokens": 272000,
+      "output_per_m": 10.0,
+      "source": "developers.openai.com pricing page, fetched 2026-12-07: Standard $2 in / $0.10 cached / $10 out (<= 272K input); long context $4/$0.20/$15; batch is half of Standard. Default prompt caching has no write premium: the 30-minute and 12-hour write columns apply only to extended retention, which the wrapper does not request",
+      "verified": true
+    }
+  },
+  "projections": [
+    {
+      "arms": 3,
+      "grand_total_usd": 186.39,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.08424,
+        "gpt-6.2-sol": 0.04002
+      },
+      "scenario": "lean",
+      "total_usd": {
+        "claude-opus-5-5": 126.36,
+        "gpt-6.2-sol": 60.03
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 423.6,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.1896,
+        "gpt-6.2-sol": 0.0928
+      },
+      "scenario": "typical",
+      "total_usd": {
+        "claude-opus-5-5": 284.4,
+        "gpt-6.2-sol": 139.2
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 1097.28,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.48888,
+        "gpt-6.2-sol": 0.24264
+      },
+      "scenario": "heavy",
+      "total_usd": {
+        "claude-opus-5-5": 733.32,
+        "gpt-6.2-sol": 363.96
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 7.46,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.08424,
+        "gpt-6.2-sol": 0.04002
+      },
+      "scenario": "lean",
+      "total_usd": {
+        "claude-opus-5-5": 5.05,
+        "gpt-6.2-sol": 2.4
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 16.94,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.1896,
+        "gpt-6.2-sol": 0.0928
+      },
+      "scenario": "typical",
+      "total_usd": {
+        "claude-opus-5-5": 11.38,
+        "gpt-6.2-sol": 5.57
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 43.89,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.48888,
+        "gpt-6.2-sol": 0.24264
+      },
+      "scenario": "heavy",
+      "total_usd": {
+        "claude-opus-5-5": 29.33,
+        "gpt-6.2-sol": 14.56
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 366.48,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.08424,
+        "gpt-6.2-astra": 0.16008
+      },
+      "scenario": "lean",
+      "total_usd": {
+        "claude-opus-5-5": 126.36,
+        "gpt-6.2-astra": 240.12
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 841.2,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.1896,
+        "gpt-6.2-astra": 0.3712
+      },
+      "scenario": "typical",
+      "total_usd": {
+        "claude-opus-5-5": 284.4,
+        "gpt-6.2-astra": 556.8
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 2189.16,
+      "n_tasks": 500,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.48888,
+        "gpt-6.2-astra": 0.97056
+      },
+      "scenario": "heavy",
+      "total_usd": {
+        "claude-opus-5-5": 733.32,
+        "gpt-6.2-astra": 1455.84
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 14.66,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.08424,
+        "gpt-6.2-astra": 0.16008
+      },
+      "scenario": "lean",
+      "total_usd": {
+        "claude-opus-5-5": 5.05,
+        "gpt-6.2-astra": 9.6
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 33.65,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.1896,
+        "gpt-6.2-astra": 0.3712
+      },
+      "scenario": "typical",
+      "total_usd": {
+        "claude-opus-5-5": 11.38,
+        "gpt-6.2-astra": 22.27
+      }
+    },
+    {
+      "arms": 3,
+      "grand_total_usd": 87.57,
+      "n_tasks": 20,
+      "per_task_run_usd": {
+        "claude-opus-5-5": 0.48888,
+        "gpt-6.2-astra": 0.97056
+      },
+      "scenario": "heavy",
+      "total_usd": {
+        "claude-opus-5-5": 29.33,
+        "gpt-6.2-astra": 58.23
+      }
+    }
+  ]
+}

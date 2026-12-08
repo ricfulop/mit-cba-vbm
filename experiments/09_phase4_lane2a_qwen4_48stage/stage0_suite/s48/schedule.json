@@ -1,0 +1,27 @@
+{
+ "anchor_refresh_stages": [
+  16,
+  32,
+  48
+ ],
+ "eval_stages": [
+  1,
+  6,
+  12,
+  24,
+  36,
+  48
+ ],
+ "long_gap_pairs": [
+  [
+   5,
+   45
+  ]
+ ],
+ "n_stages": 48,
+ "retraction_stages": [
+  12,
+  30
+ ],
+ "skills_per_stage": 4
+}

@@ -1,0 +1,42 @@
+{
+  "distinct_papers": 48,
+  "frozen_split_per_arm": {
+    "eval": 456,
+    "holdout": 120
+  },
+  "generation_inputs": [
+    {
+      "arm": "qwen38_plain",
+      "log": {
+        "bytes": 704430,
+        "filename": "ea4687ce-753f-4fe5-a763-1134937f89d1.log",
+        "sha256": "29e00074e45db5a3abe460574dfe2ee7a64ea3ebc7f9a2a9bc3b602bb3170ad2"
+      },
+      "model_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "run_id": "ea4687ce-753f-4fe5-a763-1134937f89d1",
+      "submitted": 348
+    }
+  ],
+  "manifest": {
+    "artifact_path": "artifacts/phase4-stage0-lean/stage0_lean_tasks_4c.jsonl",
+    "bytes": 8885075,
+    "filename": "stage0_lean_tasks_4c.jsonl",
+    "sha256": "ae57f6cb59c48b585b28f82fdc889cf7baf5b947401ed8c2f01ed84435e1c1c1"
+  },
+  "max_paper_controls": 96,
+  "pregrading_audit": {
+    "bytes": 8524,
+    "filename": "phase4-lane1b-four-cell-pregrading-audit.json",
+    "sha256": "3f1dff8d3d90ef88b0191b0ae7aab4244d8c7a5889d9004dfeee202de33a5dd4"
+  },
+  "scope": "Frozen manifest and original Qwen plain run for announced-16 repeat grading",
+  "scorer_commit": "fcd246497bdfabbc1ade07d7f8522f54a9036a33",
+  "spark_cache": {
+    "base_from_home": ".cache/clm/stratum-b-lean",
+    "checkout_and_variants": "private grading root",
+    "cli_flag": "--lean-cache-dir",
+    "papers_revision": "74af66e0efa81b88015ad1a417c9749fe05e2636",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "submitted_answers": 348
+}

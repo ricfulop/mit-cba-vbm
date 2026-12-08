@@ -1,0 +1,10 @@
+[project]
+name = "verified-block-model"
+version = "0.1.0"
+description = "Verified Block Models (VBM): practical continual learning with machine-checked skill blocks and dual-anchor weight updates."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

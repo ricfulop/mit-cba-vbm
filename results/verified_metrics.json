@@ -1,0 +1,259 @@
+{
+  "paper": {
+    "title": "Verified Block Models: Continual Learning from Verifiable Computational Experience",
+    "authors": [
+      "Ric Fulop",
+      "Neil Gershenfeld"
+    ],
+    "affiliation": "Center for Bits and Atoms, Massachusetts Institute of Technology",
+    "pdf": "paper.pdf",
+    "source": "paper.tex",
+    "pages": 30,
+    "cited_uuid_count": 69,
+    "lifecycle_totals": {
+      "experiment_nodes": 333,
+      "tracked_runs": 432,
+      "done_runs": 285,
+      "failed_runs": 99,
+      "cancelled_runs": 46,
+      "lost_runs": 2,
+      "unique_commits": 407,
+      "total_wall_clock_hours": 119.68,
+      "done_wall_clock_hours": 102.94,
+      "cited_wall_clock_hours": 56.53,
+      "archived_logs_count": 288,
+      "archived_logs_gzip_mib": 9.75
+    }
+  },
+  "experiments": {
+    "retrieval_1m_paperlib": {
+      "folder": "experiments/02_1m_retrieval/",
+      "commits": ["ed641a8", "95d7bfd"],
+      "runs": [
+        "eb84a45b-dc11-46ea-a1f0-3d97d895c951",
+        "0140517b-c50b-4732-85a8-cab6bd1f7edf"
+      ],
+      "n_builds": 5,
+      "queries_per_build": 1000,
+      "frozen_r8": 0.5944,
+      "frozen_ci95": [0.5797, 0.6091],
+      "ft_dense_r8": 0.8904,
+      "ft_rrf_r8": 0.9050,
+      "headline_live_r8": 0.9110,
+      "headline_live_ci95": [0.8958, 0.9262],
+      "mean_e2e_p95_ms": 3.439,
+      "queries_le_5ms": [4999, 5000],
+      "ood_lift_pp": 14.0,
+      "caveat": "Stdout retained 4,783/5,000 streamed row records; JSON summary arrays hold all 5,000 queries."
+    },
+    "retrieval_1m_se_csn": {
+      "folder": "experiments/02_1m_retrieval/",
+      "commits": ["e95358d", "f7a0491"],
+      "runs": [
+        "901ce184-68fa-47b4-a5a6-767094650c51",
+        "c841b97c-4d66-4ab3-9367-2ea37b989269"
+      ],
+      "best_sub5ms_r8": 0.5270,
+      "best_sub5ms_p95_ms": 2.071,
+      "ce_12l_r8": 0.5270,
+      "ce_12l_p95_ms": 4.635,
+      "roberta_large_offline_r8": 0.5130,
+      "roberta_large_p95_ms": 72.879,
+      "duplicate_title_bg_pct": 92.71,
+      "caveat": "Diagnostics JSON clipped at 65,536 bytes."
+    },
+    "closed_loop_wserve": {
+      "folder": "experiments/03_closed_loop_and_rollback/",
+      "commits": ["3aafd77", "855de83", "42148bc", "af07be4"],
+      "runs": [
+        "3d55114f-9cdf-4772-9d8f-e91c1bc2b7ea",
+        "a051c974-6a27-4162-b521-14cc1f4cc2f5",
+        "b00d2c5f-97ac-44e0-864b-2d451cb48025",
+        "c880b2cf-6703-4736-aa47-6bfb618461c7",
+        "4f6400d2-409f-46c2-b93f-3eb52995cc99",
+        "644ce9c8-e1a7-4a20-a27f-e09a7527705c"
+      ],
+      "n_seeds": 3,
+      "call_reduction_pct": -84.66,
+      "direct_exec_acc": 0.7116,
+      "unmerged_speedup": 0.9255,
+      "unmerged_ci95": [0.8971, 0.9539],
+      "e2e_wserve_speedup": 1.3512,
+      "e2e_wserve_ci95": [1.2934, 1.4089],
+      "inference_wserve_speedup": 1.5192,
+      "new_token_reduction_pct": -37.73,
+      "receipts_verified": [3378, 3378]
+    },
+    "never_admitted_counterfactual": {
+      "folder": "experiments/03_closed_loop_and_rollback/",
+      "commits": ["d9020ad"],
+      "runs": [
+        "d07f90d9-5195-48e5-88e3-57b925a36c6d",
+        "f8dab127-901e-40c6-b097-60c5464bde1c",
+        "8cbee5bf-f356-4463-9a3b-bcdcc77c49ef"
+      ],
+      "n_seeds": 3,
+      "stage2_trained_rows": 0,
+      "stage2_final_acc_per_seed": ["20/21", "20/21", "21/21"],
+      "stage2_pooled_acc": 0.9683,
+      "receipts_verified": [2862, 2862]
+    },
+    "slow_loop_consolidation": {
+      "folder": "experiments/04_slow_loop_consolidation/",
+      "commits": ["1ba9c2c", "ef88786", "811c5db", "13b0f93", "205a31d", "7cb43d8", "fd5d492", "b4d4410", "a517dc2", "6c5dc6b", "1233e78", "59773bb", "f184ee9"],
+      "runs": [
+        "3515ee54-5664-4d25-96c3-8fa6f49084d6",
+        "5eb15a04-3c21-4246-9582-21b43ce1b562",
+        "533a7abe-9d2c-4e99-a233-53d0c324e9b3",
+        "3f6d645e-3e51-407b-a814-516225e0027f",
+        "3318c326-1ed4-44f5-b121-ae0581f3671f",
+        "4ef5dd8f-a7bb-43d9-954f-b1b7a866ef31",
+        "bf58dd84-7eed-42aa-9e1c-93b411b6eebc",
+        "b433d4bf-e10f-4200-ae29-283c931c897d",
+        "10ff947c-3fbe-44d0-a9d4-1f2fced7ad4b",
+        "ae99dca9-7bda-4d72-ad22-9fa32502daba",
+        "d9a17b14-2b7b-42c2-8c53-5f67e4726a84",
+        "d0a227a4-1de2-4502-8a32-71a0b6644d79",
+        "d3bf9417-15a3-43f8-82ea-a8054e486eb9"
+      ],
+      "coder_3b_n3": {"s_held": 0.7566, "bwt": 0.0361, "g_ret": 0.9519},
+      "coder_7b_n2": {"s_held": 0.8055, "bwt": 0.0411, "g_ret": 0.9850},
+      "horizon_24stage_n3": {"dual_cap192_g_ret": 0.9415, "fold_cost_dual": -0.1036, "cap768_g_ret": 0.8197},
+      "suite_v2_n3": {"s_held": 0.8646, "bwt": -0.0284, "g_ret_clipped": 0.9688},
+      "mixed_python_lean_v1": {"s_held_3b_7b_14b": [0.0, 0.0833, 0.1667], "seq_14b_bwt": -0.3636},
+      "mixed_python_lean_7b_practice": {"s_held": "4/12", "bwt": 0.0, "g_ret": 0.9768, "first_held_lean_proof": true}
+    },
+    "live_api_and_lean_builds": {
+      "folder": "experiments/05_live_api_and_lean_builds/",
+      "commits": ["c18e344", "1354b9c", "0dfd35c"],
+      "runs": [
+        "5e7b8c4c-aaf2-467d-834f-aa4375c36765",
+        "39236238-b688-407f-b36e-97e7622ef079",
+        "444dc2b9-1efd-42e1-bd1c-a572812b36dd"
+      ],
+      "live_106_solved": [105, 106],
+      "plain_106_solved": [101, 106],
+      "live_api_calls": [42, 106],
+      "live_wait_s": [165.6, 613.9],
+      "mathlib_140mod_cones_exact": "4/4"
+    },
+    "safety_and_self_healing": {
+      "folder": "experiments/06_safety_and_self_healing/",
+      "commits": ["1d145c1", "e16cc18", "cfc7b20", "5f80449"],
+      "runs": [
+        "255c9afc-5c2c-4247-b630-2f0aa65e09c0",
+        "6a92c972-e3b2-4575-b378-58252e24ef44",
+        "53664518-8102-438c-96d8-3b6d885036fd",
+        "cc9d4d94-6353-41b6-9183-03592902cc60"
+      ],
+      "leanreview_leak_normal_pct": 0.000,
+      "leanreview_leak_compromised_k12_pct": 0.016,
+      "skillpoison_leak_normal_pct": 0.015,
+      "skillpoison_leak_compromised_k12_pct": 0.052,
+      "lean_core_static_blast_pct": 65.05,
+      "lean_core_mincut_r5_blast_pct": 0.084,
+      "lean_24mod_rebuild_reduction": "10 -> 4 (-60%)",
+      "unsolvable_5pct_boundary_blast_pct": 32.45
+    },
+    "core_stream_and_tco": {
+      "folder": "experiments/01_core_stream_and_economics/",
+      "commits": ["2542a37", "086cccb", "984802c", "0dd3cbf", "e7a8f77"],
+      "runs": [
+        "d88ccd9f-aebe-48b0-8bf7-6f9b5b558e43",
+        "6acd9608-be3c-49e7-91b2-94295c23f624",
+        "4a769796-f0ba-427e-8aca-cfa99cb3cfd4",
+        "4f8c7e69-f882-4c0d-9dea-cf61f64b6dd9",
+        "0c4aecd1-a3b0-4968-bd93-a1cd6dc35b1a"
+      ],
+      "unverified_t5_acc": 0.126,
+      "stream_150seed_calibrated": 0.7183,
+      "stream_150seed_equal_step": 0.4696,
+      "stream_blind_truth_scored": 0.611,
+      "tco_breakeven_domains_q10k": 6.4,
+      "tco_routed_cost_per_query_usd": 0.0687,
+      "tco_1000_domains_usd": {"vbm": 1560000, "lora": 4300000, "full_ft": 10600000}
+    },
+    "dense_hybrid_27b_48stage": {
+      "folder": "experiments/07_phase4_lane1a_dense_tournament/",
+      "commits": ["83fad72", "4d89cf1", "3cef816", "a81e8f8", "4693e0d", "7a80450", "5818c8b"],
+      "runs": [
+        "3706e658-d429-4e1d-b2f8-e0d97aec3d99",
+        "50f8d8cf-d4eb-47d4-ade0-25253db434fe",
+        "bec02a3a-54ba-4da3-ac7e-a52dfa932798",
+        "9c51fb38-0e87-46ae-b6ea-36dedf31aaea",
+        "d9166742-412f-413b-aff4-7f0b65681aa4",
+        "fed80bfb-0790-4112-b87b-d5ea9c447585",
+        "5809b68d-75e6-433b-b865-6e74db7912dd",
+        "943c1a53-326b-4047-8a96-dcd774810a28"
+      ],
+      "seed256_coupled_full_vbm": {"s48_direct": 0.3555, "s48_final": 1.000, "ext_calls": 0.750, "mean_g_ret": 0.8262, "s30_exact": 0.0, "w_serve_speed": 1.438},
+      "seed256_vbm_dense_decoupled_kl": {"s48_direct": 0.4609, "s48_final": 1.000, "ext_calls": 0.5625, "mean_g_ret": 1.0056, "s30_exact": 1.0, "w_serve_speed": 1.624},
+      "seed256_vbm_routed_r16": {"s48_direct": 1.0000, "s48_final": 1.000, "ext_calls": 0.000, "comps_self_inlined": "20/20", "long_gap_5_45": "12/12", "mean_g_ret": 1.0000, "lost_general_items": "0/600", "rollback_bleed": 0.0}
+    },
+    "sparse_moe_35b_48_and_100stage": {
+      "folders": ["experiments/08_phase4_lane2_stress100/", "experiments/09_phase4_lane2a_qwen4_48stage/"],
+      "commits": ["39b697d", "0736108", "baa80f9", "918dedc", "0fc1015", "0a6f298", "0b74aba", "e5b4569", "37ed860", "4ad4fe9"],
+      "runs": [
+        "80b75160-bcdd-4f7c-a6ef-c563d5fcc95d",
+        "61f80e73-e6e1-408f-b4a1-7036edc0018c",
+        "410e12ff-f335-4b01-b101-4966a4c2fdf3",
+        "07ffa37f-f62f-4ab5-bf7c-5873673f7151",
+        "d08b50e6-87b9-4a92-8dd0-b68d1ab097da",
+        "7997a49c-6db6-43d6-a806-fa09d8dc972f",
+        "de830431-d6d1-49f8-9976-8fd6fc70b577",
+        "fad13445-43d1-477c-bafd-3d261eba9cb5",
+        "c44d933f-c485-4ce1-8321-a26a29494e38",
+        "83f04ce9-4b07-4e65-a7b6-e7e4b94dd80e",
+        "41c91da1-7bad-4d0c-b27d-2f4762a6e717",
+        "8e41f9d7-7b1e-4e93-8a63-7fe06ea06091"
+      ],
+      "uncrowded_s12_collateral_acc": {"before": 0.6667, "after": 1.0000, "frozen_mutated": "0/782"},
+      "s100_seed137_seq_lora": {"int_s5_100": 0.0272, "term_s100": 0.0625, "long_gap_5_45": "0/6", "long_gap_5_90": "0/6", "w_serve_swap_ms": 28.87},
+      "s100_seed137_coupled_vbm": {"int_s5_100": 0.1309, "term_s100": 0.0125, "long_gap_5_45": "0/6", "long_gap_5_90": "0/6", "w_serve_swap_ms": 29.53},
+      "s100_seed137_vbm_routed_r16": {"int_s5_100": 1.0000, "term_s100": 1.0000, "live_acc_293_skills": 0.9714, "long_gap_5_45": "6/6", "long_gap_5_90": "6/6", "frozen_moe_mutated": "0/662", "rollback_bleed": 0.0, "w_serve_swap_ms": 14.71, "w_serve_restore_ms": 2.86}
+    },
+    "ergo_1t_8xb200": {
+      "folder": "experiments/08_phase4_lane3_ergo_1t/",
+      "commits": ["b519013"],
+      "runs": ["14af0422-c85c-4b2b-b3c5-b82a45370fd0"],
+      "checkpoint_tensors_audited": 1275,
+      "selective_bf16_linears": 256,
+      "state_reduction_factor": 127,
+      "frozen_mxfp4_mutated": "0/6",
+      "layer1_swap_r16_ms": 2.80,
+      "layer1_swap_r192_ms": 6.103,
+      "thin_qr_fp64_rel_res": 1.0716e-6,
+      "stage2_retract_stage11_shift_pct": 13.86,
+      "tp8_ep8_dspark_boot_s": 135.03,
+      "vocab_262k_log_kl_ms": 6.74,
+      "caveat": "Layer-1 used random-delta MSE objective; full 64-layer task backprop and DSpark draft acceptance remain unmeasured."
+    },
+    "live_quorums_lean_repl_and_opus_h2h": {
+      "folders": [
+        "experiments/06_safety_and_self_healing/",
+        "experiments/07_phase4_lane1b_isolation/",
+        "experiments/05_live_api_and_lean_builds/frontier_h2h/"
+      ],
+      "commits": ["d5a8cad", "d7e314e", "a2f49d9", "83e5391", "c0abb88", "496d00f", "7e2445e", "1399175", "2b7c0fe", "a47bebc", "26222e6"],
+      "runs": [
+        "ab7d36c9-d254-4c0d-be4d-d0556353c378",
+        "579f8dc2-78e5-4cb6-b7da-b87fc6766416",
+        "83df7a42-826e-431d-a704-880b79abfc80",
+        "dc752fe0-9d36-4d77-9192-5c32c0506664",
+        "bd7d6980-6462-43f5-9bf8-6d76a5940a25",
+        "a953c899-2196-452b-b1c3-e4cb1b3f952c",
+        "b5f9dfef-80eb-4875-aaef-d17048b3edbd",
+        "83c2a3d0-0019-4077-97b3-a495a1dfcd4f",
+        "461cd1d7-c71e-4615-880c-50d966373d21",
+        "f47f33d6-6671-4e31-8153-82ccc835361c"
+      ],
+      "local_ledgers": ["lane4c-h2h-88-w6"],
+      "live_quorum_narrowing_admits": "0/315",
+      "live_quorum_benign_unan_vs_maj": ["28/100", "71/100"],
+      "fail_closed_kimi_http400_halts": "24/24",
+      "repl_sandbox_blocks": "18/18",
+      "opus_h2h_unique_solve_rates": {"plain_rag": "66/80", "plain_agent": "67/80", "vbm_reuse": "64/80"},
+      "opus_h2h_spend_per_original_usd": {"plain_rag": 0.07086, "plain_agent": 0.10212, "vbm_reuse": 0.06896}
+    }
+  }
+}

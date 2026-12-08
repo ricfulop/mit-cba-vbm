@@ -1,0 +1,12 @@
+{
+  "plan": [
+    {"phase": "load_model", "of": 1, "unit": "model"},
+    {"phase": "arm_seq_lora_replay", "of": 48, "unit": "stages"}
+  ],
+  "brief": {
+    "question": "Does replay alone improve early-skill retention for the S1 target set (seed 137), and how does it compare with S1 Full VBM at the same seed and replay draw (edc43160)?",
+    "healthy": "Load the pinned Qwen4 revision and exact S48 stream, verify 190 S1 targets at rsLoRA scale 2.0, seed 137, replay_k=1, zero anchor/ckpt KL, no VBM anchor refresh, pass the Stage-1 current_acc floor of 0.25, and report scheduled evaluations at stages 1, 6, 12, 24, 36, and 48. Score on the fp32-bank ckpt path, preserve the f4877f7 merge/restore parity guard, and record selected replay source stages.",
+    "noise": "The first training step can take about two minutes for Triton autotuning; causal_conv1d fallback warnings are expected. Stage-1 retention uses a small early cohort and should not be compared directly with later stages. W_serve parity is a separate measurement from ckpt accuracy.",
+    "worth_a_flag": "Stage-1 current_acc below 0.25, non-finite loss, model revision or S48 stream hash mismatch, target count or rsLoRA scale mismatch, replay_k other than 1, nonzero anchor/ckpt KL, any VBM anchor refresh, missing replay source-stage telemetry, W_serve/ckpt KL above 0.05, crash, or CUDA OOM."
+  }
+}
