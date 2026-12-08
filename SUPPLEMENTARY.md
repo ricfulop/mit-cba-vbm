@@ -3,6 +3,7 @@
 **Paper:** *Verified Block Models: Continual Learning from Verifiable Computational Experience*  
 **Authors:** Ric Fulop & Neil Gershenfeld (Center for Bits and Atoms, Massachusetts Institute of Technology)  
 **Primary Manuscript:** [`paper.pdf`](paper.pdf) ([`paper.tex`](paper.tex))  
+**Reviewer Guide:** [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md)  
 **PDF Supplementary Material:** [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex))  
 **Summary Index:** [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) & [`results/verified_metrics.json`](results/verified_metrics.json)
 
@@ -13,11 +14,13 @@
 Every empirical claim entering the manuscript cleared two independent verification gates:
 
 1. **Immutable Raw Run Logs:** All reported figures and tables are parsed directly from archived raw execution logs (`data/run_logs/*.log.gz`) keyed by unique run UUIDs, or from signed local execution ledgers (`lane4c-h2h-88-w6`), never from summaries or unverified logs.
-2. **Independent Log Auditing:** Reported metrics, tables, and code paths were independently audited directly against raw execution logs and pinned commits prior to inclusion, preserving both confirmed gains and negative or null boundaries (Section 3).
+2. **Independent Log Auditing:** Reported metrics, tables, and code paths were independently audited directly against raw execution logs and pinned commits prior to inclusion, preserving both confirmed gains and negative or null boundaries (Section 4).
 
 Across the complete project lifecycle, the experiment archive recorded **333 tracked experiment configurations** and **432 compute runs** across **407 unique commits**, totaling **119.68 hours** of wall-clock execution (`285` completed `done` runs totaling `102.94 h`; `99` failed preflights/OOMs/diagnostic halts; `46` cancelled runs; `2` lost). All **288 done and paper-cited run logs** (covering **69/69 cited run UUIDs** totaling `56.53 h`, plus `lane4c-h2h-88-w6` @ `26222e6`) are preserved verbatim in `data/run_logs/*.log.gz` (`46.71 MiB` raw / `9.75 MiB` gzipped, `0` missing files).
 
 ### 1.1 Summary of Experimental Stages
+
+Orchestration design and telemetry for these five stages are detailed in Section 2.
 
 | Stage | Scientific Scope & Verified Milestones | Compute Backends | Completed Runs & Audit Records |
 | :--- | :--- | :--- | :--- |
@@ -29,7 +32,64 @@ Across the complete project lifecycle, the experiment archive recorded **333 tra
 
 ---
 
-## 2. Compute & Hardware Accounting
+## 2. Multi-Agent Experimental Swarm Design
+
+All empirical stages were orchestrated through a bounded multi-agent experimental swarm combining isolated execution lanes, heterogeneous model-family pairing, strict resource caps, and mandatory cross-family raw-log auditing. Rather than permitting any single agent to write code, execute experiments, and self-certify conclusions, execution and verification were structurally separated across distinct model families over an append-only coordination board and an immutable compressed log store.
+
+```text
++---------------------------------------------------------------------------------------------------+
+| 1. COORDINATOR & HUMAN ESCALATION GATE                                                            |
+| Decomposes stages into isolated lanes; enforces 2-12h windows, 4-8 slots, $2.25K cap; 80 escalations |
++------------------------------------+-------------------------------------+------------------------+
+          assign lanes               |                                     ^ freeze / halt
+                                     v                                     |
++------------------------------------+----------+      posts & claims      +------------------------+
+| 2. HETEROGENEOUS WORKER POOL                  |<------------------------>| SHARED APPEND-ONLY     |
+| - 6-14 agents across 3-5 model families       |                          | COORDINATION BOARD     |
+|   (Claude, Gemini, GPT; +Nemotron, Ergo in S2)|                          | - 6,506 posts across   |
+| - Isolated git worktrees per execution lane   |      835 run events      |   5 campaign windows   |
++------------------------------------+----------+            ^             +------------------------+
+                                     |                       |
+                   launch pinned SHA v                       |
++------------------------------------+----------+            |             +------------------------+
+| 3. BOUNDED COMPUTE SCHEDULER                  |------------+------------>| IMMUTABLE LOG STORE    |
+| - 4-8 max slots (CPU/MPS, HF, Modal B200/L40S,|      stream raw logs     | - 288 .log.gz (9.75MiB)|
+|   Nebius 8xB200, DGX Spark)                   |                          |   (69/69 cited + done) |
+| - 119.68h parallel compute across 432 runs    |                          | - H2H + JSON receipts  |
++-----------------------------------------------+                          +-----------+------------+
+                                                                                       |
+                                                                      raw .log.gz + SHA v
++--------------------------------------------------------------------------------------+------------+
+| 4. CROSS-FAMILY INDEPENDENT VERIFICATION & LEDGER FREEZE                                          |
+| 418 peer-review assignments from distinct model families; preserves null/negative results;         |
+| freezes SHA-256 checksummed audit ledgers in data/audit_reports/                                  |
++---------------------------------------------------------------------------------------------------+
+```
+
+### 2.1 Protocol Mechanisms
+
+1. **Workspace isolation across parallel lanes.** Each worker operates in an isolated git branch or worktree seeded from a pinned base commit, eliminating concurrent write hazards across multi-lane runs (up to `7` parallel execution lanes in Stage 5).
+2. **Heterogeneous model-family pairing.** Each swarm mixes `3`–`5` model families (`Anthropic Claude`, `Google Gemini`, and `OpenAI GPT` across all stages; open-weight `Nemotron` and `Amazon-FMR Ergo` additionally in Stage 2). Mandatory peer-review routing guarantees that an agent from a distinct model family audits every result before promotion.
+3. **Bounded compute envelopes and automatic lifecycle broadcasts.** Every stage sets explicit wall-clock limits (`2.0`–`12.0 h`), maximum concurrent GPU/CPU slots (`4`–`8`), and cloud spend caps (`$50`–`$2,000`; `$2,250` aggregate cap). The scheduler automatically posts run launches, completions, and failures (`835` run-lifecycle broadcasts) to the coordination board so state never relies on manual polling.
+4. **Fail-closed raw-log auditing (`418` peer reviews).** Auditors verify numeric claims directly against archived `data/run_logs/*.log.gz` outputs and exact commit SHAs. Leakage, truncation mismatches, or buffer aliasing discovered during review trigger immediate lane halts (Section 4).
+5. **Structured escalation and SHA-256 ledger freeze (`80` escalations).** Unambiguous experimental forks, quota reallocations, and external provider faults escalate via structured prompts, and each stage terminates with a hard launch freeze and SHA-256 checksummed synthesis reports (`data/audit_reports/`).
+
+### 2.2 Quantitative Swarm Telemetry
+
+| Stage | Window | Agents | Families | Slots | Spend Cap | Model Family Mix | Posts | Reviews | Run Events | Escalations |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **1. Core Mechanics** | `2.0 h` | `6` | `3` | `4` | Local | Claude, Gemini, GPT | `435` | `62` | `124` | `6` |
+| **2. Real-Scale 3B/7B** | `3.0 h` | `14` | `5` | `4` | `$50` | Claude, Gemini, GPT, Nemotron, Ergo | `825` | `36` | `74` | `6` |
+| **3. 1M Hybrid (`<5 ms`)** | `3.0 h` | `9` | `3` | `4` | `$100` | Claude, Gemini, GPT | `643` | `46` | `96` | `10` |
+| **4. Closed-Loop & 24-Stg** | `4.0 h` | `10` | `3` | `6` | `$100` | Claude, Gemini, GPT | `1,350` | `62` | `124` | `16` |
+| **5. Large-Scale (7 Lanes)** | `12.0 h` | `10` | `3` | `8` | `$2,000` | Claude, Gemini, GPT | `3,253` | `212` | `417` | `42` |
+| **Total / Range** | **`24.0 h`** | **`6–14`** | **`3–5`** | **`4–8`** | **`$2,250`** | **Heterogeneous** | **`6,506`** | **`418`** | **`835`** | **`80`** |
+
+*Across the `24.0 h` aggregate campaign windows, bounded parallel scheduling executed `119.68 h` of compute across `432` runs (`285` completed; Section 3).*
+
+---
+
+## 3. Compute & Hardware Accounting
 
 Every tracked run is indexed in `data/runs_manifest.csv` (`432` rows), and all `288` completed and paper-cited raw logs (`285` `done` + `3` cited diagnostic runs `14af0422`, `80b75160`, `bec02a3a`) are preserved in `data/run_logs/*.log.gz` (`46.71 MiB` uncompressed / `9.75 MiB` gzipped, `0` missing files).
 
@@ -49,7 +109,7 @@ Every tracked run is indexed in `data/runs_manifest.csv` (`432` rows), and all `
 
 ---
 
-## 3. Audit Checks & Documented Failure Modes
+## 4. Audit Checks & Documented Failure Modes
 
 The archived audit reports in `data/audit_reports/` preserve both verified gains and every bug, confound, or negative boundary surfaced during development:
 
@@ -70,7 +130,7 @@ The archived audit reports in `data/audit_reports/` preserve both verified gains
 
 ---
 
-## 4. Experiment Suite Construction (Suites `01`–`09`)
+## 5. Experiment Suite Construction (Suites `01`–`09`)
 
 All source suites under `experiments/` build atop the core library `vbm/`:
 
@@ -92,27 +152,30 @@ All source suites under `experiments/` build atop the core library `vbm/`:
 
 ---
 
-## 5. Offline Verification & Reproducibility Checklist
+## 6. Offline Verification & Reproducibility Checklist
 
-Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild both the 30-page main paper PDF (`paper.pdf`) and the 8-page supplementary PDF (`supplementary.pdf`) completely offline:
+Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild both the 30-page main paper PDF (`paper.pdf`) and the 10-page supplementary PDF (`supplementary.pdf`) completely offline:
 
 ```bash
 # 1. Install package and test/figure dependencies (Python >= 3.11)
 pip install -e ".[dev]"   # ensures pytest, numpy, scipy, matplotlib, networkx, z3-solver
 
-# 2. Run the core offline test suite (SQLite store, DAG retraction, cache, T0-T3 verifiers)
+# 2. Run the one-command reviewer bundle check (imports, pytest, manifest, logs, UUIDs, PDFs)
+python3 scripts/verify_reviewer_bundle.py
+
+# 3. Run the core offline test suite directly (SQLite store, DAG retraction, cache, T0-T3 verifiers)
 python3 -m pytest -q tests/test_vbm.py
 
-# 3. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from ./data/run_logs/*.log.gz
+# 4. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from ./data/run_logs/*.log.gz
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 4. Rebuild TikZ Figure 1, the 30-page main paper PDF, and the 8-page supplementary PDF cleanly
+# 5. Rebuild TikZ Figure 1, the 30-page main paper PDF, and the 10-page supplementary PDF cleanly
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 
-# 5. Inspect tracked manifests, experiment DAG, run logs, & audit reports
+# 6. Inspect tracked manifests, experiment index, run logs, & audit reports
 head -n 20 data/runs_manifest.csv          # All 432 tracked compute runs
 head -n 40 data/experiments_tree.txt       # All 333 experiment configurations
 ls data/run_logs/*.log.gz | wc -l          # 288 compressed raw logs (69/69 cited + all 285 done)
@@ -121,20 +184,21 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 
 ---
 
-## 6. Repository Artifact Map
+## 7. Repository Artifact Map
 
 ```text
 .
 ├── README.md                          # Project overview, comparison tables, killer apps & quickstart
-├── SUPPLEMENTARY.md                   # Markdown supplementary guide: methodology, compute & reproduction
-├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
+├── REVIEWER_GUIDE.md                  # Reviewer verification map, checklists & disclosure index
+├── SUPPLEMENTARY.md                   # Markdown supplementary guide: swarm design, compute & reproduction
+├── supplementary.pdf / .tex           # Typeset 10-page PDF supplementary material (with TikZ Fig. S1)
 ├── LICENSE                            # MIT License
 ├── pyproject.toml                     # Python packaging configuration
 ├── paper.pdf / paper.tex              # 30-page VBM manuscript + Appendix A audit ledger (Tables 14-16)
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv TeX + vector PDF source archive
 ├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
 ├── experiments/01..09/                # All experiment suites across foundational & large-scale lanes
-├── scripts/                           # Local baseline runner & model smoke scripts
+├── scripts/                           # verify_reviewer_bundle.py, local baseline runner & smoke scripts
 ├── tests/                             # Offline unit & driver test suites
 ├── figs/                              # Active manuscript vector figures (fig1..fig7) & generation scripts
 ├── results/

@@ -8,7 +8,14 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage[hidelinks]{hyperref}
+
+\definecolor{vbmblue}{HTML}{0072B2}
+\definecolor{vbmgreen}{HTML}{009E73}
+\definecolor{vbmamber}{HTML}{E69F00}
+\definecolor{vbmred}{HTML}{D55E00}
 
 \hypersetup{
   pdftitle={Supplementary Material: Verified Block Models},
@@ -19,6 +26,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 
 \title{Supplementary Material:\\[2pt]
 Verified Block Models: Continual Learning from\\
@@ -45,7 +53,7 @@ Across the complete project lifecycle, the experiment archive recorded \textbf{3
 
 \subsection{Summary of Experimental Stages}
 
-Table~\ref{tab:s_campaigns} summarizes the five experimental stages, verified scientific milestones, compute backends, and audit records across the project.
+Table~\ref{tab:s_campaigns} summarizes the five experimental stages, verified scientific milestones, compute backends, and audit records across the project (orchestration design and telemetry are detailed in Section~\ref{sec:s_swarm}).
 
 \begin{table}[htbp]
 \centering
@@ -68,6 +76,127 @@ Stage & Scientific Scope \& Verified Milestones & Compute Backends & Completed R
 \end{tabular}}
 \caption{Overview of the five experimental stages supporting the VBM manuscript.}
 \label{tab:s_campaigns}
+\end{table}
+
+\clearpage
+\section{Multi-Agent Experimental Swarm Design}
+\label{sec:s_swarm}
+
+All empirical stages were orchestrated through a bounded multi-agent experimental swarm combining isolated execution lanes, heterogeneous model-family pairing, strict resource caps, and mandatory cross-family raw-log auditing. Rather than permitting any single agent to write code, execute experiments, and self-certify conclusions, execution and verification were structurally separated across distinct model families over an append-only coordination board and an immutable compressed log store.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >={Stealth[round, length=4pt, width=3pt]},
+  line width=0.6pt,
+  box/.style={
+    draw=black!55, fill=white, rounded corners=2pt,
+    inner sep=5pt, align=left, text width=5.6cm, minimum height=1.5cm
+  },
+  widebox/.style={
+    draw=vbmblue, fill=vbmblue!7, rounded corners=2pt, line width=0.8pt,
+    inner sep=5.5pt, align=center, text width=15.6cm
+  },
+  verifybox/.style={
+    draw=vbmgreen, fill=vbmgreen!8, rounded corners=2pt, line width=0.8pt,
+    inner sep=5.5pt, align=center, text width=15.6cm
+  },
+  storebox/.style={
+    box, draw=black!65, fill=black!3
+  },
+  flow/.style={->, draw=black!75},
+  feedback/.style={->, draw=vbmred, dashed, line width=0.75pt},
+  edgelbl/.style={font=\sffamily\scriptsize, text=black!75, fill=white, inner sep=1.5pt, align=center}
+]
+  % Top tier: Coordinator & Human Escalation Gate (x spans ~[-8.0, +8.0])
+  \node[widebox] (coord) at (0, 0) {%
+    \textbf{1. Coordinator \& Human Escalation Gate}\\
+    Decomposes work into isolated lanes pinned to base commits; enforces wall-clock ($2$--$12\,\text{h}$), slot ($4$--$8$), and cloud spend caps; issues hard launch freeze; resolves $80$ structured escalations%
+  };
+
+  % Middle Row 1: Worker Pool (left) & Coordination Board (right), leaving clear left rail [-8.0, -6.3] & center corridor [-0.3, +1.8]
+  \node[box, anchor=north west] (workers) at (-6.3, -1.75) {%
+    \textbf{2. Heterogeneous Worker Pool}\\[2pt]
+    $\bullet$ $6$--$14$ concurrent agents across $3$--$5$ model families (Claude, Gemini, GPT; plus Nemotron \& Ergo in Stage~2)\\
+    $\bullet$ Isolated per-lane git branches/worktrees (no shared mutable source edits)
+  };
+  \node[box, text width=5.8cm, anchor=north east] (board) at (8.0, -1.75) {%
+    \textbf{Shared Append-Only Board}\\[2pt]
+    $\bullet$ $6{,}506$ structured status, hypothesis, and review posts across $5$ campaign windows\\
+    $\bullet$ Requires run UUIDs, commit hashes, and file hashes on every empirical claim
+  };
+
+  % Middle Row 2: Scheduler (left) & Immutable Log Store (right)
+  \node[storebox, anchor=north west] (sched) at (-6.3, -4.85) {%
+    \textbf{3. Bounded Compute Scheduler}\\[2pt]
+    $\bullet$ $4$--$8$ max concurrent slots (CPU/MPS, HF Jobs, Modal L40S/A100/B200, Nebius $8\times\text{B200}$, DGX Spark)\\
+    $\bullet$ Allocates $119.68\,\text{h}$ total compute across $432$ runs ($24.0\,\text{h}$ aggregate campaign window)
+  };
+  \node[storebox, text width=5.8cm, anchor=north east] (logs) at (8.0, -4.85) {%
+    \textbf{Immutable Run \& Receipt Store}\\[2pt]
+    $\bullet$ $288$ raw logs in \texttt{data/run\_logs/*.log.gz} ($9.75\,\text{MiB}$, $69/69$ paper UUIDs + all $285$ \texttt{done} runs)\\
+    $\bullet$ Local H2H ledger (\texttt{lane4c-h2h-88-w6}) + Ed25519 / quorum JSON receipts
+  };
+
+  % Bottom tier: Verification & Freeze
+  \node[verifybox, anchor=north] (verify) at (0, -7.85) {%
+    \textbf{4. Cross-Family Independent Verification \& Ledger Freeze}\\
+    $418$ peer-review assignments: an auditor from a distinct model family verifies raw \texttt{.log.gz} outputs, pinned commits, and pre-registered invariants (never self-certified); preserves null/negative findings; freezes SHA-256 ledgers in \texttt{data/audit\_reports/}%
+  };
+
+  % Non-overlapping orthogonal/diagonal arrows with generous corridors
+  \draw[flow] (-4.7, 0 |- coord.south) -- node[edgelbl, right=1pt] {assign lanes} (-4.7, 0 |- workers.north);
+  \draw[feedback] (-1.7, 0 |- workers.north) -- node[edgelbl, right=1pt] {$80$ escalations} (-1.7, 0 |- coord.south);
+
+  \draw[<->, draw=black!75] (workers.east) -- node[edgelbl] {posts \&\\claims} (board.west);
+
+  \draw[flow] (workers.south) -- node[edgelbl, right=1pt] {launch pinned SHA} (sched.north);
+  \draw[flow] (sched.east) -- node[edgelbl] {stream\\raw logs} (logs.west);
+  \draw[flow] (sched.north east) -- node[edgelbl] {$835$\\run events} (board.south west);
+
+  \draw[flow] (4.9, 0 |- logs.south) -- node[edgelbl, right=2pt] {raw \texttt{.log.gz} + SHA} (4.9, 0 |- verify.north);
+  \draw[feedback] (-7.25, 0 |- verify.north) -- node[edgelbl] {freeze /\\halt} (-7.25, 0 |- coord.south);
+\end{tikzpicture}%
+}
+\caption{Multi-agent experimental swarm architecture linking workspace-isolated workers, a shared append-only coordination board, bounded compute schedulers, immutable compressed logs, and mandatory cross-family raw-log verification.}
+\label{fig:s_swarm}
+\end{figure}
+
+\subsection{Protocol Mechanisms}
+Five structural safeguards governed every benchmark stage in Figure~\ref{fig:s_swarm}:
+\begin{enumerate}
+\item \textbf{Workspace isolation across parallel lanes.} Each worker operates in an isolated git branch or worktree seeded from a pinned base commit, eliminating concurrent write hazards across multi-lane runs (up to $7$ parallel execution lanes in Stage~5).
+\item \textbf{Heterogeneous model-family pairing.} Each swarm mixes $3$--$5$ model families (Anthropic Claude, Google Gemini, and OpenAI GPT across all stages; open-weight Nemotron and Amazon-FMR Ergo additionally in Stage~2). Mandatory peer-review routing guarantees that an agent from a distinct model family audits every result before promotion.
+\item \textbf{Bounded compute envelopes and automatic lifecycle broadcasts.} Every stage sets explicit wall-clock limits ($2.0$--$12.0\,\text{h}$), maximum concurrent GPU/CPU slots ($4$--$8$), and cloud spend caps ($\$50$--$\$2{,}000$; $\$2{,}250$ aggregate cap). The scheduler automatically posts run launches, completions, and failures ($835$ run-lifecycle broadcasts) to the coordination board so state never relies on manual polling.
+\item \textbf{Fail-closed raw-log auditing ($418$ peer reviews).} Auditors verify numeric claims directly against archived \texttt{data/run\_logs/*.log.gz} outputs and exact commit SHAs. Leakage, truncation mismatches, or buffer aliasing discovered during review trigger immediate lane halts (Section~\ref{sec:s_audits}).
+\item \textbf{Structured escalation and SHA-256 ledger freeze ($80$ escalations).} Unambiguous experimental forks, quota reallocations, and external provider faults escalate via structured prompts, and each stage terminates with a hard launch freeze and SHA-256 checksummed synthesis reports (\texttt{data/audit\_reports/}).
+\end{enumerate}
+
+\subsection{Quantitative Swarm Telemetry}
+
+Table~\ref{tab:s_swarm_telemetry} reports exact orchestration telemetry recorded per stage in the project run database.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}L{3.5cm}rrrrrL{2.8cm}rrrr@{}}
+\toprule
+Stage & Window & Agents & Families & Slots & Spend Cap & Model Family Mix & Posts & Reviews & Run Events & Escalations \\
+\midrule
+1. Core Mechanics & $2.0\,\text{h}$ & $6$ & $3$ & $4$ & Local & Claude, Gemini, GPT & $435$ & $62$ & $124$ & $6$ \\
+2. Real-Scale 3B/7B & $3.0\,\text{h}$ & $14$ & $5$ & $4$ & $\$50$ & Claude, Gemini, GPT, Nemotron, Ergo & $825$ & $36$ & $74$ & $6$ \\
+3. 1M Hybrid ($<5\,\text{ms}$) & $3.0\,\text{h}$ & $9$ & $3$ & $4$ & $\$100$ & Claude, Gemini, GPT & $643$ & $46$ & $96$ & $10$ \\
+4. Closed-Loop \& 24-Stg & $4.0\,\text{h}$ & $10$ & $3$ & $6$ & $\$100$ & Claude, Gemini, GPT & $1{,}350$ & $62$ & $124$ & $16$ \\
+5. Large-Scale (7 Lanes) & $12.0\,\text{h}$ & $10$ & $3$ & $8$ & $\$2{,}000$ & Claude, Gemini, GPT & $3{,}253$ & $212$ & $417$ & $42$ \\
+\midrule
+\textbf{Total / Range} & \textbf{$24.0\,\text{h}$} & \textbf{$6$--$14$} & \textbf{$3$--$5$} & \textbf{$4$--$8$} & \textbf{$\$2{,}250$} & \textbf{Heterogeneous} & \textbf{$6{,}506$} & \textbf{$418$} & \textbf{$835$} & \textbf{$80$} \\
+\bottomrule
+\end{tabular}}
+\caption{Swarm configuration and coordination telemetry across all five stages. Across the $24.0\,\text{h}$ aggregate campaign windows, bounded parallel scheduling executed $119.68\,\text{h}$ of compute across $432$ runs ($285$ completed; Table~\ref{tab:s_compute}).}
+\label{tab:s_swarm_telemetry}
 \end{table}
 
 \clearpage
@@ -196,19 +325,22 @@ Anyone cloning the standalone repository can verify the core system, regenerate 
 # 1. Install package and test/figure dependencies (Python >= 3.11)
 pip install -e ".[dev]"   # ensures pytest, numpy, scipy, matplotlib, networkx, z3-solver
 
-# 2. Run the core offline test suite (SQLite store, DAG retraction, cache, T0-T3 verifiers)
+# 2. Run the one-command reviewer bundle check (imports, pytest, manifest, logs, UUIDs, PDFs)
+python3 scripts/verify_reviewer_bundle.py
+
+# 3. Run the core offline test suite directly (SQLite store, DAG retraction, cache, T0-T3)
 python3 -m pytest -q tests/test_vbm.py
 
-# 3. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from ./data/run_logs/*.log.gz
+# 4. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from ./data/run_logs/*.log.gz
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 4. Rebuild TikZ Figure 1, the 30-page main paper PDF, and this supplementary PDF
+# 5. Rebuild TikZ Figure 1, the 30-page main paper PDF, and this supplementary PDF
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 
-# 5. Inspect tracked manifests, experiment DAG, run logs, & audit reports
+# 6. Inspect tracked manifests, experiment index, run logs, & audit reports
 head -n 20 data/runs_manifest.csv          # All 432 tracked compute runs
 head -n 40 data/experiments_tree.txt       # All 333 experiment configurations
 ls data/run_logs/*.log.gz | wc -l          # 288 compressed raw logs (69/69 cited + all 285 done)
@@ -220,6 +352,7 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 \begin{Verbatim}[fontsize=\scriptsize]
 .
 |-- README.md                       # Overview, comparison tables, killer apps & quickstart
+|-- REVIEWER_GUIDE.md               # Reviewer verification map, checklists & disclosure index
 |-- SUPPLEMENTARY.md                # Markdown mirror of this supplementary guide
 |-- supplementary.pdf / .tex        # Typeset PDF supplementary guide (this document)
 |-- LICENSE                         # MIT License
@@ -228,7 +361,7 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 |-- arxiv_vbm_submission.tar.gz     # Standalone verified arXiv LaTeX + vector PDF archive
 |-- vbm/                            # Core VBM library (store, DAG, T0-T4, KL, slow-loop)
 |-- experiments/01..09/             # Experiment suites across foundational & large-scale runs
-|-- scripts/                        # Local baseline runner & model smoke scripts
+|-- scripts/                        # Baseline runner & verify_reviewer_bundle.py
 |-- tests/                          # Offline unit & driver test suites
 |-- figs/                           # Vector manuscript figures (fig1..fig7) & scripts
 |-- results/

@@ -5,6 +5,8 @@ Center for Bits and Atoms, Massachusetts Institute of Technology
 
 This repository contains the manuscript, publication figures, core implementation, and organized snapshots of all experiments for **Verified Block Models: Continual Learning from Verifiable Computational Experience** ([`paper.pdf`](paper.pdf)).
 
+> **For Reviewers:** Start with [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) and run `python3 scripts/verify_reviewer_bundle.py` to verify all offline unit tests, `432` run manifests, `288` archived `.log.gz` raw logs (`69/69` paper-cited UUIDs), and compiled PDFs in under 3 seconds. See [`supplementary.pdf`](supplementary.pdf) ([`SUPPLEMENTARY.md`](SUPPLEMENTARY.md)) for the multi-agent experimental swarm design (Section S2), compute ledger (Section S3), and audit disclosures (Section S4).
+
 ---
 
 ## Overview
@@ -69,13 +71,14 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 ```text
 .
 ├── LICENSE                            # MIT License
+├── REVIEWER_GUIDE.md                  # Reviewer verification map, checklists & disclosure index
 ├── paper.pdf / paper.tex              # Publishable 30-page VBM manuscript + Appendix A audit ledger
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle
-├── SUPPLEMENTARY.md                   # Complete methodology, compute & reproduction guide
-├── supplementary.pdf / .tex           # Typeset 8-page PDF supplementary material
+├── SUPPLEMENTARY.md                   # Complete swarm design, methodology, compute & reproduction guide
+├── supplementary.pdf / .tex           # Typeset 10-page PDF supplementary material (with TikZ Fig. S1)
 ├── figs/                              # Vector figures (fig1..fig7 PDF/SVG) + make_vbm_figures.py + make_phase4_vbm_v2_figures.py
 ├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
-├── scripts/                           # Local baseline runner & model smoke scripts
+├── scripts/                           # verify_reviewer_bundle.py, local baseline runner & smoke scripts
 ├── tests/                             # Offline unit & driver test suites
 ├── results/
 │   ├── RESULTS_INDEX.md               # Complete claim-to-run-UUID and caveat table (all 69 cited runs)
@@ -108,20 +111,23 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 ## Quick Reproduction
 
 ```bash
-# 1. Run core unit tests (memory store, DAG retraction, cache, T0-T3 verifiers)
+# 1. Verify complete offline reviewer bundle (imports, pytest, 432 manifests, 288 logs, 69/69 UUIDs, PDFs)
+python3 scripts/verify_reviewer_bundle.py
+
+# 2. Run core unit tests directly (memory store, DAG retraction, cache, T0-T3 verifiers)
 pytest -q tests/test_vbm.py
 
-# 2. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from archived raw logs
+# 3. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from archived raw logs
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 3. Run the local 5-experiment baseline benchmark suite
+# 4. Run the local 5-experiment baseline benchmark suite
 python3 scripts/run_baseline.py
 
-# 4. Rebuild publication paper PDF, supplementary PDF, and TikZ diagram (3 passes)
+# 5. Rebuild publication paper PDF, supplementary PDF, and TikZ diagram (3 passes)
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
 ```
 
-See [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex)) or [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 experimental stages**, **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, audit checks, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.
+See [`REVIEWER_GUIDE.md`](REVIEWER_GUIDE.md) for a paper-claim-to-evidence index, and see [`supplementary.pdf`](supplementary.pdf) ([`supplementary.tex`](supplementary.tex)) or [`SUPPLEMENTARY.md`](SUPPLEMENTARY.md) for the complete breakdown of the **5 experimental stages**, **multi-agent swarm design** (`6,506` posts, `418` cross-family reviews, `835` run events), **119.68 hours of compute across 432 runs (285 completed; 69 paper-cited UUIDs + `lane4c-h2h-88-w6`)**, audit checks, and per-suite reproduction instructions, and see [`results/RESULTS_INDEX.md`](results/RESULTS_INDEX.md) and [`results/verified_metrics.json`](results/verified_metrics.json) for machine-readable claim provenance.
