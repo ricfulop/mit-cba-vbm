@@ -1,6 +1,6 @@
 # Verified Results Index
 
-This index maps every empirical result and figure in [`paper.pdf`](../paper.pdf) (`Ric Fulop` & `Neil Gershenfeld`, Center for Bits and Atoms, MIT) across all `69` cited run UUIDs and the `claude-opus-5-5` fast-loop ledger (`lane4c-h2h-88-w6`) to its experiment directory, pinned commit(s), full run UUIDs, and documented audit caveats (see [`verified_metrics.json`](verified_metrics.json) and Appendix A Tables 14–16 in `paper.pdf`).
+This index maps every empirical result and figure in [`paper.pdf`](../paper.pdf) (`Ric Fulop` & `Neil Gershenfeld`, Center for Bits and Atoms, MIT) across all `69` cited run UUIDs and the `claude-opus-5-5` fast-loop ledger (`lane4c-h2h-88-w6`) to its experiment directory, pinned commit(s), full run UUIDs, and documented audit caveats (see [`verified_metrics.json`](verified_metrics.json) and Appendix A Tables 15–17 in `paper.pdf`).
 
 | Paper Location | Experiment Pillar | Key Measured Result (with 95% CI / Comparison) | Folder | Pinned Commit(s) | Full Run UUID(s) / Ledger | Audit Note |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

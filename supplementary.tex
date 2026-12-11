@@ -33,7 +33,7 @@ Verified Block Models: Continual Learning from\\
 Verifiable Computational Experience}
 \author{Ric Fulop \qquad Neil Gershenfeld\\[2pt]
 Center for Bits and Atoms, Massachusetts Institute of Technology}
-\date{December 8, 2026}
+\date{December 11, 2026}
 
 \begin{document}
 \maketitle
@@ -319,7 +319,7 @@ Suite / Module & Primary Experiment(s) & Core Entrypoint(s) & Models / Verifiers
 \clearpage
 \section{Offline Verification and Reproducibility Checklist}
 
-Anyone cloning the standalone repository can verify the core system, regenerate all six data figures (\texttt{fig2}--\texttt{fig7}) directly from \texttt{./data/run\_logs/*.log.gz}, and rebuild both \texttt{paper.pdf} ($30$ pages) and \texttt{supplementary.pdf} completely offline:
+Anyone cloning the standalone repository can verify the core system, regenerate all six data figures (\texttt{fig2}--\texttt{fig7}) directly from \texttt{./data/run\_logs/*.log.gz}, and rebuild both \texttt{paper.pdf} ($31$ pages) and \texttt{supplementary.pdf} completely offline:
 
 \begin{Verbatim}[fontsize=\scriptsize]
 # 1. Install package and test/figure dependencies (Python >= 3.11)
@@ -335,7 +335,7 @@ python3 -m pytest -q tests/test_vbm.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 5. Rebuild TikZ Figure 1, the 30-page main paper PDF, and this supplementary PDF
+# 5. Rebuild TikZ Figure 1, the 31-page main paper PDF, and this supplementary PDF
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
@@ -357,7 +357,7 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 |-- supplementary.pdf / .tex        # Typeset PDF supplementary guide (this document)
 |-- LICENSE                         # MIT License
 |-- pyproject.toml                  # Python packaging configuration
-|-- paper.pdf / paper.tex           # 30-page VBM manuscript + Appendix A (Tables 14-16)
+|-- paper.pdf / paper.tex           # 31-page VBM manuscript + Appendix A (Tables 15-17)
 |-- arxiv_vbm_submission.tar.gz     # Standalone verified arXiv LaTeX + vector PDF archive
 |-- vbm/                            # Core VBM library (store, DAG, T0-T4, KL, slow-loop)
 |-- experiments/01..09/             # Experiment suites across foundational & large-scale runs

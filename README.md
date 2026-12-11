@@ -52,17 +52,19 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 | **Live Quorums & Frontier H2H** | Live 3-family quorum `0/315` narrowing admits (`28/100` unan. benign cliff; fail-closed HTTP 400 verified); `claude-opus-5-5` `vbm_reuse` cuts matched per-prompt spend `-32.5%` vs. `plain_agent` (`80.0%` vs. `83.8%` solve rate) | [`experiments/06_safety_and_self_healing/`](experiments/06_safety_and_self_healing/) · [`experiments/05_live_api_and_lean_builds/frontier_h2h/`](experiments/05_live_api_and_lean_builds/frontier_h2h/) |
 | **Unit Economics (1–1,000 Domains)** | **`6.4`** evolving domains break-even (`$172.2K` vs. `$430.0K` at 100 domains; **`$1.56M` vs. `$4.30M`** at `1,000` domains; `5.5–9.4` domains across cached/routed sensitivity grid) | [`experiments/01_core_stream_and_economics/`](experiments/01_core_stream_and_economics/README.md) |
 
+> **Companion GigaLean Deployment ([`mit-cba-gigalean`](https://github.com/ricfulop/mit-cba-gigalean)):** Across `5,580` kernel-verified Lean 4.36.0 proving runs over three frontier models (summarized in §7.1, Table 14 of `paper.pdf`), persistent VBM blocks lift non-Mathlib proving from **`50.9%` to `78.3%`** (`+27.3 pp`), climb to **`60.0%`** vs. `14.7%` unaided on 8-wave accumulation (`-81.8%` marginal cost; **`0.99`-task** all-in break-even), and achieve **`64.7%`** off-diagonal cross-model proof transfer without retraining (`100%` causal donor reliance).
+
 ---
 
-## Flagship Applications (GigaLean Ecosystem)
+## Flagship Applications (GigaLean Ecosystem — Dec 11, 2026: `2.87M` Files, `84.73M` Decls, `1,484` Repos)
 
 | Application | Bottleneck Solved | VBM + GigaLean Mechanism |
 | :--- | :--- | :--- |
-| **Continual Inference on Full Growing Corpus (Flagship)** | Static weights freeze at pretraining cutoff or pay `O(K^2)` retraining as knowledge grows | Sub-5 ms external lookup (`3.44 ms` p95) + decoupled general KL / routed `r=16` experts (`14.7 ms` swaps, `0.0` bleed) over `452+` daily-mutating repos (`62.5 GiB`) |
-| **Default "Premise Compiler" for Autonomous Provers** | Provers re-derive missing lemmas from scratch (e.g., `$170K` RH effort) and suffer context rot on `62.5 GiB` | `https://api.gigalean.org/mcp/v1` (`gigalean_type_search`, `gigalean_read_decls`) with T0 `sorry_free` / `axiom_free` receipts inside RLM code loops |
-| **"Hugging Face / npm" for Verified Engineering Verticals** | Bespoke `$200K+` formal audits and prose hallucination across non-math industrial software | Searchable T0–T2 registry across **ZK/Crypto** (`ArkLib`, `Clean`, `EthLib`, `VCVio`; `12K+` files), **GPU/Compilers** (`TensorLean`, `TorchLean`, `lean-mlir`; `78K+` files), **RTL/Quantum** (`Sparkle`, `VerilLean`, `QECLean`, `Lean-QuantumInfo`), and **Formal Law** (`lexifina/lean-us-law`; `73K+` files) |
-| **"Dependabot for Mathematical Truth"** | Silent upstream refactors, `sorry`/axiom injections, and clone mirrors break cross-repo soundness | `gigalean_vbm_audit`, trust tiers (`verified_core` / `curated` / `community`), SHA provenance receipts, and automated min-cut PR repair cascades |
-| **Real-Time "Formal Science Radar"** | Research labs, DARPA/NSF/FROs, and investors lack live visibility into formalization velocity | `/#stats` (`api/growth_timeline.json`) tracking live subfield velocity, first-to-formalize breakthroughs, and bottleneck lemmas |
+| **Continual Inference on Full Growing Corpus (Flagship)** | Static weights freeze at pretraining cutoff or pay `O(K^2)` retraining as knowledge grows (`98.6%` non-core) | Sub-5 ms external lookup (`3.44 ms` p95) + decoupled general KL / routed `r=16` experts (`14.7 ms` swaps, `0.0` bleed) over `1,480` daily-mutating Lean 4 repos (`134.2 GiB`) |
+| **Default "Premise Compiler" for Autonomous Provers** | Provers re-derive missing lemmas from scratch (e.g., `$170K` RH effort) and suffer context rot on `134.2 GiB` | `https://api.gigalean.org/mcp/v1` (`gigalean_type_search`, `gigalean_read_decls`, `4.99×` token cut) with T0 `sorry_free` / `axiom_free` receipts inside RLM code loops |
+| **"Hugging Face / npm" for Verified Engineering Verticals** | Bespoke `$200K+` formal audits and prose hallucination across non-math industrial software | Searchable T0–T2 registry across **ZK/Crypto** (`ArkLib`, `Clean`, `EthLib`, `VCVio`; `18.4K` files), **GPU/Compilers & CS** (`TensorLean`, `TorchLean`, `lean-mlir`; `86.1K` ML/GPU + `246.8K` CS/verif), **RTL/Physics/Quantum** (`Sparkle`, `VerilLean`, `QECLean`, `Lean-QuantumInfo`; `56.5K` physics + `5.4K` quantum), and **Formal Law** (`lexifina/lean-us-law`; `102.8K` files) |
+| **"Dependabot for Mathematical Truth"** | Silent upstream refactors, `sorry`/axiom injections, and clone mirrors break cross-repo soundness | `VBMVerifiedStore` / `gigalean_vbm_audit` (`100%` recall / `0%` false retractions at `N=10,000`; `3.52 ms` live Lean 4.36.0 retract), trust tiers (`verified_core` / `curated` / `community`), SHA provenance receipts, and automated min-cut PR repair cascades |
+| **Real-Time "Formal Science Radar"** | Research labs, DARPA/NSF/FROs, and investors lack live visibility into formalization velocity | `/#stats` (`api/growth_timeline.json`), `830` researcher/lab profiles, and `383` Missing Lemma Leaderboard targets tracking subfield velocity and bottleneck lemmas |
 
 ---
 
@@ -72,7 +74,7 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 .
 ├── LICENSE                            # MIT License
 ├── REVIEWER_GUIDE.md                  # Reviewer verification map, checklists & disclosure index
-├── paper.pdf / paper.tex              # Publishable 30-page VBM manuscript + Appendix A audit ledger
+├── paper.pdf / paper.tex              # Publishable 31-page VBM manuscript + Appendix A audit ledger (Tables 15-17)
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle
 ├── SUPPLEMENTARY.md                   # Complete swarm design, methodology, compute & reproduction guide
 ├── supplementary.pdf / .tex           # Typeset 10-page PDF supplementary material (with TikZ Fig. S1)

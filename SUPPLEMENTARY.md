@@ -154,7 +154,7 @@ All source suites under `experiments/` build atop the core library `vbm/`:
 
 ## 6. Offline Verification & Reproducibility Checklist
 
-Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild both the 30-page main paper PDF (`paper.pdf`) and the 10-page supplementary PDF (`supplementary.pdf`) completely offline:
+Anyone cloning this repository can verify the core system, regenerate all six data figures (`fig2`–`fig7`) directly from `./data/run_logs/*.log.gz`, and rebuild both the 31-page main paper PDF (`paper.pdf`) and the 10-page supplementary PDF (`supplementary.pdf`) completely offline:
 
 ```bash
 # 1. Install package and test/figure dependencies (Python >= 3.11)
@@ -170,7 +170,7 @@ python3 -m pytest -q tests/test_vbm.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
 
-# 5. Rebuild TikZ Figure 1, the 30-page main paper PDF, and the 10-page supplementary PDF cleanly
+# 5. Rebuild TikZ Figure 1, the 31-page main paper PDF, and the 10-page supplementary PDF cleanly
 (cd figs && pdflatex -interaction=nonstopmode -halt-on-error fig1_vbm_overview.tex)
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex > /dev/null; done
 for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error supplementary.tex > /dev/null; done
@@ -194,7 +194,7 @@ ls -lh data/audit_reports/ data/frontier_h2h/ data/quorum_and_receipts/
 ├── supplementary.pdf / .tex           # Typeset 10-page PDF supplementary material (with TikZ Fig. S1)
 ├── LICENSE                            # MIT License
 ├── pyproject.toml                     # Python packaging configuration
-├── paper.pdf / paper.tex              # 30-page VBM manuscript + Appendix A audit ledger (Tables 14-16)
+├── paper.pdf / paper.tex              # 31-page VBM manuscript + Appendix A audit ledger (Tables 15-17)
 ├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv TeX + vector PDF source archive
 ├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
 ├── experiments/01..09/                # All experiment suites across foundational & large-scale lanes
