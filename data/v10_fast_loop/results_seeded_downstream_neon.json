@@ -1,0 +1,1212 @@
+{
+  "model": "models/gemini-4-neon",
+  "arms": [
+    {
+      "arm": "v8-raw",
+      "engine": "vbm_v8",
+      "solved": 8,
+      "total": 15,
+      "pass_rate_pct": 53.3,
+      "first_try_solved": 3,
+      "vbm_memory_reused": 7,
+      "no_match_retained": 0,
+      "no_match_dropped": 0,
+      "no_match_used_in_proof": 0,
+      "median_lean_ms": 32.3,
+      "mean_preview_auth_ms": 0.0,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 1,
+          "raw": "GigaBench.myRev_eq_reverse",
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 13680.3,
+          "lean_ms": 36.8,
+          "shown_blocks": [
+            "Stored.revAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.revAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 2,
+          "raw": "GigaBench.myRev_append",
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 4674.9,
+          "lean_ms": 21.3,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 3,
+          "raw": "GigaBench.myRev_involutive",
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 13400.4,
+          "lean_ms": 32.3,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse",
+            "Stored.myRev_append"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 1,
+          "raw": "GigaBench.bmirror_involutive",
+          "ident": "Stored.bmirror_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 20617.5,
+          "lean_ms": 15.9,
+          "shown_blocks": [
+            "Stored.bsize_bmirror"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 2,
+          "raw": "GigaBench.length_bflat_eq_bsize",
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 17129.7,
+          "lean_ms": 34.7,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 3,
+          "raw": "GigaBench.bflat_bmirror",
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 35803.0,
+          "lean_ms": 4.0,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive",
+            "Stored.length_bflat_eq_bsize"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 1,
+          "raw": "GigaBench.fastPow_eq_pow",
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 24366.6,
+          "lean_ms": 33.3,
+          "shown_blocks": [
+            "Stored.powAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.powAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 2,
+          "raw": "GigaBench.fastPow_add",
+          "ident": "Stored.fastPow_add",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 15019.8,
+          "lean_ms": 25.4,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow"
+          ],
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 3,
+          "raw": "GigaBench.fastPow_mul",
+          "ident": "Stored.fastPow_mul",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 4856.1,
+          "lean_ms": 29.7,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow",
+            "Stored.fastPow_add"
+          ],
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 1,
+          "raw": "GigaBench.affEval_comp",
+          "ident": "Stored.affEval_comp",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 23232.5,
+          "lean_ms": 14.1,
+          "shown_blocks": [
+            "Stored.affEval_id"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 2,
+          "raw": "GigaBench.affComp_assoc",
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 6216.8,
+          "lean_ms": 22.2,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp"
+          ],
+          "deps_used": [
+            "Stored.affEval_comp"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 3,
+          "raw": "GigaBench.affEval_iter_add",
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 26034.8,
+          "lean_ms": 3.9,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp",
+            "Stored.affComp_assoc"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 1,
+          "raw": "GigaBench.sumAcc_append",
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 25292.7,
+          "lean_ms": 12.7,
+          "shown_blocks": [
+            "Stored.sumAcc_add"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 2,
+          "raw": "GigaBench.mySum_append",
+          "ident": "Stored.mySum_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 26169.7,
+          "lean_ms": 10.8,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 3,
+          "raw": "GigaBench.mySum_scale",
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 43539.6,
+          "lean_ms": 5.3,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append",
+            "Stored.mySum_append"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        }
+      ]
+    },
+    {
+      "arm": "v8-statements",
+      "engine": "vbm_v8",
+      "solved": 12,
+      "total": 15,
+      "pass_rate_pct": 80.0,
+      "first_try_solved": 4,
+      "vbm_memory_reused": 9,
+      "no_match_retained": 0,
+      "no_match_dropped": 0,
+      "no_match_used_in_proof": 0,
+      "median_lean_ms": 34.7,
+      "mean_preview_auth_ms": 0.0,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 1,
+          "raw": "GigaBench.myRev_eq_reverse",
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 11343.2,
+          "lean_ms": 37.7,
+          "shown_blocks": [
+            "Stored.revAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.revAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 2,
+          "raw": "GigaBench.myRev_append",
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 4343.7,
+          "lean_ms": 20.9,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 3,
+          "raw": "GigaBench.myRev_involutive",
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 12893.8,
+          "lean_ms": 28.2,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse",
+            "Stored.myRev_append"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 1,
+          "raw": "GigaBench.bmirror_involutive",
+          "ident": "Stored.bmirror_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 19939.7,
+          "lean_ms": 20.8,
+          "shown_blocks": [
+            "Stored.bsize_bmirror"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 2,
+          "raw": "GigaBench.length_bflat_eq_bsize",
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 17153.4,
+          "lean_ms": 32.2,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 3,
+          "raw": "GigaBench.bflat_bmirror",
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 29737.8,
+          "lean_ms": 4.4,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive",
+            "Stored.length_bflat_eq_bsize"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 1,
+          "raw": "GigaBench.fastPow_eq_pow",
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 11651.2,
+          "lean_ms": 32.9,
+          "shown_blocks": [
+            "Stored.powAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.powAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 2,
+          "raw": "GigaBench.fastPow_add",
+          "ident": "Stored.fastPow_add",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 9409.9,
+          "lean_ms": 44.4,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow"
+          ],
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 3,
+          "raw": "GigaBench.fastPow_mul",
+          "ident": "Stored.fastPow_mul",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 18345.1,
+          "lean_ms": 24.8,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow",
+            "Stored.fastPow_add"
+          ],
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 1,
+          "raw": "GigaBench.affEval_comp",
+          "ident": "Stored.affEval_comp",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 9251.5,
+          "lean_ms": 34.1,
+          "shown_blocks": [
+            "Stored.affEval_id"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 2,
+          "raw": "GigaBench.affComp_assoc",
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 12630.4,
+          "lean_ms": 49.0,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp"
+          ],
+          "deps_used": [
+            "Stored.affEval_comp"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 3,
+          "raw": "GigaBench.affEval_iter_add",
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 30074.2,
+          "lean_ms": 4.3,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp",
+            "Stored.affComp_assoc"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 1,
+          "raw": "GigaBench.sumAcc_append",
+          "ident": "Stored.sumAcc_append",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 7885.7,
+          "lean_ms": 34.7,
+          "shown_blocks": [
+            "Stored.sumAcc_add"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 2,
+          "raw": "GigaBench.mySum_append",
+          "ident": "Stored.mySum_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 22875.9,
+          "lean_ms": 113.5,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append"
+          ],
+          "deps_used": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 3,
+          "raw": "GigaBench.mySum_scale",
+          "ident": "Stored.mySum_scale",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "llm_ms": 15693.5,
+          "lean_ms": 40.6,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append",
+            "Stored.mySum_append"
+          ],
+          "deps_used": [
+            "Stored.sumAcc_add"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": false
+        }
+      ]
+    },
+    {
+      "arm": "v9-preview",
+      "engine": "vbm_v9",
+      "solved": 8,
+      "total": 15,
+      "pass_rate_pct": 53.3,
+      "first_try_solved": 0,
+      "vbm_memory_reused": 7,
+      "no_match_retained": 30,
+      "no_match_dropped": 0,
+      "no_match_used_in_proof": 7,
+      "median_lean_ms": 32.5,
+      "mean_preview_auth_ms": 11.39,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 1,
+          "raw": "GigaBench.myRev_eq_reverse",
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 14293.2,
+          "lean_ms": 26.5,
+          "shown_blocks": [
+            "Stored.revAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.revAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 2,
+          "raw": "GigaBench.myRev_append",
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 14861.9,
+          "lean_ms": 32.5,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 3,
+          "raw": "GigaBench.myRev_involutive",
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 16015.5,
+          "lean_ms": 39.2,
+          "shown_blocks": [
+            "Stored.revAcc_spec",
+            "Stored.myRev_eq_reverse",
+            "Stored.myRev_append"
+          ],
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 1,
+          "raw": "GigaBench.bmirror_involutive",
+          "ident": "Stored.bmirror_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 20338.3,
+          "lean_ms": 5.5,
+          "shown_blocks": [
+            "Stored.bsize_bmirror"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 2,
+          "raw": "GigaBench.length_bflat_eq_bsize",
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 16913.4,
+          "lean_ms": 34.0,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 3,
+          "raw": "GigaBench.bflat_bmirror",
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 30057.6,
+          "lean_ms": 14.2,
+          "shown_blocks": [
+            "Stored.bsize_bmirror",
+            "Stored.bmirror_involutive",
+            "Stored.length_bflat_eq_bsize"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 1,
+          "raw": "GigaBench.fastPow_eq_pow",
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 13365.5,
+          "lean_ms": 25.7,
+          "shown_blocks": [
+            "Stored.powAcc_spec"
+          ],
+          "deps_used": [
+            "Stored.powAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 2,
+          "raw": "GigaBench.fastPow_add",
+          "ident": "Stored.fastPow_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 12958.9,
+          "lean_ms": 9.9,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 3,
+          "raw": "GigaBench.fastPow_mul",
+          "ident": "Stored.fastPow_mul",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 15791.5,
+          "lean_ms": 36.5,
+          "shown_blocks": [
+            "Stored.powAcc_spec",
+            "Stored.fastPow_eq_pow",
+            "Stored.fastPow_add"
+          ],
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 1,
+          "raw": "GigaBench.affEval_comp",
+          "ident": "Stored.affEval_comp",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 23466.2,
+          "lean_ms": 12.2,
+          "shown_blocks": [
+            "Stored.affEval_id"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 2,
+          "raw": "GigaBench.affComp_assoc",
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 12363.4,
+          "lean_ms": 22.8,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp"
+          ],
+          "deps_used": [
+            "Stored.affEval_comp"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 3,
+          "raw": "GigaBench.affEval_iter_add",
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 26385.3,
+          "lean_ms": 10.7,
+          "shown_blocks": [
+            "Stored.affEval_id",
+            "Stored.affEval_comp",
+            "Stored.affComp_assoc"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 1,
+          "raw": "GigaBench.sumAcc_append",
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 22115.8,
+          "lean_ms": 7.3,
+          "shown_blocks": [
+            "Stored.sumAcc_add"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 2,
+          "raw": "GigaBench.mySum_append",
+          "ident": "Stored.mySum_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 19420.6,
+          "lean_ms": 29.6,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append"
+          ],
+          "deps_used": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append"
+          ],
+          "used_vbm_memory": true,
+          "used_no_match_block": true
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 3,
+          "raw": "GigaBench.mySum_scale",
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 49092.6,
+          "lean_ms": 10.8,
+          "shown_blocks": [
+            "Stored.sumAcc_add",
+            "Stored.sumAcc_append",
+            "Stored.mySum_append"
+          ],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        }
+      ]
+    },
+    {
+      "arm": "v9-details-drop",
+      "engine": "vbm_v9",
+      "solved": 1,
+      "total": 15,
+      "pass_rate_pct": 6.7,
+      "first_try_solved": 0,
+      "vbm_memory_reused": 0,
+      "no_match_retained": 0,
+      "no_match_dropped": 30,
+      "no_match_used_in_proof": 0,
+      "median_lean_ms": 19.2,
+      "mean_preview_auth_ms": 13.05,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 1,
+          "raw": "GigaBench.myRev_eq_reverse",
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 28820.4,
+          "lean_ms": 3.2,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 2,
+          "raw": "GigaBench.myRev_append",
+          "ident": "Stored.myRev_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 35013.3,
+          "lean_ms": 2.0,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_rev",
+          "family_label": "List Reverse",
+          "slot": 3,
+          "raw": "GigaBench.myRev_involutive",
+          "ident": "Stored.myRev_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 31032.3,
+          "lean_ms": 2.6,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 1,
+          "raw": "GigaBench.bmirror_involutive",
+          "ident": "Stored.bmirror_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 19025.6,
+          "lean_ms": 8.9,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 2,
+          "raw": "GigaBench.length_bflat_eq_bsize",
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 26060.8,
+          "lean_ms": 3.4,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "btree",
+          "family_label": "Binary Trees",
+          "slot": 3,
+          "raw": "GigaBench.bflat_bmirror",
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 29956.1,
+          "lean_ms": 2.2,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 1,
+          "raw": "GigaBench.fastPow_eq_pow",
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 33865.9,
+          "lean_ms": 2.5,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 2,
+          "raw": "GigaBench.fastPow_add",
+          "ident": "Stored.fastPow_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 27366.3,
+          "lean_ms": 2.3,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "fast_pow",
+          "family_label": "Fast Pow",
+          "slot": 3,
+          "raw": "GigaBench.fastPow_mul",
+          "ident": "Stored.fastPow_mul",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 36288.7,
+          "lean_ms": 3.5,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 1,
+          "raw": "GigaBench.affEval_comp",
+          "ident": "Stored.affEval_comp",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "llm_ms": 14941.0,
+          "lean_ms": 19.2,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 2,
+          "raw": "GigaBench.affComp_assoc",
+          "ident": "Stored.affComp_assoc",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 26382.6,
+          "lean_ms": 3.9,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "affine",
+          "family_label": "Affine Maps",
+          "slot": 3,
+          "raw": "GigaBench.affEval_iter_add",
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 39310.5,
+          "lean_ms": 2.5,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 1,
+          "raw": "GigaBench.sumAcc_append",
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 23560.6,
+          "lean_ms": 2.5,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 2,
+          "raw": "GigaBench.mySum_append",
+          "ident": "Stored.mySum_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 42588.8,
+          "lean_ms": 3.0,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        },
+        {
+          "family_id": "list_sum",
+          "family_label": "List Sum/Scale",
+          "slot": 3,
+          "raw": "GigaBench.mySum_scale",
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "llm_ms": 34879.3,
+          "lean_ms": 4.2,
+          "shown_blocks": [],
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "used_no_match_block": false
+        }
+      ]
+    }
+  ]
+}

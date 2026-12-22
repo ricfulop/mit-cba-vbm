@@ -50,18 +50,19 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 | **27.8B & 35B-A3B Scaling** | On `27.8B` 48-stage (vs. coupled ablation): `decoupled_kl` lifts `G_ret` `0.826 -> 1.006` (S30 rollback `<=8.2e-7`), and prompt-routed `r=16` experts hit `100.0%` direct, `G_ret=1.000` (`0/600` lost), `20/20` self-inlined comps, `0.0` bleed. On `35B-A3B` 100-stage: `100.0%` flat retention (slope `0.0`), `97.1%` live (`293` skills), `12/12` long-gap, `14.7 ms` swaps, `0/662` frozen MoE | [`experiments/07_phase4_lane1a_dense_tournament/`](experiments/07_phase4_lane1a_dense_tournament/) · [`experiments/08_phase4_lane2_stress100/`](experiments/08_phase4_lane2_stress100/) · [`experiments/09_phase4_lane2a_qwen4_48stage/`](experiments/09_phase4_lane2a_qwen4_48stage/) |
 | **1.1T Ergo Hardware & Subsystems** | `1,275`-tensor audit isolates `256` BF16 layers (`127×` smaller state, `0/6` frozen mutated); live `TP8+EP8+DSpark` boot in `135.03 s`; `1.07e-6` thin-QR undo (`13.86%` Layer-1 S11 coupling motivating VBM routed experts) | [`experiments/08_phase4_lane3_ergo_1t/`](experiments/08_phase4_lane3_ergo_1t/) |
 | **Live Quorums & Frontier H2H** | Live 3-family quorum `0/315` narrowing admits (`28/100` unan. benign cliff; fail-closed HTTP 400 verified); `claude-opus-5-5` `vbm_reuse` cuts matched per-prompt spend `-32.5%` vs. `plain_agent` (`80.0%` vs. `83.8%` solve rate) | [`experiments/06_safety_and_self_healing/`](experiments/06_safety_and_self_healing/) · [`experiments/05_live_api_and_lean_builds/frontier_h2h/`](experiments/05_live_api_and_lean_builds/frontier_h2h/) |
+| **v10 Fast-Loop Prover & Live Production (`vbm.gigalean.org`)** | On hard-tier Neon stress (`n=12`), `v8→v9→v10` lifts pass rate **`25.0% → 41.7% → 83.3%`** (`+58.3 pp`, `3.33×`) with `4/4` soundness guards (`S1`–`S4`); live `vbm.gigalean.org` Mathlib P0 hits **`12/12` (100%)** at **`0` LLM calls** (`506.6 ms` median), and paired `v1.1.2` (`Claude Fable 5.2`) cuts LLM calls **`-50%`** (`10 → 5`) & tokens **`-27%`** (`65×` faster on P0-closed proofs) | [`inference/v10/`](inference/v10/) · [`data/v10_fast_loop/`](data/v10_fast_loop/) |
 | **Unit Economics (1–1,000 Domains)** | **`6.4`** evolving domains break-even (`$172.2K` vs. `$430.0K` at 100 domains; **`$1.56M` vs. `$4.30M`** at `1,000` domains; `5.5–9.4` domains across cached/routed sensitivity grid) | [`experiments/01_core_stream_and_economics/`](experiments/01_core_stream_and_economics/README.md) |
 
-> **Companion GigaLean Deployment ([`mit-cba-gigalean`](https://github.com/ricfulop/mit-cba-gigalean)):** Across `5,580` kernel-verified Lean 4.36.0 proving runs over three frontier models (summarized in §7.1, Table 14 of `paper.pdf`), persistent VBM blocks lift non-Mathlib proving from **`50.9%` to `78.3%`** (`+27.3 pp`), climb to **`60.0%`** vs. `14.7%` unaided on 8-wave accumulation (`-81.8%` marginal cost; **`0.99`-task** all-in break-even), and achieve **`64.7%`** off-diagonal cross-model proof transfer without retraining (`100%` causal donor reliance).
+> **Companion GigaLean Deployment ([`mit-cba-gigalean`](https://github.com/ricfulop/mit-cba-gigalean)):** Across `5,580` kernel-verified Lean 4.36.0 proving runs over three frontier models (summarized in §7.1, Table 15 of `paper.pdf`), persistent VBM blocks lift non-Mathlib proving from **`50.9%` to `78.3%`** (`+27.3 pp`), climb to **`60.0%`** vs. `14.7%` unaided on 8-wave accumulation (`-81.8%` marginal cost; **`0.99`-task** all-in break-even), and achieve **`64.7%`** off-diagonal cross-model proof transfer without retraining (`100%` causal donor reliance).
 
 ---
 
-## Flagship Applications (GigaLean Ecosystem — Dec 11, 2026: `2.87M` Files, `84.73M` Decls, `1,484` Repos)
+## Flagship Applications (GigaLean Ecosystem — Dec 22, 2026: `7.43M` Files, `166.0M+` Decls, `2,710` Repos)
 
 | Application | Bottleneck Solved | VBM + GigaLean Mechanism |
 | :--- | :--- | :--- |
-| **Continual Inference on Full Growing Corpus (Flagship)** | Static weights freeze at pretraining cutoff or pay `O(K^2)` retraining as knowledge grows (`98.6%` non-core) | Sub-5 ms external lookup (`3.44 ms` p95) + decoupled general KL / routed `r=16` experts (`14.7 ms` swaps, `0.0` bleed) over `1,480` daily-mutating Lean 4 repos (`134.2 GiB`) |
-| **Default "Premise Compiler" for Autonomous Provers** | Provers re-derive missing lemmas from scratch (e.g., `$170K` RH effort) and suffer context rot on `134.2 GiB` | `https://api.gigalean.org/mcp/v1` (`gigalean_type_search`, `gigalean_read_decls`, `4.99×` token cut) with T0 `sorry_free` / `axiom_free` receipts inside RLM code loops |
+| **Continual Inference on Full Growing Corpus (Flagship)** | Static weights freeze at pretraining cutoff or pay `O(K^2)` retraining as knowledge grows (`98.6%` non-core) | Sub-5 ms external lookup (`3.44 ms` p95) + `v10` fast-loop prover (`inference/v10/`) + decoupled general KL / routed `r=16` experts (`14.7 ms` swaps, `0.0` bleed) over `2,706` daily-mutating Lean 4 repos (`284.35 GiB` Lean 4 / `297.23 GiB` total) |
+| **Default "Premise Compiler" for Autonomous Provers** | Provers re-derive missing lemmas from scratch (e.g., `$170K` RH effort) and suffer context rot on `297.23 GiB` | `https://api.gigalean.org/mcp/v1` (`gigalean_type_search`, `gigalean_read_decls`, `4.99×` token cut) with T0 `sorry_free` / `axiom_free` receipts inside RLM code loops |
 | **"Hugging Face / npm" for Verified Engineering Verticals** | Bespoke `$200K+` formal audits and prose hallucination across non-math industrial software | Searchable T0–T2 registry across **ZK/Crypto** (`ArkLib`, `Clean`, `EthLib`, `VCVio`; `18.4K` files), **GPU/Compilers & CS** (`TensorLean`, `TorchLean`, `lean-mlir`; `86.1K` ML/GPU + `246.8K` CS/verif), **RTL/Physics/Quantum** (`Sparkle`, `VerilLean`, `QECLean`, `Lean-QuantumInfo`; `56.5K` physics + `5.4K` quantum), and **Formal Law** (`lexifina/lean-us-law`; `102.8K` files) |
 | **"Dependabot for Mathematical Truth"** | Silent upstream refactors, `sorry`/axiom injections, and clone mirrors break cross-repo soundness | `VBMVerifiedStore` / `gigalean_vbm_audit` (`100%` recall / `0%` false retractions at `N=10,000`; `3.52 ms` live Lean 4.36.0 retract), trust tiers (`verified_core` / `curated` / `community`), SHA provenance receipts, and automated min-cut PR repair cascades |
 | **Real-Time "Formal Science Radar"** | Research labs, DARPA/NSF/FROs, and investors lack live visibility into formalization velocity | `/#stats` (`api/growth_timeline.json`), `830` researcher/lab profiles, and `383` Missing Lemma Leaderboard targets tracking subfield velocity and bottleneck lemmas |
@@ -74,12 +75,14 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 .
 ├── LICENSE                            # MIT License
 ├── REVIEWER_GUIDE.md                  # Reviewer verification map, checklists & disclosure index
-├── paper.pdf / paper.tex              # Publishable 31-page VBM manuscript + Appendix A audit ledger (Tables 15-17)
-├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle
+├── paper.pdf / paper.tex              # Publishable 36-page VBM manuscript + Appendix A audit ledger (Tables 17-19)
+├── arxiv_vbm_submission.tar.gz        # Standalone verified arXiv LaTeX + vector PDF bundle (figs 1-8)
 ├── SUPPLEMENTARY.md                   # Complete swarm design, methodology, compute & reproduction guide
 ├── supplementary.pdf / .tex           # Typeset 10-page PDF supplementary material (with TikZ Fig. S1)
-├── figs/                              # Vector figures (fig1..fig7 PDF/SVG) + make_vbm_figures.py + make_phase4_vbm_v2_figures.py
+├── figs/                              # Vector figures (fig1..fig8 PDF/SVG) + figure generators (incl. make_v10_fast_loop_figure.py)
 ├── vbm/                               # Core VBM Python library (store, DAG, T0-T4, general_anchor, hybrid_slow_loop)
+├── inference/
+│   └── v10/                           # Canonical v10 fast-loop inference kernel (vbm-inference-v0.1.0-dev.10: Lean daemon, P0/P2, repair, soundness guards)
 ├── scripts/                           # verify_reviewer_bundle.py, local baseline runner & smoke scripts
 ├── tests/                             # Offline unit & driver test suites
 ├── results/
@@ -91,7 +94,8 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 │   ├── run_logs/                      # All 288 completed & paper-cited raw run logs (.log.gz, 9.75 MiB)
 │   ├── audit_reports/                 # Archived experimental audit reports & evidence ledgers
 │   ├── frontier_h2h/                  # Complete claude-opus-5-5 fast-loop H2H dataset (lane4c-h2h-88-w6)
-│   └── quorum_and_receipts/           # Preserved quorum & large-scale verification JSON receipts
+│   ├── quorum_and_receipts/           # Preserved quorum & large-scale verification JSON receipts
+│   └── v10_fast_loop/                 # Raw JSON benchmark ledgers for v8->v9->v10 stress & live vbm.gigalean.org (v1.0.0->v1.1.2)
 └── experiments/
     ├── 01_core_stream_and_economics/  # Stream bloat/compaction + calibrated TCO model (1-1,000 domains)
     ├── 02_1m_retrieval/               # 1M Lean 4 + SE/CSN neural/hybrid retrieval runners
@@ -116,12 +120,14 @@ A **Verified Block Model (VBM)** turns stateless language models into systems th
 # 1. Verify complete offline reviewer bundle (imports, pytest, 432 manifests, 288 logs, 69/69 UUIDs, PDFs)
 python3 scripts/verify_reviewer_bundle.py
 
-# 2. Run core unit tests directly (memory store, DAG retraction, cache, T0-T3 verifiers)
+# 2. Run core unit tests + canonical v10 inference kernel offline unit tests
 pytest -q tests/test_vbm.py
+PYTHONPATH=inference/v10 pytest -q inference/v10/tests/vbm_v9/test_v10_stack.py
 
-# 3. Regenerate all data figures (fig2..fig7 PDF + SVG) directly from archived raw logs
+# 3. Regenerate all data figures (fig2..fig8 PDF + SVG) directly from archived raw logs & JSONs
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_vbm_figures.py
 VBM_LOG_DIR="$PWD/data/run_logs" python3 figs/make_phase4_vbm_v2_figures.py
+python3 figs/make_v10_fast_loop_figure.py
 
 # 4. Run the local 5-experiment baseline benchmark suite
 python3 scripts/run_baseline.py

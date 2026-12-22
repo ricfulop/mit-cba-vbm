@@ -1,0 +1,1049 @@
+{
+  "gigalean_snapshot_id": "snap-71ac62bde7a0d4dc",
+  "gigalean_decl_count": 166025019,
+  "gigalean_mean_query_ms": 3437.0,
+  "model": "models/gemini-4-neon",
+  "lean_version": "4.36.0",
+  "max_turns": 3,
+  "cold_chain_arms": [
+    {
+      "arm": "v8-raw",
+      "engine": "vbm_v8",
+      "solved": 10,
+      "total": 20,
+      "pass_rate_pct": 50.0,
+      "slot0_solved": 2,
+      "first_try_solved": 1,
+      "downstream_solved": 8,
+      "downstream_total": 15,
+      "downstream_rate_pct": 53.3,
+      "vbm_memory_reused": 4,
+      "median_warm_lean_ms": 53,
+      "goals": [
+        {
+          "family_id": "affine",
+          "slot": 0,
+          "ident": "Stored.affEval_id",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5868
+        },
+        {
+          "family_id": "btree",
+          "slot": 0,
+          "ident": "Stored.bsize_bmirror",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6366
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 0,
+          "ident": "Stored.sumAcc_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 2580
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 0,
+          "ident": "Stored.powAcc_spec",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 2618
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 0,
+          "ident": "Stored.revAcc_spec",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 2477
+        },
+        {
+          "family_id": "affine",
+          "slot": 1,
+          "ident": "Stored.affEval_comp",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 34
+        },
+        {
+          "family_id": "btree",
+          "slot": 1,
+          "ident": "Stored.bmirror_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 54
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 1,
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "affine",
+          "slot": 2,
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.affEval_comp"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 22
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 1,
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 1,
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4060
+        },
+        {
+          "family_id": "btree",
+          "slot": 2,
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5
+        },
+        {
+          "family_id": "affine",
+          "slot": 3,
+          "ident": "Stored.affEval_iter_add",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [
+            "Stored.affEval_comp",
+            "Stored.affEval_id"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 53
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 2,
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 61
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 2,
+          "ident": "Stored.mySum_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4352
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 3,
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 37
+        },
+        {
+          "family_id": "btree",
+          "slot": 3,
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 2,
+          "ident": "Stored.fastPow_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 3,
+          "ident": "Stored.fastPow_mul",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 3,
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6
+        }
+      ]
+    },
+    {
+      "arm": "v8-statements",
+      "engine": "vbm_v8",
+      "solved": 9,
+      "total": 20,
+      "pass_rate_pct": 45.0,
+      "slot0_solved": 2,
+      "first_try_solved": 3,
+      "downstream_solved": 7,
+      "downstream_total": 15,
+      "downstream_rate_pct": 46.7,
+      "vbm_memory_reused": 4,
+      "median_warm_lean_ms": 49,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "slot": 0,
+          "ident": "Stored.revAcc_spec",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6932
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 1,
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.revAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 64
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 0,
+          "ident": "Stored.powAcc_spec",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 2523
+        },
+        {
+          "family_id": "btree",
+          "slot": 0,
+          "ident": "Stored.bsize_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 2469
+        },
+        {
+          "family_id": "btree",
+          "slot": 1,
+          "ident": "Stored.bmirror_involutive",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4803
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 2,
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 49
+        },
+        {
+          "family_id": "btree",
+          "slot": 2,
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 43
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 3,
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 72
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 1,
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 11
+        },
+        {
+          "family_id": "affine",
+          "slot": 0,
+          "ident": "Stored.affEval_id",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1885
+        },
+        {
+          "family_id": "btree",
+          "slot": 3,
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 2,
+          "ident": "Stored.fastPow_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "affine",
+          "slot": 1,
+          "ident": "Stored.affEval_comp",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 0,
+          "ident": "Stored.sumAcc_add",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6016
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 1,
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 3,
+          "ident": "Stored.fastPow_mul",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "affine",
+          "slot": 2,
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3085
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 2,
+          "ident": "Stored.mySum_append",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.sumAcc_add"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 32
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 3,
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5
+        },
+        {
+          "family_id": "affine",
+          "slot": 3,
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 9
+        }
+      ]
+    },
+    {
+      "arm": "v9-preview",
+      "engine": "vbm_v9",
+      "solved": 13,
+      "total": 20,
+      "pass_rate_pct": 65.0,
+      "slot0_solved": 3,
+      "first_try_solved": 6,
+      "downstream_solved": 10,
+      "downstream_total": 15,
+      "downstream_rate_pct": 66.7,
+      "vbm_memory_reused": 8,
+      "median_warm_lean_ms": 30,
+      "goals": [
+        {
+          "family_id": "list_rev",
+          "slot": 0,
+          "ident": "Stored.revAcc_spec",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5087
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 0,
+          "ident": "Stored.powAcc_spec",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4666
+        },
+        {
+          "family_id": "btree",
+          "slot": 0,
+          "ident": "Stored.bsize_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1744
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 1,
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [
+            "Stored.revAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 26
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 1,
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [
+            "Stored.powAcc_spec"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 28
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 2,
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 30
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 2,
+          "ident": "Stored.fastPow_add",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 33
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 3,
+          "ident": "Stored.fastPow_mul",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.fastPow_eq_pow"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 27
+        },
+        {
+          "family_id": "affine",
+          "slot": 0,
+          "ident": "Stored.affEval_id",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3934
+        },
+        {
+          "family_id": "btree",
+          "slot": 1,
+          "ident": "Stored.bmirror_involutive",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 3,
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.myRev_eq_reverse"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 33
+        },
+        {
+          "family_id": "affine",
+          "slot": 1,
+          "ident": "Stored.affEval_comp",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 23
+        },
+        {
+          "family_id": "btree",
+          "slot": 2,
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1993
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 0,
+          "ident": "Stored.sumAcc_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1509
+        },
+        {
+          "family_id": "affine",
+          "slot": 2,
+          "ident": "Stored.affComp_assoc",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [
+            "Stored.affEval_comp"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 32
+        },
+        {
+          "family_id": "btree",
+          "slot": 3,
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 7
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 1,
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "affine",
+          "slot": 3,
+          "ident": "Stored.affEval_iter_add",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [
+            "Stored.affEval_comp",
+            "Stored.affEval_id"
+          ],
+          "used_vbm_memory": true,
+          "lean_ms": 54
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 2,
+          "ident": "Stored.mySum_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 3,
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        }
+      ]
+    },
+    {
+      "arm": "v9-details-drop",
+      "engine": "vbm_v9",
+      "solved": 9,
+      "total": 20,
+      "pass_rate_pct": 45.0,
+      "slot0_solved": 2,
+      "first_try_solved": 1,
+      "downstream_solved": 7,
+      "downstream_total": 15,
+      "downstream_rate_pct": 46.7,
+      "vbm_memory_reused": 0,
+      "median_warm_lean_ms": 40,
+      "goals": [
+        {
+          "family_id": "btree",
+          "slot": 0,
+          "ident": "Stored.bsize_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1444
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 0,
+          "ident": "Stored.revAcc_spec",
+          "ok": true,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3837
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 0,
+          "ident": "Stored.powAcc_spec",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1005
+        },
+        {
+          "family_id": "btree",
+          "slot": 1,
+          "ident": "Stored.bmirror_involutive",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3949
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 1,
+          "ident": "Stored.myRev_eq_reverse",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 76
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 1,
+          "ident": "Stored.fastPow_eq_pow",
+          "ok": true,
+          "turns": 1,
+          "first_try": true,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3218
+        },
+        {
+          "family_id": "affine",
+          "slot": 0,
+          "ident": "Stored.affEval_id",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5631
+        },
+        {
+          "family_id": "btree",
+          "slot": 2,
+          "ident": "Stored.length_bflat_eq_bsize",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 40
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 2,
+          "ident": "Stored.myRev_append",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 52
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 0,
+          "ident": "Stored.sumAcc_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 1828
+        },
+        {
+          "family_id": "affine",
+          "slot": 1,
+          "ident": "Stored.affEval_comp",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 20
+        },
+        {
+          "family_id": "list_rev",
+          "slot": 3,
+          "ident": "Stored.myRev_involutive",
+          "ok": true,
+          "turns": 2,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 37
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 2,
+          "ident": "Stored.fastPow_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "btree",
+          "slot": 3,
+          "ident": "Stored.bflat_bmirror",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 1,
+          "ident": "Stored.sumAcc_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "affine",
+          "slot": 2,
+          "ident": "Stored.affComp_assoc",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 6
+        },
+        {
+          "family_id": "fast_pow",
+          "slot": 3,
+          "ident": "Stored.fastPow_mul",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 4
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 2,
+          "ident": "Stored.mySum_append",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 5
+        },
+        {
+          "family_id": "affine",
+          "slot": 3,
+          "ident": "Stored.affEval_iter_add",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        },
+        {
+          "family_id": "list_sum",
+          "slot": 3,
+          "ident": "Stored.mySum_scale",
+          "ok": false,
+          "turns": 3,
+          "first_try": false,
+          "deps_used": [],
+          "used_vbm_memory": false,
+          "lean_ms": 3
+        }
+      ]
+    }
+  ],
+  "soundness": {
+    "v8": {
+      "admit_ok": true,
+      "warm_admit_ms": 51.6,
+      "S1_withdraw_cascaded_blocks": 2,
+      "S1_probe_pid_before_after": [
+        71999,
+        71999
+      ],
+      "S1_audit_pid_before_after": [
+        72021,
+        72021
+      ],
+      "S1_recycled_stale_probe_worker": false,
+      "S1_recycled_stale_audit_worker": false,
+      "S4_preview_rejected_after_withdraw": false,
+      "S4_preview_reasons": [
+        "no_preview_subsystem_in_v8"
+      ],
+      "S4_worker_lease_invalidated": false,
+      "S4_worker_lease_reasons": [
+        "no_worker_scope_guard_in_v8"
+      ],
+      "S2_tampered_olean_caught_preprobe": true,
+      "S2_tamper_detail": "ProbeInfraError: PROBE_BATCH failed: olean sha256 mismatch for Stored.B_89d5413e858255e2: expected 7c3bf9ed47d81095462c7a7d53670ab450369259212e07c7fbe8bcf08d",
+      "S3_offline_recheck_passes_held_to_store": false,
+      "S3_live_recheck_blocks_held": false,
+      "S3_live_recheck_detail": "ok=True blocks=0"
+    },
+    "v9": {
+      "admit_ok": true,
+      "warm_admit_ms": 29.0,
+      "S1_withdraw_cascaded_blocks": 2,
+      "S1_probe_pid_before_after": [
+        72163,
+        null
+      ],
+      "S1_audit_pid_before_after": [
+        72168,
+        null
+      ],
+      "S1_recycled_stale_probe_worker": true,
+      "S1_recycled_stale_audit_worker": true,
+      "S4_preview_rejected_after_withdraw": true,
+      "S4_preview_reasons": [
+        "scope_mismatch",
+        "block_inactive"
+      ],
+      "S4_worker_lease_invalidated": true,
+      "S4_worker_lease_reasons": [
+        "worker_stale",
+        "scope_mismatch",
+        "block_inactive"
+      ],
+      "S2_tampered_olean_caught_preprobe": true,
+      "S2_tamper_detail": "OleanIntegrityError: .olean SHA-256 mismatch for blk_89d5413e858255e2 (Stored.revAcc_tamper): expected 7c3bf9ed47d81095462c7a7d53670ab450369259212e07c7fbe8bcf08d",
+      "S3_offline_recheck_passes_held_to_store": true,
+      "S3_live_recheck_blocks_held": true,
+      "S3_live_recheck_detail": "UnauthorizedBlockError: block blk_89d5413e858255e2 (Stored.revAcc_tamper) is held"
+    }
+  }
+}

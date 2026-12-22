@@ -1,0 +1,94 @@
+{
+  "vbm_version": "0.1.0-dev.10",
+  "passed": 12,
+  "total": 12,
+  "pass_rate_pct": 100.0,
+  "p0_saves_delta": 12,
+  "median_ms": 506.6,
+  "cases": [
+    {
+      "name": "RealBinomialLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 519.5,
+      "diagnostic": ""
+    },
+    {
+      "name": "RealCubeLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 465.7,
+      "diagnostic": ""
+    },
+    {
+      "name": "LinarithLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 497.1,
+      "diagnostic": ""
+    },
+    {
+      "name": "NlinarithSqLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 761.5,
+      "diagnostic": ""
+    },
+    {
+      "name": "PositivityLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 777.9,
+      "diagnostic": ""
+    },
+    {
+      "name": "NormNumLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 435.5,
+      "diagnostic": ""
+    },
+    {
+      "name": "TailWrongOmegaReal",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 525.8,
+      "diagnostic": ""
+    },
+    {
+      "name": "TailWrongRflRing",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 433.5,
+      "diagnostic": ""
+    },
+    {
+      "name": "TailWrongOmegaSq",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 789.2,
+      "diagnostic": ""
+    },
+    {
+      "name": "TailWrongRflNorm",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 423.1,
+      "diagnostic": ""
+    },
+    {
+      "name": "NatInductionLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 282.2,
+      "diagnostic": ""
+    },
+    {
+      "name": "IntHenonStepLeaf",
+      "passed": true,
+      "trust_level": "T0_KERNEL",
+      "elapsed_ms": 506.6,
+      "diagnostic": ""
+    }
+  ]
+}
