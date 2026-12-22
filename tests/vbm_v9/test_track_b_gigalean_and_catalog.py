@@ -39,7 +39,7 @@ _NETWORK_SKIP = pytest.mark.skipif(
 
 def test_offline_mode_blocks_remote_gigalean_calls():
     with GigaLeanClient(offline=True) as client:
-        assert client.user_agent == "vbm-v9-standard/0.1.0-dev.9"
+        assert client.user_agent == "vbm-v9-standard/0.1.0-dev.10"
         with pytest.raises(GigaLeanOfflineError):
             client.health()
         with pytest.raises(GigaLeanOfflineError):

@@ -19,9 +19,11 @@ import hashlib
 import json
 import math
 import re
+import time
 from typing import Any, Literal
 
 from .gigalean_client import GigaLeanClient, GigaLeanHit
+from .v10 import extract_missing_lemma_queries
 
 CatalogMode = Literal["hybrid_live", "sealed_offline"]
 
@@ -68,6 +70,8 @@ class TieredPublicCatalog:
         mode: CatalogMode = "hybrid_live",
         gigalean: GigaLeanClient | None = None,
         default_repo: str = "leanprover/lean4",
+        remote_failure_threshold: int = 2,
+        remote_cooldown_sec: float = 30.0,
     ) -> None:
         if mode not in ("hybrid_live", "sealed_offline"):
             raise ValueError(f"unsupported catalog mode: {mode!r}")
@@ -79,6 +83,11 @@ class TieredPublicCatalog:
             else (gigalean if gigalean is not None else GigaLeanClient(offline=False))
         )
         self._owns_client = gigalean is None and self.gigalean is not None
+        self._remote_failure_threshold = max(1, int(remote_failure_threshold))
+        self._remote_cooldown_sec = max(0.0, float(remote_cooldown_sec))
+        self._consecutive_remote_failures = 0
+        self._remote_circuit_open_until = 0.0
+        self._remote_fallback_count = 0
 
         self._by_name: dict[str, PublicEntry] = {}
         self._doc_tokens: dict[str, set[str]] = {}
@@ -234,6 +243,27 @@ class TieredPublicCatalog:
                 )
             skipped += 1
 
+    @property
+    def remote_circuit_open(self) -> bool:
+        return (
+            self._consecutive_remote_failures >= self._remote_failure_threshold
+            and time.monotonic() < self._remote_circuit_open_until
+        )
+
+    @property
+    def remote_fallback_count(self) -> int:
+        return self._remote_fallback_count
+
+    def _record_remote_success(self) -> None:
+        self._consecutive_remote_failures = 0
+        self._remote_circuit_open_until = 0.0
+
+    def _record_remote_failure(self) -> None:
+        self._consecutive_remote_failures += 1
+        self._remote_fallback_count += 1
+        if self._consecutive_remote_failures >= self._remote_failure_threshold:
+            self._remote_circuit_open_until = time.monotonic() + self._remote_cooldown_sec
+
     def resolve_missing(
         self,
         missing_names: Sequence[str],
@@ -258,12 +288,23 @@ class TieredPublicCatalog:
             else:
                 unresolved.append(name)
 
-        if unresolved and allow_remote and self.mode == "hybrid_live" and self.gigalean is not None:
+        if (
+            unresolved
+            and allow_remote
+            and self.mode == "hybrid_live"
+            and self.gigalean is not None
+            and not self.remote_circuit_open
+        ):
             eff_repo = repo or self.default_repo
-            batch_res = self.gigalean.get_decls_batch(
-                [(eff_repo, qn) for qn in unresolved],
-                exclude_private=True,
-            )
+            try:
+                batch_res = self.gigalean.get_decls_batch(
+                    [(eff_repo, qn) for qn in unresolved],
+                    exclude_private=True,
+                )
+                self._record_remote_success()
+            except Exception:
+                self._record_remote_failure()
+                return resolved
             for item in batch_res.items:
                 if (
                     item.found
@@ -284,6 +325,37 @@ class TieredPublicCatalog:
                     )
         return resolved
 
+    def subgoal_retrieve(
+        self,
+        goal_statement: str,
+        *,
+        stuck_subgoal: str = "",
+        failed_scripts: Sequence[str] = (),
+        current_allowed: Iterable[str] = (),
+        held: Iterable[str] = (),
+        repo: str | None = None,
+        max_queries: int = 10,
+        allow_remote: bool = True,
+    ) -> tuple[list[PublicEntry], int]:
+        """P1: Mid-proof subgoal-triggered public lemma retrieval (L0 + L1 with circuit-breaker failover).
+
+        Strictly excludes `held` names and already-allowed names. Returns `(entries, query_count)`.
+        """
+        queries = extract_missing_lemma_queries(
+            goal_statement=goal_statement,
+            stuck_subgoal=stuck_subgoal,
+            failed_scripts=failed_scripts,
+            current_allowed=current_allowed,
+            held=held,
+            max_queries=max_queries,
+        )
+        if not queries:
+            return [], 0
+        entries = self.resolve_missing(
+            queries, held=held, allow_remote=allow_remote, repo=repo
+        )
+        return entries, len(queries)
+
     def discover_gigalean(
         self,
         query: str,
@@ -303,14 +375,22 @@ class TieredPublicCatalog:
         if cached is not None:
             self.gigalean.stats.record_cache_hit()
             entries = cached
+        elif self.remote_circuit_open:
+            self._remote_fallback_count += 1
+            return tuple(self._score_local(query, held_set)[:limit])
         else:
-            res = self.gigalean.type_search(
-                query,
-                repo=eff_repo,
-                exclude_private=True,
-                include_upstream=False,
-                limit=limit,
-            )
+            try:
+                res = self.gigalean.type_search(
+                    query,
+                    repo=eff_repo,
+                    exclude_private=True,
+                    include_upstream=False,
+                    limit=limit,
+                )
+                self._record_remote_success()
+            except Exception:
+                self._record_remote_failure()
+                return tuple(self._score_local(query, held_set)[:limit])
             built: list[PublicEntry] = []
             for h in res.hits:
                 built.append(self._hit_to_entry(h, res.snapshot_id))

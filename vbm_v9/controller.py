@@ -18,6 +18,13 @@ from .public_catalog import PublicEntry, SearchPageResult, TieredPublicCatalog
 from .serving import DEFAULT_SPARK_PROFILE, ServingProfile, get_serving_profile
 from .store import IncrementalVbmStore, WithdrawReport
 from .telemetry import TelemetryWriter
+from .v10 import (
+    PrefixGoalTrace,
+    amplify_candidates,
+    expand_allowed_public,
+    extract_prefix_goal_trace,
+    verify_speculative_helper,
+)
 
 
 @dataclass(frozen=True)
@@ -104,6 +111,7 @@ class VbmV9Controller:
         allowed_public: Sequence[str] = (),
         candidate_scripts: Sequence[str] = (),
         include_quick_tactics: bool = True,
+        include_simp_plumbing: bool = False,
         permitted_prefix: Sequence[str] = (),
         permitted_prefix_prefixes: Sequence[str] | None = None,
         enable_case_support: bool = False,
@@ -122,6 +130,12 @@ class VbmV9Controller:
                 self.catalog.gigalean.pinned_snapshot_id,
             )
 
+        eff_allowed = expand_allowed_public(
+            allowed_public,
+            held=held,
+            include_simp_plumbing=include_simp_plumbing,
+        )
+
         outcome = execute_trial_local_path(
             self.pool,
             self.store,
@@ -133,7 +147,7 @@ class VbmV9Controller:
             base_import=base_import,
             visible_names=visible_names,
             held=held,
-            allowed_public=allowed_public,
+            allowed_public=eff_allowed,
             candidate_scripts=candidate_scripts,
             include_quick_tactics=include_quick_tactics,
             permitted_prefix=permitted_prefix,
@@ -147,6 +161,161 @@ class VbmV9Controller:
         if self.telemetry_writer is not None:
             self.telemetry_writer.append(outcome.telemetry)
         return outcome
+
+    def prove_and_admit_v10(
+        self,
+        *,
+        raw: str,
+        ident: str,
+        family_id: str,
+        slot: int,
+        statement: str,
+        base_import: str,
+        visible_names: Sequence[str],
+        held: Sequence[str],
+        allowed_public: Sequence[str] = (),
+        candidate_scripts: Sequence[str] = (),
+        include_quick_tactics: bool = True,
+        include_simp_plumbing: bool = True,
+        amplify: bool = True,
+        permitted_prefix: Sequence[str] = (),
+        permitted_prefix_prefixes: Sequence[str] | None = None,
+        enable_case_support: bool = False,
+        enable_omega: bool = False,
+        verify_disk_readback: bool = True,
+        telemetry_meta: Mapping[str, Any] | None = None,
+        deadline: float | None = None,
+    ) -> TrialOutcome:
+        """Run the validated v10 proving path (P0 amplification + P2 safe simp plumbing)."""
+        eff_scripts: Sequence[str] = candidate_scripts
+        if amplify and candidate_scripts:
+            amp = amplify_candidates(
+                [(f"cand_{i}", sc) for i, sc in enumerate(candidate_scripts)],
+                stored_names=visible_names,
+                allowed_public=allowed_public,
+                include_rw_finisher=True,
+                include_simp_finisher=include_simp_plumbing,
+            )
+            eff_scripts = tuple(c.script for c in amp)
+        return self.prove_and_admit(
+            raw=raw,
+            ident=ident,
+            family_id=family_id,
+            slot=slot,
+            statement=statement,
+            base_import=base_import,
+            visible_names=visible_names,
+            held=held,
+            allowed_public=allowed_public,
+            candidate_scripts=eff_scripts,
+            include_quick_tactics=include_quick_tactics,
+            include_simp_plumbing=include_simp_plumbing,
+            permitted_prefix=permitted_prefix,
+            permitted_prefix_prefixes=permitted_prefix_prefixes,
+            enable_case_support=enable_case_support,
+            enable_omega=enable_omega,
+            verify_disk_readback=verify_disk_readback,
+            telemetry_meta=telemetry_meta,
+            deadline=deadline,
+        )
+
+    def extract_prefix_trace(
+        self,
+        *,
+        raw: str,
+        script: str,
+        family_id: str,
+        visible_names: Sequence[str],
+        allowed_public: Sequence[str],
+        held: Sequence[str] = (),
+        max_slot: int | None = None,
+        max_prefixes: int = 6,
+        include_simp_plumbing: bool = True,
+        deadline: float | None = None,
+    ) -> PrefixGoalTrace:
+        """P2: Bisect tactic prefixes via PROBE_BATCH under full v9 scope & disk-digest checks."""
+        refs = (
+            self.store.authorized_closure_refs(
+                visible_names,
+                family_id=family_id,
+                max_slot=max_slot,
+                held=held,
+                verify_olean_on_disk=True,
+            )
+            if visible_names
+            else []
+        )
+        return extract_prefix_goal_trace(
+            self.pool,
+            raw=raw,
+            script=script,
+            allowed_public=allowed_public,
+            held=held,
+            authorized_stored=refs,
+            max_prefixes=max_prefixes,
+            include_simp_plumbing=include_simp_plumbing,
+            deadline=deadline,
+        )
+
+    def subgoal_retrieve(
+        self,
+        goal_statement: str,
+        *,
+        stuck_subgoal: str = "",
+        failed_scripts: Sequence[str] = (),
+        current_allowed: Sequence[str] = (),
+        held: Sequence[str] = (),
+        repo: str | None = None,
+        max_queries: int = 10,
+        allow_remote: bool = True,
+    ) -> tuple[list[PublicEntry], int]:
+        """P1: Mid-proof subgoal-triggered public lemma retrieval (held-filtered, circuit-breaker protected)."""
+        return self.catalog.subgoal_retrieve(
+            goal_statement,
+            stuck_subgoal=stuck_subgoal,
+            failed_scripts=failed_scripts,
+            current_allowed=current_allowed,
+            held=held,
+            repo=repo,
+            max_queries=max_queries,
+            allow_remote=allow_remote,
+        )
+
+    def verify_speculative_helper(
+        self,
+        *,
+        raw: str,
+        helper_have_tactic: str,
+        family_id: str,
+        visible_names: Sequence[str],
+        allowed_public: Sequence[str],
+        held: Sequence[str] = (),
+        max_slot: int | None = None,
+        include_simp_plumbing: bool = True,
+        deadline: float | None = None,
+    ) -> tuple[bool, str]:
+        """P3: Pre-verify a standalone `have h : ... := by ...` helper under v9 scope & disk checks."""
+        refs = (
+            self.store.authorized_closure_refs(
+                visible_names,
+                family_id=family_id,
+                max_slot=max_slot,
+                held=held,
+                verify_olean_on_disk=True,
+            )
+            if visible_names
+            else []
+        )
+        return verify_speculative_helper(
+            self.pool,
+            raw=raw,
+            helper_have_tactic=helper_have_tactic,
+            allowed_public=allowed_public,
+            held=held,
+            authorized_stored=refs,
+            include_simp_plumbing=include_simp_plumbing,
+            deadline=deadline,
+        )
 
     def withdraw(
         self, const_name: str, *, family_id: str | None = None

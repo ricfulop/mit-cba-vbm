@@ -1231,8 +1231,8 @@ def test_real_subprocess_unreaped_sigkill_close_survives_darwin_p_wexit_race(tmp
 
 
 def test_v9_version_ua_defaults_and_env_resolution(tmp_path, monkeypatch):
-    assert RELEASE_VERSION == "0.1.0-dev.9"
-    assert DEFAULT_GIGALEAN_UA == "vbm-v9-standard/0.1.0-dev.9"
+    assert RELEASE_VERSION == "0.1.0-dev.10"
+    assert DEFAULT_GIGALEAN_UA == "vbm-v9-standard/0.1.0-dev.10"
     assert SCHEMA_VERSION == "vbm.trial_telemetry.v8"
     assert CONTROLLER_POLICY_V8 == "lean-json-dev8-both-v1"
     assert STORE_POLICY_V8 == "vbm-v8-olean-dag-v1"
@@ -1301,7 +1301,7 @@ def test_v9_cli_status_and_serving_args(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("VBM_V9_BIN_DIR", str(custom_bin))
     assert cli_main(["status"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["release"] == "v0.1.0-dev.9"
+    assert out["release"] == "v0.1.0-dev.10"
     assert out["lean_commit"] == LEAN_COMMIT
     assert out["sysroot"] == str(custom_sysroot)
     assert out["bin_dir"] == str(custom_bin)

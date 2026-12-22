@@ -19,7 +19,7 @@ import struct
 import time
 from typing import Any
 
-RELEASE_VERSION = "0.1.0-dev.9"
+RELEASE_VERSION = "0.1.0-dev.10"
 LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 DEFAULT_SYSROOT = Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0"
 DEFAULT_BIN_DIR = Path.home() / ".local" / "share" / "vbm" / "v9-bin"
