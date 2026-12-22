@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vbm-inference"
+version = "0.1.0.dev9"
+description = "Verified Block Memory (VBM) v0.1.0-dev.9 runtime"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vbm-v9 = "vbm_v9.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vbm_v9", "vbm_v9.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+markers = [
+    "network: opt-in live network tests against api.gigalean.org (set VBM_RUN_NETWORK_TESTS=1)",
+]
