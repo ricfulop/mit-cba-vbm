@@ -1,0 +1,1708 @@
+{
+  "name": "MIT CBA VBM Interactive Demo Formalizations",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "total_demos": 89,
+  "total_theorems": 543,
+  "demos": [
+    {
+      "id": "phys-lorentz-invariance",
+      "category": "physics",
+      "figure": "Physics \u00b7 Relativity",
+      "title": "Minkowski Interval & Light-Cone Invariance",
+      "subtitle": "Exact Lorentz boost preservation, null cone invariance & superluminal rejection",
+      "file": "lean_demos/physics/PhysLorentzInvariance.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_Lorentz_MinkowskiId",
+        "Stored.Phys_Lorentz_BoostPreserves",
+        "Stored.Phys_Lorentz_NullCone",
+        "Stored.Phys_Lorentz_TimelikeOrder",
+        "Stored.Phys_Lorentz_RestMassFactor"
+      ],
+      "equation_latex": "$$\\begin{aligned} (At - Bx)^2 - (Ax - Bt)^2 &= (A^2 - B^2)(t^2 - x^2) \\\\ A^2 - B^2 = S^2 > 0 &\\implies (t')^2 - (x')^2 = S^2(t^2 - x^2) \\\\ t^2 = x^2 \\implies (t')^2 = (x')^2, &\\quad x^2 < t^2 \\implies (x')^2 < (t')^2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-carnot-thermo",
+      "category": "physics",
+      "figure": "Physics \u00b7 Thermo",
+      "title": "Carnot Efficiency Ceiling & Perpetual Motion Ban",
+      "subtitle": "First & Second Law bound for single and cascaded heat engines",
+      "file": "lean_demos/physics/PhysCarnotThermo.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Carnot_FirstLaw",
+        "Stored.Phys_Carnot_EfficiencyCeiling",
+        "Stored.Phys_Carnot_CascadeCeiling",
+        "Stored.Phys_Carnot_BoyleScaling"
+      ],
+      "equation_latex": "$$\\begin{aligned} W + Q_C = Q_H, &\\quad Q_H T_C \\le Q_C T_H \\\\ W\\, T_H &\\le Q_H (T_H - T_C) \\iff \\eta = \\frac{W}{Q_H} \\le 1 - \\frac{T_C}{T_H} \\\\ P_1 V_1 = P_2 V_2 \\land V_2 < V_1 &\\implies P_2 > P_1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-landauer-cba",
+      "category": "physics",
+      "figure": "Physics \u00b7 MIT CBA",
+      "title": "Landauer Limit & Reversible Computing",
+      "subtitle": "Bit-erasure heat floor vs. exact Toffoli & Fredkin reversibility",
+      "file": "lean_demos/physics/PhysLandauerCba.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_Landauer_HeatFloor",
+        "Stored.Phys_Landauer_CascadeErasure",
+        "Stored.Phys_Landauer_ToffoliInvolution",
+        "Stored.Phys_Landauer_FredkinBijection",
+        "Stored.Phys_Landauer_ReversibleZeroFloor"
+      ],
+      "equation_latex": "$$\\begin{aligned} k\\, E_L &\\le Q, \\quad (k_1 + k_2)\\, E_L \\le Q_1 + Q_2 \\\\ T(T(a,b,c)) &= (a,b,c), \\quad F(F(c,a,b)) = (c,a,b) \\\\ w_H(F(c,a,b)) &= w_H(c,a,b) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-noether-symplectic",
+      "category": "physics",
+      "figure": "Physics \u00b7 Mechanics",
+      "title": "Symplectic Velocity Verlet & Angular Momentum",
+      "subtitle": "Exact discrete Noether conservation across Kick\u2013Drift\u2013Kick integration",
+      "file": "lean_demos/physics/PhysNoetherSymplectic.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Noether_CentralKick",
+        "Stored.Phys_Noether_FreeDrift",
+        "Stored.Phys_Noether_VerletConservesL",
+        "Stored.Phys_Noether_SymplecticAreaOne"
+      ],
+      "equation_latex": "$$\\begin{aligned} L &= x v_y - y v_x \\\\ x(v_y + k y) - y(v_x + k x) &= x v_y - y v_x = L \\\\ (x + \\Delta t\\, v_x)v_y - (y + \\Delta t\\, v_y)v_x &= L, \\quad \\det J_{\\text{Verlet}} = 1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-quantum-uncertainty",
+      "category": "physics",
+      "figure": "Physics \u00b7 Quantum",
+      "title": "Cauchy\u2013Schwarz & Heisenberg Uncertainty Floor",
+      "subtitle": "Exact Lagrange identity, commutator lower bound & Bloch purity check",
+      "file": "lean_demos/physics/PhysQuantumUncertainty.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_Quantum_LagrangeId",
+        "Stored.Phys_Quantum_SqNonneg",
+        "Stored.Phys_Quantum_CauchySchwarz",
+        "Stored.Phys_Quantum_UncertaintyFloor",
+        "Stored.Phys_Quantum_BlochPurity"
+      ],
+      "equation_latex": "$$\\begin{aligned} (a_1^2 + a_2^2)(b_1^2 + b_2^2) &= (a_1 b_1 + a_2 b_2)^2 + (a_1 b_2 - a_2 b_1)^2 \\\\ (a \\cdot b)^2 \\le \\|a\\|^2 \\|b\\|^2, &\\quad (a_1 b_2 - a_2 b_1)^2 \\le \\|a\\|^2 \\|b\\|^2 \\\\ 0 &\\le r_x^2 + r_y^2 + r_z^2 \\le R^2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-bell-chsh",
+      "category": "physics",
+      "figure": "Physics \u00b7 Quantum",
+      "title": "Bell\u2013CHSH Local Hidden-Variable Ceiling",
+      "subtitle": "Exhaustive proof of |S| \u2264 2, convex mixtures & Tsirelson S\u00b2=8 rejection",
+      "file": "lean_demos/physics/PhysBellChsh.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Bell_DeterministicFactor",
+        "Stored.Phys_Bell_CHSHCeiling",
+        "Stored.Phys_Bell_ConvexMixture",
+        "Stored.Phys_Bell_NoSignalingMarginal"
+      ],
+      "equation_latex": "$$\\begin{aligned} S &= a_0(b_0 + b_1) + a_1(b_0 - b_1), \\quad a_i, b_j \\in \\{-1, +1\\} \\\\ |S| &\\le 2 \\implies S^2 \\le 4 < 8 = (2\\sqrt{2})^2 \\\\ \\left|\\sum_k w_k S_k\\right| &\\le 2 \\sum_k w_k \\quad (w_k \\ge 0) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-lawson-fusion",
+      "category": "physics",
+      "figure": "Physics \u00b7 Fusion",
+      "title": "Lawson Triple-Product Ignition Margin",
+      "subtitle": "Self-sustaining burn condition, power balance & sub-Lawson rejection",
+      "file": "lean_demos/physics/PhysLawsonFusion.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Lawson_TripleProductMono",
+        "Stored.Phys_Lawson_PowerBalance",
+        "Stored.Phys_Lawson_SelfSustainIgnition",
+        "Stored.Phys_Lawson_MagneticBeta"
+      ],
+      "equation_latex": "$$\\begin{aligned} nT \\ge n_0 T_0 \\land \\tau \\ge \\tau_0 &\\implies n T \\tau \\ge n_0 T_0 \\tau_0 \\\\ P_{\\text{aux}} = 0 \\land P_{\\text{loss}} \\le P_\\alpha + P_{\\text{aux}} &\\implies P_{\\text{loss}} \\le P_\\alpha \\\\ p \\le p_{\\max} &\\implies p B^2 \\le p_{\\max} B^2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-schwarzschild-gr",
+      "category": "physics",
+      "figure": "Physics \u00b7 GR",
+      "title": "Schwarzschild Horizon & Exact Photon Sphere",
+      "subtitle": "Gravitational redshift, exact r = 3/2 r_s peak & ISCO exterior proof",
+      "file": "lean_demos/physics/PhysSchwarzschildGr.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Schwarz_ExteriorSign",
+        "Stored.Phys_Schwarz_RedshiftMono",
+        "Stored.Phys_Schwarz_PhotonSpherePeak",
+        "Stored.Phys_Schwarz_ISCOExterior"
+      ],
+      "equation_latex": "$$\\begin{aligned} r_s < r_1 < r_2 &\\implies \\frac{r_1 - r_s}{r_1} < \\frac{r_2 - r_s}{r_2} \\\\ (2r - 3r_s)^2 (r + 3r_s) \\ge 0 &\\implies 27 r_s^2 (r - r_s) \\le 4 r^3 \\quad (r_{\\text{ph}} = \\tfrac{3}{2} r_s) \\\\ r \\ge 3 r_s &\\implies r - r_s \\ge 2 r_s > 0 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-maxwell-poynting",
+      "category": "physics",
+      "figure": "Physics \u00b7 EM",
+      "title": "Poynting Flux Orthogonality & Max Power Transfer",
+      "subtitle": "Exact 3D E\u22a5S, B\u22a5S electromagnetic wave theorem & impedance matching",
+      "file": "lean_demos/physics/PhysMaxwellPoynting.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_Maxwell_EOrthoPoynting",
+        "Stored.Phys_Maxwell_BOrthoPoynting",
+        "Stored.Phys_Maxwell_TransverseEM",
+        "Stored.Phys_Maxwell_MaxPowerTransfer",
+        "Stored.Phys_Maxwell_KirchhoffCurrent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\mathbf{S} = \\mathbf{E} \\times \\mathbf{B} &\\implies \\mathbf{E} \\cdot \\mathbf{S} = 0 \\;\\land\\; \\mathbf{B} \\cdot \\mathbf{S} = 0 \\\\ (R_s - R_L)^2 \\ge 0 &\\implies 4 R_s R_L \\le (R_s + R_L)^2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-orbital-kepler",
+      "category": "physics",
+      "figure": "Physics \u00b7 Astro",
+      "title": "Virial Theorem, Escape Speed & Hohmann Transfer",
+      "subtitle": "Bound orbit negativity, Kepler T\u00b2 \u221d a\u00b3 monotonicity & transfer bracketing",
+      "file": "lean_demos/physics/PhysOrbitalKepler.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Orbital_EscapeSq",
+        "Stored.Phys_Orbital_VirialBinding",
+        "Stored.Phys_Orbital_KeplerPeriodMono",
+        "Stored.Phys_Orbital_HohmannBracket"
+      ],
+      "equation_latex": "$$\\begin{aligned} v_{\\text{esc}}^2 = 2 v_{\\text{circ}}^2, &\\quad 2K + U = 0 \\land K > 0 \\implies E = K + U = -K < 0 \\\\ 0 < a_1 < a_{\\text{trans}} < a_2 &\\implies T_1^2 < T_{\\text{trans}}^2 < T_2^2 \\quad (T^2 \\propto a^3) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-fluids-bernoulli",
+      "category": "physics",
+      "figure": "Physics \u00b7 Fluids",
+      "title": "Bernoulli Venturi Drop & CFL Stability",
+      "subtitle": "Incompressible continuity, pressure drop & discrete advection monotonicity",
+      "file": "lean_demos/physics/PhysFluidsBernoulli.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Fluids_VenturiAccel",
+        "Stored.Phys_Fluids_BernoulliDrop",
+        "Stored.Phys_Fluids_CFLMonotone",
+        "Stored.Phys_Fluids_ReynoldsScaling"
+      ],
+      "equation_latex": "$$\\begin{aligned} A_1 v_1 = A_2 v_2 \\land A_2 < A_1 &\\implies v_2 > v_1 \\implies P_2 < P_1 \\\\ 0 \\le u\\,\\Delta t \\le \\Delta x &\\implies q_L \\le q_i^{n+1} \\le q_R \\quad (\\text{CFL monotone}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-optics-snell",
+      "category": "physics",
+      "figure": "Physics \u00b7 Optics",
+      "title": "Snell's Law, TIR & Rayleigh Diffraction",
+      "subtitle": "Total internal reflection proof, fiber confinement & resolution monotonicity",
+      "file": "lean_demos/physics/PhysOpticsSnell.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Optics_SnellTIR",
+        "Stored.Phys_Optics_FiberConfinement",
+        "Stored.Phys_Optics_RayleighLimit",
+        "Stored.Phys_Optics_ReflectionSym"
+      ],
+      "equation_latex": "$$\\begin{aligned} n_1 s_1 = n_2 s_2 \\land n_2 S < n_1 s_1 &\\implies s_2 > S \\quad (\\text{Total Internal Reflection}) \\\\ \\lambda_1 < \\lambda_2 \\land D_1 > D_2 &\\implies \\frac{\\lambda_1}{D_1} < \\frac{\\lambda_2}{D_2} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-statmech-boltzmann",
+      "category": "physics",
+      "figure": "Physics \u00b7 Stat Mech",
+      "title": "AM\u2013GM Max Entropy & Detailed Balance",
+      "subtitle": "4-state entropy peak, Kolmogorov cycle condition & nonnegative heat capacity",
+      "file": "lean_demos/physics/PhysStatmechBoltzmann.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_StatMech_AMGM2",
+        "Stored.Phys_StatMech_AMGM4",
+        "Stored.Phys_StatMech_DetailedBalance",
+        "Stored.Phys_StatMech_KolmogorovCycle",
+        "Stored.Phys_StatMech_HeatCapacityNonneg"
+      ],
+      "equation_latex": "$$\\begin{aligned} 4xy \\le (x+y)^2 &\\implies 256\\,abcd \\le (a+b+c+d)^4 \\\\ p_i W_{ij} = p_j W_{ji} &\\implies \\sum_j (p_i W_{ij} - p_j W_{ji}) = 0 \\\\ W_{12} W_{23} W_{31} &= W_{21} W_{32} W_{13}, \\quad C_V \\propto \\sum_k (E_k - \\bar{E})^2 \\ge 0 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-particle-conservation",
+      "category": "physics",
+      "figure": "Physics \u00b7 Particles",
+      "title": "Standard Model Charge, Baryon & Lepton Laws",
+      "subtitle": "Beta decay, pair production threshold & proton decay rejection",
+      "file": "lean_demos/physics/PhysParticleConservation.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Phys_Particle_BetaDecay",
+        "Stored.Phys_Particle_PairProduction",
+        "Stored.Phys_Particle_CascadeConserves",
+        "Stored.Phys_Particle_MandelstamSum"
+      ],
+      "equation_latex": "$$\\begin{aligned} n \\to p + e^- + \\bar{\\nu}_e &: \\quad \\Delta Q = 0,\\; \\Delta B = 0,\\; \\Delta L = 0 \\\\ \\gamma + \\gamma \\to e^- + e^+ &: \\quad E_1 + E_2 \\ge 2 m_e, \\quad s + t + u = \\sum_{i=1}^4 m_i^2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "phys-condensed-supercond",
+      "category": "physics",
+      "figure": "Physics \u00b7 Condensed",
+      "title": "Cooper Pairs, Flux Quantization & Josephson",
+      "subtitle": "BCS binding gap, vortex flux additivity & critical-current barrier",
+      "file": "lean_demos/physics/PhysCondensedSupercond.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Phys_Cond_CooperBinding",
+        "Stored.Phys_Cond_FluxQuantization",
+        "Stored.Phys_Cond_JosephsonBarrier",
+        "Stored.Phys_Cond_SupercondState",
+        "Stored.Phys_Cond_BraggOrderAdd"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\Delta > 0 &\\implies E_{\\text{pair}} = 2 E_F - 2\\Delta < 2 E_F \\\\ n_1 \\Phi_0 + n_2 \\Phi_0 &= (n_1 + n_2)\\Phi_0, \\quad I < I_c \\implies I_c - I > 0 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "verified-escrow",
+      "category": "code",
+      "figure": "Pre-Verified Code \u00b7 Ledger",
+      "title": "Verified Escrow & Atomic Settlement",
+      "subtitle": "Pre-verified checked debit, fee split & multi-hop conservation \u2014 blocks Nat underflow bug",
+      "file": "lean_demos/paper_and_core/VerifiedEscrow.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Escrow_CheckedDebit",
+        "Stored.Escrow_FeeSplitConserves",
+        "Stored.Escrow_AtomicTransfer",
+        "Stored.Escrow_BatchConserves",
+        "Stored.Escrow_AuditLogIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{amt} \\le \\text{bal} \\land \\text{fee} \\le \\text{amt} &\\implies (\\text{bal} - \\text{amt}) + (\\text{recv} + \\text{amt} - \\text{fee}) + (\\text{treas} + \\text{fee}) = \\text{bal} + \\text{recv} + \\text{treas} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "verified-rbac-policy",
+      "category": "code",
+      "figure": "Pre-Verified Code \u00b7 Policy",
+      "title": "Verified Access-Control Policy Compiler",
+      "subtitle": "Executable Bool RBAC/ABAC evaluator proving explicit-deny & tenant isolation",
+      "file": "lean_demos/paper_and_core/VerifiedRbacPolicy.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Policy_ExplicitDenyWins",
+        "Stored.Policy_TenantBoundary",
+        "Stored.Policy_ComposedEvalSafe",
+        "Stored.Policy_NoCrossTenantEscalation",
+        "Stored.Policy_VersionMonotone"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{allow} &= (\\neg \\text{explicitDeny}) \\land \\text{sameTenant} \\land (\\text{isAdmin} \\lor \\text{hasGrant}) \\\\ \\text{allow} = \\text{true} &\\implies \\text{explicitDeny} = \\text{false} \\;\\land\\; \\text{sameTenant} = \\text{true} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "verified-packet-parser",
+      "category": "code",
+      "figure": "Pre-Verified Code \u00b7 Parser",
+      "title": "Zero-OOB Binary Frame & Ring-Buffer Code",
+      "subtitle": "Composes header bounds, payload slices & modular wrap \u2014 kills off-by-one CVE",
+      "file": "lean_demos/paper_and_core/VerifiedPacketParser.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Frame_HeaderInBounds",
+        "Stored.Frame_PayloadSliceSafe",
+        "Stored.Frame_RingWrapInBounds",
+        "Stored.Frame_ZeroOobDecode",
+        "Stored.Frame_MagicTagIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{off} + \\text{hdr} + \\text{len} \\le \\text{cap} \\land i < \\text{len} &\\implies \\text{off} + \\text{hdr} + i < \\text{cap} \\\\ 0 < \\text{cap} &\\implies (\\text{head} + \\text{step}) \\bmod \\text{cap} < \\text{cap} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "verified-compiler-opt",
+      "category": "code",
+      "figure": "Pre-Verified Code \u00b7 Compiler",
+      "title": "Verified Compiler Peephole & Folding Pass",
+      "subtitle": "Proves AST rewrite soundness across all inputs \u2014 rejects unsound x/x \u2192 1",
+      "file": "lean_demos/paper_and_core/VerifiedCompilerOpt.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Opt_AddZeroElim",
+        "Stored.Opt_MulTwoShift",
+        "Stored.Opt_DistributeFold",
+        "Stored.Opt_GuardedDivSelf",
+        "Stored.Opt_PipelineSound"
+      ],
+      "equation_latex": "$$\\begin{aligned} 2\\cdot((x + 0) + (0 + y)) &= (x + y) + (x + y) \\\\ 0 < d &\\implies d / d = 1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "plausible-lie",
+      "category": "blind-spots",
+      "figure": "Trap + Fix",
+      "title": "The Plausible Lie (Missing Hypotheses)",
+      "subtitle": "Two textbook-looking Nat claims fail live in Lean; corrected versions admit cleanly",
+      "file": "lean_demos/paper_and_core/PlausibleLie.lean",
+      "theorem_count": 2,
+      "theorems": [
+        "Stored.Fixed_CancelPos",
+        "Stored.Fixed_SubCancelAndScale"
+      ],
+      "equation_latex": "$$\\begin{aligned} k > 0 \\land k a = k b &\\implies a = b \\\\ b \\le a \\land k(a - b) + k b = k c &\\implies a = c \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "poisoned-firewall",
+      "category": "blind-spots",
+      "figure": "Security \u00b7 Firewall",
+      "title": "Poisoned-Lemma Firewall Attack",
+      "subtitle": "Blocks a sorry-backed contradiction and stops downstream reuse before admission",
+      "file": "lean_demos/paper_and_core/PoisonedFirewall.lean",
+      "theorem_count": 2,
+      "theorems": [
+        "Stored.Clean_NonZeroSucc",
+        "Stored.Clean_MulSuccNonZero"
+      ],
+      "equation_latex": "$$\\forall m, n \\in \\mathbb{N}, \\quad n + 1 \\ne 0 \\;\\implies\\; (m + 1)(n + 1) \\ne 0$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "exhaust-case-audit",
+      "category": "blind-spots",
+      "figure": "LLM Blind Spot \u00b7 Edge",
+      "title": "Exhaustive Edge-Case & Boundary Hunter",
+      "subtitle": "Kills two \"almost-true\" LLM inequalities (n=0,1; a=b) & proves universal tight bounds",
+      "file": "lean_demos/paper_and_core/ExhaustCaseAudit.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Edge_SquareGeSelf",
+        "Stored.Edge_MidpointSafe",
+        "Stored.Edge_ClampInRange",
+        "Stored.Edge_ComposedSafeBounds"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\forall n \\in \\mathbb{N},\\; n \\le n^2, &\\quad a \\le b \\implies a \\le a + \\left\\lfloor\\frac{b-a}{2}\\right\\rfloor \\le b \\\\ \\text{lo} \\le \\text{hi} &\\implies \\text{lo} \\le \\text{clamp}(x, \\text{lo}, \\text{hi}) \\le \\text{hi} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cryptographic-mod-arith",
+      "category": "blind-spots",
+      "figure": "LLM Blind Spot \u00b7 Crypto",
+      "title": "Exact Modular & Cryptographic Range Math",
+      "subtitle": "Catches modular carry-overflow fallacy & certifies 2-round affine mixing for all m > 0",
+      "file": "lean_demos/paper_and_core/CryptographicModArith.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Crypto_AddModClosed",
+        "Stored.Crypto_MulModClosed",
+        "Stored.Crypto_ModAddCongr",
+        "Stored.Crypto_LinearMixClosed",
+        "Stored.Crypto_TwoRoundRange"
+      ],
+      "equation_latex": "$$\\begin{aligned} m > 0 &\\implies (a + b) \\bmod m < m \\;\\land\\; (a \\cdot b) \\bmod m < m \\\\ ((a \\bmod m) + (b \\bmod m)) \\bmod m &= (a + b) \\bmod m \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "scheduling-deadlock-free",
+      "category": "blind-spots",
+      "figure": "LLM Blind Spot \u00b7 Concurrency",
+      "title": "Lock-Order Deadlock Freedom & WCET Slack",
+      "subtitle": "Blocks weak lock-rank self-deadlock & certifies zero 3-cycles + deadline schedulability",
+      "file": "lean_demos/paper_and_core/SchedulingDeadlockFree.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Lock_StrictIrrefl",
+        "Stored.Lock_ChainOrder",
+        "Stored.Lock_NoThreeCycle",
+        "Stored.Sched_WcetFitsDeadline",
+        "Stored.Sched_SafeConcurrentPipeline"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\neg(r < r) \\;\\land\\; (r_1 < r_2 < r_3 < r_1 \\implies \\bot) \\\\ c_1 + c_2 + b_{\\text{block}} \\le d &\\implies \\text{WCET schedulable} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "state-machine-liveness",
+      "category": "blind-spots",
+      "figure": "LLM Blind Spot \u00b7 Control",
+      "title": "Autonomous Controller Safety (\u2200 n Steps)",
+      "subtitle": "Inductive state-machine invariant over unbounded steps \u2014 rejects unsafe throttle burn",
+      "file": "lean_demos/paper_and_core/StateMachineLiveness.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ctrl_SafeStep",
+        "Stored.Ctrl_InductiveEnvelope",
+        "Stored.Ctrl_PositiveReserveForever",
+        "Stored.Ctrl_BoostRecovery",
+        "Stored.Ctrl_WatchdogIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} s_{k+1} = s_k + \\text{charge} - \\text{burn}, &\\quad \\text{burn} \\le \\text{charge} \\\\ R \\le s_0 &\\implies \\forall n \\in \\mathbb{N},\\; R \\le s_n \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "sorting-list-invariants",
+      "category": "blind-spots",
+      "figure": "LLM Blind Spot \u00b7 Data Structs",
+      "title": "Verified Functional Data Structures (List)",
+      "subtitle": "Structural induction over two-stack FIFO queue & map pipelines \u2014 zero packet loss",
+      "file": "lean_demos/paper_and_core/SortingListInvariants.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.List_AppendLen",
+        "Stored.List_MapLen",
+        "Stored.List_ReverseLen",
+        "Stored.List_QueueFlushConserves",
+        "Stored.List_PipelineZeroLoss"
+      ],
+      "equation_latex": "$$\\begin{aligned} |\\text{xs} \\mathbin{++} \\text{ys}| = |\\text{xs}| + |\\text{ys}|, &\\quad |\\text{map}\\, f\\, \\text{xs}| = |\\text{xs}| = |\\text{rev}(\\text{xs})| \\\\ |\\text{front} \\mathbin{++} \\text{rev}(\\text{back})| &= |\\text{front}| + |\\text{back}| \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "amm-tower",
+      "category": "killer-apps",
+      "figure": "10-Block Tower",
+      "title": "10-Block AMM Invariant Tower",
+      "subtitle": "6-layer constant-product ($xy \\le k$) tower across 3 models + mid-tower premise surgery",
+      "file": "lean_demos/paper_and_core/AmmTower.lean",
+      "theorem_count": 10,
+      "theorems": [
+        "Stored.Amm_ReservesPos",
+        "Stored.Amm_FeeNetLe",
+        "Stored.Amm_MulMono",
+        "Stored.Amm_QuoteFloorSafe",
+        "Stored.Amm_FeeAdjustedQuote",
+        "Stored.Amm_NoDrainSingle",
+        "Stored.Amm_TwoHopInvariant",
+        "Stored.Amm_NoDrainTwoHop",
+        "Stored.Amm_ProtocolSafety",
+        "Stored.Amm_LpShareConservation"
+      ],
+      "equation_latex": "$$\\begin{aligned} x y &\\le (x + \\Delta x_1 + \\Delta x_2)(y - \\Delta y_1 - \\Delta y_2) \\\\ 0 &< x + \\Delta x_1 + \\Delta x_2 \\;\\land\\; 0 < y - \\Delta y_1 - \\Delta y_2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "quorum-safety",
+      "category": "killer-apps",
+      "figure": "Systems \u00b7 BFT",
+      "title": "BFT Quorum Safety & Off-by-One Trap",
+      "subtitle": "Catches a buggy $2f$ quorum split-brain, then proves $2f+1$ agreement in Lean 4.36",
+      "file": "lean_demos/paper_and_core/QuorumSafety.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Bft_QuorumOverlap",
+        "Stored.Bft_HonestWitness",
+        "Stored.Bft_AgreementSafety",
+        "Stored.Bft_ExactTwoThirdsMargin"
+      ],
+      "equation_latex": "$$\\begin{aligned} q_1, q_2 \\ge 2f + 1 &\\implies (3f + 1) + (f + 1) \\le q_1 + q_2 \\\\ \\text{byz} \\le f &\\implies \\text{byz} < (q_1 + q_2) - (3f + 1) \\\\ 2(3f + 1) &< 3q \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "spec-change-impact",
+      "category": "killer-apps",
+      "figure": "Killer App 1 \u00b7 Spec",
+      "title": "Living Spec & Change-Impact Engine",
+      "subtitle": "7-block robotics safety spec \u2014 click What-If Edit in DAG to test assumption changes in ms",
+      "file": "lean_demos/paper_and_core/SpecChangeImpact.lean",
+      "theorem_count": 7,
+      "theorems": [
+        "Stored.Spec_BrakeMargin",
+        "Stored.Spec_SpeedEnvelope",
+        "Stored.Spec_SafeStopOneStep",
+        "Stored.Spec_MultiStepBarrier",
+        "Stored.Spec_CollisionFree",
+        "Stored.Spec_MissionCertified",
+        "Stored.Spec_TelemetryChecksum"
+      ],
+      "equation_latex": "$$\\begin{aligned} d_{\\text{brake}}(t) + b(t) &\\le d_{\\text{obs}}(t) \\\\ 2 v_{\\max}(t) &< d_{\\text{brake}}(t) \\implies 0 < d_{\\text{obs}}(t) \\;\\land\\; 2v(t) \\le 2v_{\\max}(t) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "swarm-lift",
+      "category": "killer-apps",
+      "figure": "Killer App 2 \u00b7 Swarm",
+      "title": "Multi-Model Swarm Harvest",
+      "subtitle": "3 models prove parallel algebraic branches; fast model harvests all 3 in ~1 ms",
+      "file": "lean_demos/paper_and_core/SwarmLift.lean",
+      "theorem_count": 6,
+      "theorems": [
+        "Stored.Swarm_SquareStep",
+        "Stored.Swarm_SumOddsEqSq",
+        "Stored.Swarm_CubeStep",
+        "Stored.Swarm_DiffSquares",
+        "Stored.Swarm_OddTelescope",
+        "Stored.Swarm_FastModelHarvest"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\sum_{k=0}^{n-1}(2k+1) &= n^2 \\\\ (n+1)^3 &= n^3 + 3n^2 + 3n + 1 \\\\ \\sum_{k=0}^{n}(2k+1) - n^2 &= 2n + 1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "risk-certificate",
+      "category": "killer-apps",
+      "figure": "Killer App 3 \u00b7 Audit",
+      "title": "Cryptographic Risk & Solvency Audit",
+      "subtitle": "150% margin, 20% crash haircut, partial liquidation \u2014 HMAC-signed .olean certificate",
+      "file": "lean_demos/paper_and_core/RiskCertificate.lean",
+      "theorem_count": 6,
+      "theorems": [
+        "Stored.Risk_InitialMargin",
+        "Stored.Risk_HaircutBound",
+        "Stored.Risk_StressSolvent",
+        "Stored.Risk_PartialLiqSafe",
+        "Stored.Risk_ClearinghouseSolvency",
+        "Stored.Risk_FeeCapIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} 3D \\le 2C \\land 4C \\le 5S &\\implies 6D \\le 5S \\implies D < S \\\\ 2\\,\\text{seize} \\le 3\\,\\text{repay} &\\implies 3(D - r) \\le 2(C - s) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "frontier-2026",
+      "category": "scale",
+      "figure": "Frontier \u00b7 2026",
+      "title": "Lyapunov Contraction + Live Corpus",
+      "subtitle": "Proves discrete exponential decay & finite-time settling alongside live GigaLean hits",
+      "file": "lean_demos/paper_and_core/Frontier2026.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Lyap_StepHalves",
+        "Stored.Lyap_IterDecay",
+        "Stored.Lyap_InvariantSublevel",
+        "Stored.Lyap_FiniteTimeSettle"
+      ],
+      "equation_latex": "$$\\begin{aligned} 2^n V(n) &\\le V(0) \\\\ V(0) \\le B &\\implies V(n) \\le B \\\\ V(V(0) + 1) &= 0 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "horizon-20",
+      "category": "scale",
+      "figure": "20-Step Chain",
+      "title": "20-Step Exponential Horizon (2\u00b2\u2070)",
+      "subtitle": "19 cross-model handoffs proving $2^{20}(x_0+1) \\le x_{20}+1$ \u2014 withdraw Step 10 mid-chain",
+      "file": "lean_demos/paper_and_core/Horizon20.lean",
+      "theorem_count": 20,
+      "theorems": [
+        "Stored.Horizon20_S01",
+        "Stored.Horizon20_S02",
+        "Stored.Horizon20_S03",
+        "Stored.Horizon20_S04",
+        "Stored.Horizon20_S05",
+        "Stored.Horizon20_S06",
+        "Stored.Horizon20_S07",
+        "Stored.Horizon20_S08",
+        "Stored.Horizon20_S09",
+        "Stored.Horizon20_S10",
+        "Stored.Horizon20_S11",
+        "Stored.Horizon20_S12",
+        "Stored.Horizon20_S13",
+        "Stored.Horizon20_S14",
+        "Stored.Horizon20_S15",
+        "Stored.Horizon20_S16",
+        "Stored.Horizon20_S17",
+        "Stored.Horizon20_S18",
+        "Stored.Horizon20_S19",
+        "Stored.Horizon20_S20"
+      ],
+      "equation_latex": "$$\\forall i,\\; 2x_i + 1 \\le x_{i+1} \\;\\implies\\; 2^{20}(x_0 + 1) = 1{,}048{,}576\\,(x_0 + 1) \\le x_{20} + 1$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "scale-100",
+      "category": "scale",
+      "figure": "100-Step Scale",
+      "title": "100-Step Cumulative Proof Pipeline",
+      "subtitle": "99 cross-model handoffs in ~14 s \u2014 withdraw Step 50 to retire 51 blocks in milliseconds",
+      "file": "lean_demos/paper_and_core/Scale100.lean",
+      "theorem_count": 100,
+      "theorems": [
+        "Stored.Scale100_S001",
+        "Stored.Scale100_S002",
+        "Stored.Scale100_S003",
+        "Stored.Scale100_S004",
+        "Stored.Scale100_S005",
+        "Stored.Scale100_S006",
+        "Stored.Scale100_S007",
+        "Stored.Scale100_S008",
+        "Stored.Scale100_S009",
+        "Stored.Scale100_S010",
+        "Stored.Scale100_S011",
+        "Stored.Scale100_S012",
+        "Stored.Scale100_S013",
+        "Stored.Scale100_S014",
+        "Stored.Scale100_S015",
+        "Stored.Scale100_S016",
+        "Stored.Scale100_S017",
+        "Stored.Scale100_S018",
+        "Stored.Scale100_S019",
+        "Stored.Scale100_S020",
+        "Stored.Scale100_S021",
+        "Stored.Scale100_S022",
+        "Stored.Scale100_S023",
+        "Stored.Scale100_S024",
+        "Stored.Scale100_S025",
+        "Stored.Scale100_S026",
+        "Stored.Scale100_S027",
+        "Stored.Scale100_S028",
+        "Stored.Scale100_S029",
+        "Stored.Scale100_S030",
+        "Stored.Scale100_S031",
+        "Stored.Scale100_S032",
+        "Stored.Scale100_S033",
+        "Stored.Scale100_S034",
+        "Stored.Scale100_S035",
+        "Stored.Scale100_S036",
+        "Stored.Scale100_S037",
+        "Stored.Scale100_S038",
+        "Stored.Scale100_S039",
+        "Stored.Scale100_S040",
+        "Stored.Scale100_S041",
+        "Stored.Scale100_S042",
+        "Stored.Scale100_S043",
+        "Stored.Scale100_S044",
+        "Stored.Scale100_S045",
+        "Stored.Scale100_S046",
+        "Stored.Scale100_S047",
+        "Stored.Scale100_S048",
+        "Stored.Scale100_S049",
+        "Stored.Scale100_S050",
+        "Stored.Scale100_S051",
+        "Stored.Scale100_S052",
+        "Stored.Scale100_S053",
+        "Stored.Scale100_S054",
+        "Stored.Scale100_S055",
+        "Stored.Scale100_S056",
+        "Stored.Scale100_S057",
+        "Stored.Scale100_S058",
+        "Stored.Scale100_S059",
+        "Stored.Scale100_S060",
+        "Stored.Scale100_S061",
+        "Stored.Scale100_S062",
+        "Stored.Scale100_S063",
+        "Stored.Scale100_S064",
+        "Stored.Scale100_S065",
+        "Stored.Scale100_S066",
+        "Stored.Scale100_S067",
+        "Stored.Scale100_S068",
+        "Stored.Scale100_S069",
+        "Stored.Scale100_S070",
+        "Stored.Scale100_S071",
+        "Stored.Scale100_S072",
+        "Stored.Scale100_S073",
+        "Stored.Scale100_S074",
+        "Stored.Scale100_S075",
+        "Stored.Scale100_S076",
+        "Stored.Scale100_S077",
+        "Stored.Scale100_S078",
+        "Stored.Scale100_S079",
+        "Stored.Scale100_S080",
+        "Stored.Scale100_S081",
+        "Stored.Scale100_S082",
+        "Stored.Scale100_S083",
+        "Stored.Scale100_S084",
+        "Stored.Scale100_S085",
+        "Stored.Scale100_S086",
+        "Stored.Scale100_S087",
+        "Stored.Scale100_S088",
+        "Stored.Scale100_S089",
+        "Stored.Scale100_S090",
+        "Stored.Scale100_S091",
+        "Stored.Scale100_S092",
+        "Stored.Scale100_S093",
+        "Stored.Scale100_S094",
+        "Stored.Scale100_S095",
+        "Stored.Scale100_S096",
+        "Stored.Scale100_S097",
+        "Stored.Scale100_S098",
+        "Stored.Scale100_S099",
+        "Stored.Scale100_S100"
+      ],
+      "equation_latex": "$$\\forall i,\\; f(i) + 1 \\le f(i + 1) \\;\\implies\\; f(0) + 100 \\le f(100)$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "henon-chain",
+      "category": "paper",
+      "figure": "Fig. 1C",
+      "title": "H\u00e9non Map Cross-Model Chain",
+      "subtitle": "Fable 5.2 proves 3 forward-escape lemmas \u2192 recipient invokes result 3 in one step",
+      "file": "lean_demos/paper_and_core/HenonChain.lean",
+      "theorem_count": 4,
+      "theorems": [
+        "Stored.Henon_StepDoubles",
+        "Stored.Henon_IterBound",
+        "Stored.Henon_ForwardEscape",
+        "Stored.Henon_BoundedInSquare"
+      ],
+      "equation_latex": "$$\\begin{aligned} |x_1| &= |x^2 + c - b y| > 2|x| \\\\ |x_n| &\\ge 2^n |x_0| \\implies \\exists n,\\; |x_n| > M \\\\ (\\forall n,\\; |x_n| \\le M) &\\implies |x_0| \\le R \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "withdrawal-diamond",
+      "category": "paper",
+      "figure": "Fig. 5A/B",
+      "title": "Cascade Withdrawal Diamond",
+      "subtitle": "L \u2192 A, L \u2192 B, A & B \u2192 C, plus independent proof D \u2014 withdraw L live",
+      "file": "lean_demos/paper_and_core/WithdrawalDiamond.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.WithdrawDemo_PremiseL",
+        "Stored.WithdrawDemo_LemmaA",
+        "Stored.WithdrawDemo_LemmaB",
+        "Stored.WithdrawDemo_TheoremC",
+        "Stored.WithdrawDemo_IndependentD"
+      ],
+      "equation_latex": "$$\\begin{aligned} (\\forall n,\\; f(n) + 1 \\le f(n+1)) &\\implies f(n) + 2 \\le f(n+2) \\;\\land\\; f(n) + 3 \\le f(n+3) \\\\ \\text{Withdraw}(L) &\\implies \\{L, A, B, C\\}\\text{ retired},\\; D\\text{ survives} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "withdrawal-contract",
+      "category": "paper",
+      "figure": "Supplement \u00b7 Lean",
+      "title": "Formal Withdrawal Contract",
+      "subtitle": "Check the paper's Withdrawal.lean safety & maximality theorems live",
+      "file": "lean_demos/paper_and_core/WithdrawalContract.lean",
+      "theorem_count": 3,
+      "theorems": [
+        "Stored.Vbm_ClosedPath",
+        "Stored.Vbm_WithdrawalSafety",
+        "Stored.Vbm_KeepGreatest"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{Closed}(S) \\land (S \\cap R = \\varnothing) &\\implies \\forall x \\in S,\\; \\text{Reach}(x) \\cap R = \\varnothing \\\\ S \\subseteq \\text{Keep}(\\text{old}, R) &\\quad (\\text{unique maximal safe survivor set}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-sta-timing",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 Chips",
+      "title": "Pipeline Setup & Hold Timing Closure (STA)",
+      "subtitle": "Setup slack + hold-time floor across pipelined registers vs. fast-path hold trap",
+      "file": "lean_demos/hardware/HwStaTiming.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Sta_SetupClosed",
+        "Stored.Hw_Sta_HoldClosed",
+        "Stored.Hw_Sta_TwoStageWindow",
+        "Stored.Hw_Sta_SignoffCert",
+        "Stored.Hw_Sta_PinCountIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} t_{\\text{cq}} + t_{\\text{comb}} + t_{\\text{su}} + t_{\\text{skew}} &\\le T_{\\text{clk}} \\\\ t_{\\text{hold}} + t_{\\text{skew}} &\\le t_{\\text{cq,min}} + t_{\\text{comb,min}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-tolerance-stack",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 MIT CBA",
+      "title": "Digital Fab Tolerance Stack-Up & Clearance",
+      "subtitle": "Worst-case shaft/bore fit + 3-part thermal stack vs. nominal-only interference trap",
+      "file": "lean_demos/hardware/HwToleranceStack.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Tol_ShaftBoreFit",
+        "Stored.Hw_Tol_ThreePartStack",
+        "Stored.Hw_Tol_ThermalStack",
+        "Stored.Hw_Tol_AssemblyCert",
+        "Stored.Hw_Tol_MassBalanceIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} d_{\\text{shaft}} + \\delta_s &\\le d_{\\text{bore}} - \\delta_b \\implies \\text{clearance} \\ge \\delta_s + \\delta_b \\\\ L_{\\text{nom}} + \\Delta L_{\\text{therm}} + \\sum_i \\delta_i &\\le L_{\\text{encl}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-structural-fos",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 MechE",
+      "title": "Beam Bending & Buckling Factor of Safety",
+      "subtitle": "Yield FoS + Euler buckling margin + combined load vs. unfactored yield trap",
+      "file": "lean_demos/hardware/HwStructuralFos.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Struct_YieldFos",
+        "Stored.Hw_Struct_BucklingFos",
+        "Stored.Hw_Struct_CombinedLoad",
+        "Stored.Hw_Struct_Cert",
+        "Stored.Hw_Struct_FastenerCount"
+      ],
+      "equation_latex": "$$\\begin{aligned} F_{\\text{safe}} \\cdot \\sigma_{\\text{applied}} &\\le \\sigma_{\\text{yield}} \\;\\land\\; F_{\\text{safe}} \\cdot P \\le P_{\\text{crit}} \\\\ \\sigma_{\\text{applied}} + \\sigma_{\\text{gust}} &\\le \\sigma_{\\text{allow}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-thermal-margin",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 SoC",
+      "title": "SoC Junction Thermal Budget & Throttling",
+      "subtitle": "T_j = T_amb + P\u00b7R_\u03b8 \u2264 T_max + DVFS throttle safety vs. ambient-spike trap",
+      "file": "lean_demos/hardware/HwThermalMargin.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Therm_JunctionBound",
+        "Stored.Hw_Therm_ThrottleMono",
+        "Stored.Hw_Therm_ThrottleSafe",
+        "Stored.Hw_Therm_DualDieBudget",
+        "Stored.Hw_Therm_FanRpmIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} T_j &= T_{\\text{amb}} + P \\cdot R_{\\theta} \\le T_{j,\\max} \\\\ P_{\\text{throttle}} \\le P_{\\text{nom}} &\\implies T_{\\text{amb}} + P_{\\text{throttle}} R_{\\theta} \\le T_{j,\\max} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-fifo-depth",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 RTL",
+      "title": "Async Clock-Domain FIFO Depth & No-Overflow",
+      "subtitle": "Write-burst sizing + pointer occupancy invariant vs. equal-rate-only trap",
+      "file": "lean_demos/hardware/HwFifoDepth.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Fifo_StepSafe",
+        "Stored.Hw_Fifo_BurstSizing",
+        "Stored.Hw_Fifo_EmptyToBurstSafe",
+        "Stored.Hw_Fifo_TwoBurstCert",
+        "Stored.Hw_Fifo_GrayCodeIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{occ} + w - r &\\le D \\quad (r \\le \\text{occ} + w) \\\\ B_{\\text{burst}} \\cdot (f_w - f_r) &\\le D \\cdot f_w \\implies \\text{zero overflow} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "hw-power-rail-drop",
+      "category": "hardware",
+      "figure": "Hardware \u00b7 PDN",
+      "title": "PDN IR-Drop & Decoupling Noise Margin",
+      "subtitle": "Static IR drop + dynamic droop \u2264 V_margin + decap charge vs. static-only trap",
+      "file": "lean_demos/hardware/HwPowerRailDrop.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Hw_Pdn_TotalDroop",
+        "Stored.Hw_Pdn_DecapCharge",
+        "Stored.Hw_Pdn_VoltageGuard",
+        "Stored.Hw_Pdn_SignoffCert",
+        "Stored.Hw_Pdn_PhaseCountIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} V_{\\text{drop}} = I_{\\text{dyn}} R_{\\text{pdn}} + V_{\\text{noise}}, &\\quad V_{\\text{nom}} - V_{\\text{drop}} \\ge V_{\\min} \\\\ C_{\\text{dec}} \\cdot \\Delta V_{\\max} &\\ge Q_{\\text{step}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-drone-headwind",
+      "category": "aerospace",
+      "figure": "Aerospace \u00b7 Drones",
+      "title": "Drone Headwind Return-to-Home Fuel Reserve",
+      "subtitle": "Asymmetric tailwind/headwind round-trip reserve vs. still-air symmetry trap",
+      "file": "lean_demos/aerospace/AeroDroneHeadwind.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Drone_AsymCost",
+        "Stored.Aero_Drone_ReserveSafe",
+        "Stored.Aero_Drone_TurnaroundGate",
+        "Stored.Aero_Drone_MissionCert",
+        "Stored.Aero_Drone_GpsFrameIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} d_{\\text{out}} \\cdot c_{\\text{tail}} + d_{\\text{ret}} \\cdot c_{\\text{head}} + E_{\\text{res}} &\\le E_{\\text{batt}} \\\\ c_{\\text{head}} > c_{\\text{tail}} &\\implies E_{\\text{roundtrip}} > 2\\,d\\,c_{\\text{tail}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-cobot-iso",
+      "category": "aerospace",
+      "figure": "Robotics \u00b7 ISO 15066",
+      "title": "Cobot ISO/TS 15066 Collision Energy & Torque",
+      "subtitle": "Kinetic energy ceiling + speed-separation distance vs. unguarded payload trap",
+      "file": "lean_demos/aerospace/AeroCobotIso.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Cobot_EnergyCap",
+        "Stored.Aero_Cobot_StopDistance",
+        "Stored.Aero_Cobot_SpeedDerate",
+        "Stored.Aero_Cobot_CellCert",
+        "Stored.Aero_Cobot_EstopIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} m_{\\text{eff}} v^2 &\\le 2 E_{\\text{ISO}}, \\quad F_{\\text{contact}} \\le F_{\\max} \\\\ d_{\\text{react}} + d_{\\text{brake}} &\\le d_{\\text{human}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-rocket-dv",
+      "category": "aerospace",
+      "figure": "Aerospace \u00b7 Launch",
+      "title": "Multi-Stage Rocket Mass Ratio & Liftoff TWR",
+      "subtitle": "Liftoff thrust-to-weight > 1 + propellant mass fraction vs. engine-out trap",
+      "file": "lean_demos/aerospace/AeroRocketDv.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Rocket_LiftoffTwr",
+        "Stored.Aero_Rocket_MassFraction",
+        "Stored.Aero_Rocket_EngineOutSafe",
+        "Stored.Aero_Rocket_LaunchCert",
+        "Stored.Aero_Rocket_StageSumIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} m_0 &= m_{\\text{dry}} + m_{\\text{prop}} + m_{\\text{pay}} \\\\ T_{\\text{thrust}} > m_0 g &\\implies \\text{TWR} > 1 \\;\\land\\; m_{\\text{prop}} \\ge k\\,m_{\\text{dry}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-atc-separation",
+      "category": "aerospace",
+      "figure": "Aerospace \u00b7 ATC",
+      "title": "Air-Traffic Separation & Conflict Buffer",
+      "subtitle": "Horizontal/vertical TCAS separation + closing-speed lookahead vs. single-speed trap",
+      "file": "lean_demos/aerospace/AeroAtcSeparation.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Atc_ClosingSafe",
+        "Stored.Aero_Atc_VerticalSep",
+        "Stored.Aero_Atc_SubHorizon",
+        "Stored.Aero_Atc_CorridorCert",
+        "Stored.Aero_Atc_SquawkIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} |x_A - x_B| \\ge S_h \\;\\lor\\; |z_A - z_B| \\ge S_v \\\\ S_{\\text{init}} - (v_A + v_B)\\,\\Delta t &\\ge S_{\\min} \\implies \\text{conflict-free} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-wing-load",
+      "category": "aerospace",
+      "figure": "Aerospace \u00b7 Airframe",
+      "title": "Wing Load Factor & Structural Gust Envelope",
+      "subtitle": "Maneuver + gust load \u2264 n_limit and 1.5\u00d7 FAA ultimate factor vs. gust-omission trap",
+      "file": "lean_demos/aerospace/AeroWingLoad.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Wing_LimitSum",
+        "Stored.Aero_Wing_FaaUltimate",
+        "Stored.Aero_Wing_UltimateClear",
+        "Stored.Aero_Wing_Cert",
+        "Stored.Aero_Wing_FuelTankIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} n_{\\text{maneuver}} + \\Delta n_{\\text{gust}} &\\le n_{\\text{limit}} \\\\ 3\\,n_{\\text{limit}} &\\le 2\\,n_{\\text{ult}} \\quad (1.5\\times\\text{ FAA ultimate factor}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "aero-landing-runway",
+      "category": "aerospace",
+      "figure": "Aerospace \u00b7 Runway",
+      "title": "Runway Stopping Distance & Wet-Braking Margin",
+      "subtitle": "Air + 1.5\u00d7 wet rollout + margin \u2264 L_runway vs. dry-runway dispatch trap",
+      "file": "lean_demos/aerospace/AeroLandingRunway.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Aero_Runway_WetFactor",
+        "Stored.Aero_Runway_TotalStop",
+        "Stored.Aero_Runway_DryImplied",
+        "Stored.Aero_Runway_DispatchCert",
+        "Stored.Aero_Runway_AltimeterIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} d_{\\text{air}} + d_{\\text{roll,wet}} + d_{\\text{margin}} &\\le L_{\\text{runway}} \\\\ 10\\,d_{\\text{roll,wet}} &= 15\\,d_{\\text{roll,dry}} \\quad (\\text{wet runway } 1.5\\times\\text{ factor}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-infusion-pump",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 MedTech",
+      "title": "Smart Infusion Pump Basal + Bolus Guardrail",
+      "subtitle": "Lockout-bounded PCA bolus count + total dose ceiling vs. missing-lockout overdose trap",
+      "file": "lean_demos/biomed/BioInfusionPump.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Pump_LockoutBound",
+        "Stored.Bio_Pump_DoseCeiling",
+        "Stored.Bio_Pump_PcaSafe",
+        "Stored.Bio_Pump_ShiftCert",
+        "Stored.Bio_Pump_AirSensorIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} r_{\\text{basal}} \\cdot T + n_{\\text{bolus}} \\cdot D_{\\text{bolus}} &\\le D_{\\max} \\\\ n_{\\text{bolus}} \\cdot t_{\\text{lock}} &\\le T \\implies \\text{lockout-bounded delivery} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-radiotherapy",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 Oncology",
+      "title": "Radiotherapy Tumor Floor vs. OAR Ceiling",
+      "subtitle": "Multi-beam tumor prescription floor + organ-at-risk cap vs. beam-overlap hotspot trap",
+      "file": "lean_demos/biomed/BioRadiotherapy.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Rt_TumorFloor",
+        "Stored.Bio_Rt_OarCeiling",
+        "Stored.Bio_Rt_FractionPlan",
+        "Stored.Bio_Rt_PlanCert",
+        "Stored.Bio_Rt_GantryIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\sum_{i=1}^k d_{i,\\text{tumor}} &\\ge D_{\\text{target}} \\\\ \\sum_{i=1}^k d_{i,\\text{OAR}} &\\le D_{\\text{OAR,max}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-renal-dosing",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 Pharma",
+      "title": "Renal Clearance & Pediatric Weight-Band Dosing",
+      "subtitle": "Weight-based dose capped at adult max + CrCl scaling vs. uncapped weight trap",
+      "file": "lean_demos/biomed/BioRenalDosing.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Dose_PediatricCap",
+        "Stored.Bio_Dose_RenalScale",
+        "Stored.Bio_Dose_CombinedSafe",
+        "Stored.Bio_Dose_DailyCert",
+        "Stored.Bio_Dose_LotCheckIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} D_{\\text{ped}} = w \\cdot d_{\\text{mg/kg}} &\\le D_{\\text{adult,cap}} \\\\ D_{\\text{adj}} \\cdot \\text{CrCl}_{\\text{ref}} &\\le D_{\\text{std}} \\cdot \\text{CrCl}_{\\text{pat}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-ventilator-pressure",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 ICU",
+      "title": "ICU Ventilator Plateau Pressure & Tidal Volume",
+      "subtitle": "ARDSNet 6 mL/kg PBW + plateau \u2264 30 + driving pressure \u2264 15 vs. PEEP-omission trap",
+      "file": "lean_demos/biomed/BioVentilatorPressure.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Vent_PlateauCap",
+        "Stored.Bio_Vent_TidalProtective",
+        "Stored.Bio_Vent_PeepHeadroom",
+        "Stored.Bio_Vent_ArdsCert",
+        "Stored.Bio_Vent_O2MixIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} P_{\\text{plat}} &= P_{\\text{PEEP}} + \\Delta P_{\\text{drive}} \\le 30\\;\\text{cmH}_2\\text{O} \\\\ V_T &\\le 6\\cdot \\text{PBW} \\;\\land\\; \\Delta P_{\\text{drive}} \\le 15\\;\\text{cmH}_2\\text{O} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-blood-bank",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 Cold Chain",
+      "title": "Cold-Chain Blood Bank Excursion & Shelf-Life",
+      "subtitle": "Cumulative excursion budget + storage/transit shelf-life vs. single-leg reset trap",
+      "file": "lean_demos/biomed/BioBloodBank.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Cold_CumulExcursion",
+        "Stored.Bio_Cold_ShelfLife",
+        "Stored.Bio_Cold_TempWindow",
+        "Stored.Bio_Cold_ReleaseCert",
+        "Stored.Bio_Cold_UnitCountIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} T_{\\min} \\le T_k \\le T_{\\max}, &\\quad \\sum_j e_j \\le E_{\\text{budget}} \\\\ t_{\\text{store}} + t_{\\text{transit}} &\\le t_{\\text{shelf}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "bio-pacemaker-rate",
+      "category": "biomed",
+      "figure": "Biomed \u00b7 Cardiac",
+      "title": "Pacemaker Upper-Rate & Refractory Lockout",
+      "subtitle": "URI \u2264 cycle \u2264 LRI + AV/PVARP refractory ordering vs. runaway tachycardia trap",
+      "file": "lean_demos/biomed/BioPacemakerRate.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Bio_Pace_CycleBand",
+        "Stored.Bio_Pace_TarpOrdering",
+        "Stored.Bio_Pace_RefractoryClear",
+        "Stored.Bio_Pace_FirmwareCert",
+        "Stored.Bio_Pace_BattIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} T_{\\text{URI}} \\le T_{\\text{cycle}} \\le T_{\\text{LRI}} \\\\ T_{\\text{AV}} + T_{\\text{PVARP}} &\\le T_{\\text{TARP}} \\le T_{\\text{URI}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-grid-n1",
+      "category": "energy",
+      "figure": "Energy \u00b7 Grid",
+      "title": "Grid N\u22121 Contingency & Spinning Reserve",
+      "subtitle": "Surviving loss of the largest generator vs. unbacked nameplate capacity trap",
+      "file": "lean_demos/energy/EngGridN1.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Grid_ReserveCoversLargest",
+        "Stored.Eng_Grid_PeakAdequacy",
+        "Stored.Eng_Grid_N1Secure",
+        "Stored.Eng_Grid_DispatchCert",
+        "Stored.Eng_Grid_FreqBandIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\sum_i G_i - G_{\\max} + R_{\\text{spin}} &\\ge L_{\\text{peak}} \\\\ R_{\\text{spin}} \\ge G_{\\max} \\;\\land\\; \\sum_i G_i \\ge L_{\\text{peak}} &\\implies N{-}1\\text{ secure} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-tieline-thermal",
+      "category": "energy",
+      "figure": "Energy \u00b7 Substation",
+      "title": "Substation Tie-Line Thermal & Flow Conservation",
+      "subtitle": "Kirchhoff flow conservation + thermal conductor ampacity vs. overload reroute trap",
+      "file": "lean_demos/energy/EngTielineThermal.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Tie_FlowConserved",
+        "Stored.Eng_Tie_ThermalBounds",
+        "Stored.Eng_Tie_SafeShift",
+        "Stored.Eng_Tie_SubstationCert",
+        "Stored.Eng_Tie_TapIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} f_1 + f_2 &= L_{\\text{sub}}, \\quad f_1 \\le C_1,\\; f_2 \\le C_2 \\\\ f_1 + f_2 &\\le C_1 + C_2 \\;\\land\\; f_1 + \\Delta f \\le C_1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-bms-thermal",
+      "category": "energy",
+      "figure": "Energy \u00b7 Batteries",
+      "title": "Battery BMS Voltage Window & Cold-Charge Derating",
+      "subtitle": "Li-ion safe operating area (SOA) + cold-temp plating derating vs. fast-charge trap",
+      "file": "lean_demos/energy/EngBmsThermal.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Bms_VoltageWindow",
+        "Stored.Eng_Bms_ColdDerate",
+        "Stored.Eng_Bms_SoaCombined",
+        "Stored.Eng_Bms_PackCert",
+        "Stored.Eng_Bms_CycleIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} V_{\\min} \\le V_{\\text{cell}} \\le V_{\\max}, &\\quad I_{\\text{chg}} \\le I_{\\text{cold}} \\le I_{\\text{nom}} \\\\ T_{\\text{cell}} + \\Delta T_{\\text{run}} &\\le T_{\\text{cutoff}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-ev-pack-balance",
+      "category": "energy",
+      "figure": "Energy \u00b7 EV Pack",
+      "title": "EV Pack Active Balancing & Charge Conservation",
+      "subtitle": "Active charge transfer shrinks spread while conserving total Ah vs. passive-loss trap",
+      "file": "lean_demos/energy/EngEvPackBalance.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Ev_ChargeConserved",
+        "Stored.Eng_Ev_SpreadShrinks",
+        "Stored.Eng_Ev_BalanceStep",
+        "Stored.Eng_Ev_PackCert",
+        "Stored.Eng_Ev_RangeIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} (q_1 - \\delta) + (q_2 + \\delta) &= q_1 + q_2 \\quad (\\delta \\le q_1) \\\\ q_{\\max} - q_{\\min} &\\le \\Delta_{\\text{tol}} \\implies \\text{balanced pack} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-microgrid-island",
+      "category": "energy",
+      "figure": "Energy \u00b7 Microgrid",
+      "title": "Microgrid Islanding & Critical Load Shedding",
+      "subtitle": "Hospital/datacenter critical-load survival during grid outage vs. un-shed blackout trap",
+      "file": "lean_demos/energy/EngMicrogridIsland.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Micro_LoadPartition",
+        "Stored.Eng_Micro_EnergyAutonomy",
+        "Stored.Eng_Micro_IslandBalance",
+        "Stored.Eng_Micro_HospitalCert",
+        "Stored.Eng_Micro_SyncIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} L_{\\text{crit}} + L_{\\text{shed}} &= L_{\\text{total}}, \\quad L_{\\text{crit}} \\le P_{\\text{gen}} + P_{\\text{batt}} \\\\ L_{\\text{crit}} \\cdot t_{\\text{outage}} &\\le E_{\\text{batt}} + E_{\\text{solar}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "eng-solar-inverter",
+      "category": "energy",
+      "figure": "Energy \u00b7 Solar",
+      "title": "Solar Inverter Clipping & Ramp-Rate Ceiling",
+      "subtitle": "DC/AC oversizing clip bound + IEEE 1547 ramp ceiling vs. cloud-transient trap",
+      "file": "lean_demos/energy/EngSolarInverter.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Eng_Sol_ClipBound",
+        "Stored.Eng_Sol_RampEnvelope",
+        "Stored.Eng_Sol_GridCodeSafe",
+        "Stored.Eng_Sol_MultiStepCert",
+        "Stored.Eng_Sol_PfIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} P_{\\text{ac}} &= \\min(P_{\\text{dc}},\\; P_{\\text{rated}}) \\le P_{\\text{rated}} \\\\ |P(t+1) - P(t)| &\\le R_{\\max} \\implies \\text{grid-code ramp safe} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-perm-lattice",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Auth",
+      "title": "Multi-Agent Permission Lattice & Non-Escalation",
+      "subtitle": "Delegated privilege monotonicity across sub-agent chains vs. prompt-injection escalation trap",
+      "file": "lean_demos/ai_safety/AiPermLattice.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Perm_EffectiveClamp",
+        "Stored.Ai_Perm_ChainMonotone",
+        "Stored.Ai_Perm_ZeroEscalation",
+        "Stored.Ai_Perm_GatewayCert",
+        "Stored.Ai_Perm_AuditIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} p_{\\text{child}} &\\le p_{\\text{parent}} \\le p_{\\text{root}} \\\\ p_{\\text{eff}} &= \\min(p_{\\text{req}},\\; p_{\\text{grant}}) \\le p_{\\text{grant}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-spend-tree",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Cost",
+      "title": "Sub-Agent Fan-Out Spend & Token Budget Ceiling",
+      "subtitle": "Hierarchical budget partitioning across parallel sub-agents vs. runaway fan-out trap",
+      "file": "lean_demos/ai_safety/AiSpendTree.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Spend_Partition",
+        "Stored.Ai_Spend_WorkerCaps",
+        "Stored.Ai_Spend_TreeSafe",
+        "Stored.Ai_Spend_BillingCert",
+        "Stored.Ai_Spend_RetryIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} c_{\\text{parent}} + \\sum_{i=1}^k b_i &\\le B_{\\text{root}} \\\\ \\forall i,\\; s_i \\le b_i &\\implies c_{\\text{parent}} + \\sum_{i=1}^k s_i \\le B_{\\text{root}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-tool-sandbox",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Sandbox",
+      "title": "Tool Sandbox Scope & Read-Only Isolation",
+      "subtitle": "Boolean capability firewall blocking writes & network egress vs. allowlist-bypass trap",
+      "file": "lean_demos/ai_safety/AiToolSandbox.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Box_WriteDenied",
+        "Stored.Ai_Box_NetDenied",
+        "Stored.Ai_Box_AllowImpliesSafe",
+        "Stored.Ai_Box_SandboxCert",
+        "Stored.Ai_Box_TimeoutIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{allow}(t) &= (t \\in \\text{RO}) \\land \\neg\\text{write}(t) \\\\ \\text{write}(t) = \\text{true} &\\implies \\text{allow}(t) = \\text{false} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-context-window",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Context",
+      "title": "Context-Window Budget & Prompt Truncation Guard",
+      "subtitle": "Guaranteed system-prompt preservation + output reserve vs. silent system-eviction trap",
+      "file": "lean_demos/ai_safety/AiContextWindow.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Ctx_ReserveHeadroom",
+        "Stored.Ai_Ctx_CompactionSafe",
+        "Stored.Ai_Ctx_NoSystemEvict",
+        "Stored.Ai_Ctx_PackerCert",
+        "Stored.Ai_Ctx_TempIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} T_{\\text{sys}} + T_{\\text{hist}} + T_{\\text{user}} + T_{\\text{out}} &\\le W_{\\max} \\\\ T_{\\text{comp}} \\le T_{\\text{hist}} &\\implies T_{\\text{sys}} + T_{\\text{comp}} + T_{\\text{user}} + T_{\\text{out}} \\le W_{\\max} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-rate-burst",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Rate",
+      "title": "Token-Bucket Rate Limiter & Burst Ceiling",
+      "subtitle": "API burst clamp + multi-tick envelope vs. uncapped refill accumulation trap",
+      "file": "lean_demos/ai_safety/AiRateBurst.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Rate_RefillClamp",
+        "Stored.Ai_Rate_ConsumeStep",
+        "Stored.Ai_Rate_TwoTickEnvelope",
+        "Stored.Ai_Rate_LimiterCert",
+        "Stored.Ai_Rate_JitterIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{tok}' &= \\min(\\text{tok} + r,\\; B_{\\max}) - c \\le B_{\\max} \\\\ \\sum_{k=1}^n c_k &\\le B_{\\max} + n\\cdot r \\quad (\\text{token-bucket envelope}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ai-quorum-approval",
+      "category": "ai-safety",
+      "figure": "AI Safety \u00b7 Quorum",
+      "title": "High-Risk Action M-of-N Human Approval Gate",
+      "subtitle": "Quorum intersection + veto override vs. split-brain majority trap",
+      "file": "lean_demos/ai_safety/AiQuorumApproval.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ai_Quorum_Pigeonhole",
+        "Stored.Ai_Quorum_VetoBlocks",
+        "Stored.Ai_Quorum_OverlapWitness",
+        "Stored.Ai_Quorum_GovernanceCert",
+        "Stored.Ai_Quorum_ExpiryIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} a_{\\text{valid}} \\ge m \\;\\land\\; v_{\\text{veto}} = 0 &\\implies \\text{exec permitted} \\\\ 2m > n \\;\\land\\; |Q_1| \\ge m \\;\\land\\; |Q_2| \\ge m &\\implies |Q_1 \\cap Q_2| \\ge 1 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "zk-r1cs-range",
+      "category": "zk-finance-rf",
+      "figure": "ZK \u00b7 Circuits",
+      "title": "ZK R1CS Bit-Decomposition & Range Soundness",
+      "subtitle": "Booleanity constraints $b_k(1-b_k)=0$ force $x \\in [0, 15]$ vs. under-constrained field trap",
+      "file": "lean_demos/zk_finance_rf/ZkR1csRange.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Zk_R1cs_BoolGate",
+        "Stored.Zk_R1cs_BitBounds",
+        "Stored.Zk_R1cs_Range4Bit",
+        "Stored.Zk_R1cs_CircuitCert",
+        "Stored.Zk_R1cs_WireIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} b_k(1 - b_k) = 0 &\\iff b_k \\in \\{0, 1\\} \\\\ x = b_0 + 2 b_1 + 4 b_2 + 8 b_3 &\\implies 0 \\le x \\le 15 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "zk-merkle-depth",
+      "category": "zk-finance-rf",
+      "figure": "ZK \u00b7 Merkle",
+      "title": "Merkle Inclusion Depth & Nullifier Uniqueness",
+      "subtitle": "Leaf index halving invariant + unique path parity vs. off-by-one depth trap",
+      "file": "lean_demos/zk_finance_rf/ZkMerkleDepth.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Zk_Merkle_ParentBound",
+        "Stored.Zk_Merkle_SiblingParity",
+        "Stored.Zk_Merkle_TwoLevelClimb",
+        "Stored.Zk_Merkle_RootCert",
+        "Stored.Zk_Merkle_NullifierIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\text{idx} < 2^d &\\implies \\text{idx} / 2 < 2^{d-1} \\\\ \\text{nullifier}_1 \\ne \\text{nullifier}_2 &\\implies \\text{no double-spend replay} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ins-reinsurance-layers",
+      "category": "zk-finance-rf",
+      "figure": "Insurance \u00b7 Treaty",
+      "title": "Reinsurance Loss-Layer Waterfall & Conservation",
+      "subtitle": "Exact retention + treaty layer + excess split vs. coverage-gap trap",
+      "file": "lean_demos/zk_finance_rf/InsReinsuranceLayers.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ins_Xol_RetentionCap",
+        "Stored.Ins_Xol_Layer1Cap",
+        "Stored.Ins_Xol_WaterfallExact",
+        "Stored.Ins_Xol_TreatyCert",
+        "Stored.Ins_Xol_PremIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} L &= L_{\\text{ret}} + L_{\\text{layer1}} + L_{\\text{excess}} \\\\ L_{\\text{ret}} \\le A_1, &\\quad L_{\\text{layer1}} \\le C_1 \\implies \\text{zero coverage gap} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "ins-solvency-ratio",
+      "category": "zk-finance-rf",
+      "figure": "Insurance \u00b7 Actuarial",
+      "title": "Actuarial Statutory Reserve & Catastrophe Solvency",
+      "subtitle": "150% Solvency II capital floor + post-catastrophe survival vs. unbuffered ruin trap",
+      "file": "lean_demos/zk_finance_rf/InsSolvencyRatio.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Ins_Solv_Buffer150",
+        "Stored.Ins_Solv_CatShock",
+        "Stored.Ins_Solv_PostCatSolvent",
+        "Stored.Ins_Solv_ActuaryCert",
+        "Stored.Ins_Solv_ClaimsIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} 100 \\cdot E_{\\text{own}} &\\ge 150 \\cdot \\text{SCR} \\quad (\\text{150\\% solvency floor}) \\\\ E_{\\text{own}} - L_{\\text{cat}} &\\ge \\text{SCR} \\implies \\text{post-catastrophe solvent} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "rf-link-budget",
+      "category": "zk-finance-rf",
+      "figure": "Telecom \u00b7 Satcom",
+      "title": "Satellite RF Link Budget & Ka-Band Rain Fade",
+      "subtitle": "Clear-sky EIRP + antenna gain minus path/rain attenuation vs. clear-sky-only trap",
+      "file": "lean_demos/zk_finance_rf/RfLinkBudget.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Rf_Link_ClearSkyMargin",
+        "Stored.Rf_Link_RainFadeBound",
+        "Stored.Rf_Link_StormClosure",
+        "Stored.Rf_Link_SatcomCert",
+        "Stored.Rf_Link_DopplerIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} P_{\\text{rx}} &= P_{\\text{tx}} + G_{\\text{tx}} + G_{\\text{rx}} - L_{\\text{path}} - L_{\\text{rain}} \\\\ P_{\\text{rx}} - N_0 &\\ge \\text{SNR}_{\\min} + M_{\\text{fade}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "rf-spectrum-guard",
+      "category": "zk-finance-rf",
+      "figure": "Telecom \u00b7 5G RF",
+      "title": "5G Adjacent-Channel Guard-Band Non-Overlap",
+      "subtitle": "Strict guard-band separation prevents adjacent-channel interference vs. zero-guard trap",
+      "file": "lean_demos/zk_finance_rf/RfSpectrumGuard.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Rf_Spec_BandOrder",
+        "Stored.Rf_Spec_DisjointPoint",
+        "Stored.Rf_Spec_IsolatedChannels",
+        "Stored.Rf_Spec_FccCert",
+        "Stored.Rf_Spec_PowerIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} f_{1,\\text{hi}} + g_{\\text{band}} &\\le f_{2,\\text{lo}} \\\\ f_{1,\\text{hi}} < f_{2,\\text{lo}} &\\implies [f_{1,\\text{lo}}, f_{1,\\text{hi}}] \\cap [f_{2,\\text{lo}}, f_{2,\\text{hi}}] = \\emptyset \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-hohmann-transfer",
+      "category": "gnc-orbital",
+      "figure": "Orbital \u00b7 Hohmann",
+      "title": "Hohmann Transfer Orbit & Vis-Viva Energy Climb",
+      "subtitle": "Two-burn semi-major axis & exact specific-energy climb vs. single-burn orbit trap",
+      "file": "lean_demos/gnc_orbital/GncHohmannTransfer.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Hoh_SemiMajor",
+        "Stored.Gnc_Hoh_EnergyClimb",
+        "Stored.Gnc_Hoh_TwoBurnDeltaV",
+        "Stored.Gnc_Hoh_TransferCert",
+        "Stored.Gnc_Hoh_PhaseIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} a_{\\text{tr}} &= \\frac{r_1 + r_2}{2}, \\quad r_1 < a_{\\text{tr}} < r_2 \\\\ \\varepsilon_1 = -\\frac{\\mu}{2 r_1} &< \\varepsilon_{\\text{tr}} = -\\frac{\\mu}{r_1 + r_2} < \\varepsilon_2 = -\\frac{\\mu}{2 r_2} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-zermelo-powered-descent",
+      "category": "gnc-orbital",
+      "figure": "GNC \u00b7 Powered Descent",
+      "title": "Powered Descent Glide-Slope & Suicide-Burn Envelope",
+      "subtitle": "Net braking ($a_{\\max} - g$) stopping envelope + landing cone vs. gravity-omission trap",
+      "file": "lean_demos/gnc_orbital/GncZermeloPoweredDescent.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Desc_NetAccel",
+        "Stored.Gnc_Desc_StoppingEnvelope",
+        "Stored.Gnc_Desc_GlideSlopeCorridor",
+        "Stored.Gnc_Desc_TouchdownCert",
+        "Stored.Gnc_Desc_UllageIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} v^2 &\\le 2(a_{\\max} - g)\\,h \\quad (a_{\\max} > g) \\\\ |x| &\\le k\\,h \\implies \\text{inside terminal glide-slope cone} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-prop-nav-intercept",
+      "category": "gnc-orbital",
+      "figure": "GNC \u00b7 Prop Nav",
+      "title": "Proportional Navigation (PN) & 3:1 Maneuver Authority",
+      "subtitle": "Closing-range gate + 3:1 PN acceleration dominance vs. 1:1 saturation trap",
+      "file": "lean_demos/gnc_orbital/GncPropNavIntercept.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Pn_ClosingGate",
+        "Stored.Gnc_Pn_GainAuthority",
+        "Stored.Gnc_Pn_ZemContraction",
+        "Stored.Gnc_Pn_InterceptCert",
+        "Stored.Gnc_Pn_SeekerIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} a_{\\text{cmd}} &= N\\,v_c\\,\\dot{\\lambda}, \\quad a_{\\max} \\ge 3\\,a_T \\\\ R' &= R - v_c\\,\\Delta t < R \\;\\land\\; \\text{ZEM}' \\le \\text{ZEM} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-iss-rendezvous-koz",
+      "category": "gnc-orbital",
+      "figure": "Orbital \u00b7 Rendezvous",
+      "title": "ISS Rendezvous Keep-Out Sphere & Passive-Abort Braking",
+      "subtitle": "200 m Keep-Out Sphere clearance + range-rate braking law vs. unbraked coast trap",
+      "file": "lean_demos/gnc_orbital/GncIssRendezvousKoz.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Rpo_KosClearance",
+        "Stored.Gnc_Rpo_RangeRateLaw",
+        "Stored.Gnc_Rpo_SafeCorridor",
+        "Stored.Gnc_Rpo_DockingGateCert",
+        "Stored.Gnc_Rpo_PlumeIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} r - v_{\\text{rel}}\\,t_{\\text{abort}} &\\ge r_{\\text{KOS}} \\quad (r_{\\text{KOS}} = 200\\;\\text{m}) \\\\ v_{\\text{rel}} \\cdot t_{\\text{abort}} &\\le r - r_{\\text{KOS}} \\implies \\text{passive abort safe} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-attitude-slew-cmg",
+      "category": "gnc-orbital",
+      "figure": "GNC \u00b7 Attitude ADCS",
+      "title": "Spacecraft ADCS Reaction-Wheel Momentum & Sun Keep-Out",
+      "subtitle": "Signed wheel-momentum envelope + optical Sun keep-out cone vs. saturation trap",
+      "file": "lean_demos/gnc_orbital/GncAttitudeSlewCmg.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Adcs_WheelDesatMargin",
+        "Stored.Gnc_Adcs_SunKeepOut",
+        "Stored.Gnc_Adcs_SlewSafe",
+        "Stored.Gnc_Adcs_PointingCert",
+        "Stored.Gnc_Adcs_StarIdIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} |h_w + \\tau\\,\\Delta t| &\\le H_{\\max} \\quad (\\text{zero wheel saturation}) \\\\ \\theta_{\\text{sun}} - \\delta_{\\text{slew}} &\\ge \\theta_{\\text{KOC}} \\implies \\text{star-tracker unblinded} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "gnc-orbital-conjunction",
+      "category": "gnc-orbital",
+      "figure": "Orbital \u00b7 Conjunction",
+      "title": "Orbital Debris 3\u03c3 Conjunction Screening & Avoidance Burn",
+      "subtitle": "Covariance-inflated miss separation + CAM perigee safety vs. nominal-only miss trap",
+      "file": "lean_demos/gnc_orbital/GncOrbitalConjunction.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Gnc_Conj_CombinedRadius",
+        "Stored.Gnc_Conj_RicSeparation",
+        "Stored.Gnc_Conj_CamClearance",
+        "Stored.Gnc_Conj_FleetCert",
+        "Stored.Gnc_Conj_TleIndependent"
+      ],
+      "equation_latex": "$$\\begin{aligned} |\\hat{r}_A - \\hat{r}_B| &\\ge R_{\\text{hard}} + 3\\sigma_A + 3\\sigma_B \\\\ |r_A - \\hat{r}_A| \\le 3\\sigma_A \\land |r_B - \\hat{r}_B| \\le 3\\sigma_B &\\implies |r_A - r_B| \\ge R_{\\text{hard}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-offline-puf",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Offline PUFs",
+      "title": "Distributed Offline PUFs: Fuzzy Extractors & Merkle Commitments",
+      "subtitle": "Eliminating the central CRP database from Physical One-Way Functions (Pappu et al., Science 2002)",
+      "file": "lean_demos/cba_innovations/CbaOfflinePuf.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Puf_NoiseBall",
+        "Stored.Cba_Puf_FuzzyDecodeUnique",
+        "Stored.Cba_Puf_EntropyFloor",
+        "Stored.Cba_Puf_MerkleCapacity",
+        "Stored.Cba_Puf_OfflineAuthCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} d(r_0, r') \\le t \\;\\land\\; d_{\\min} \\ge 2t + 1 &\\implies \\text{unique codeword } c \\text{ recovered from } (r', P) \\\\ H_{\\text{eff}} = H_{\\text{raw}} - \\ell_P \\ge \\lambda, \\quad \\text{idx} < 2^h &\\implies \\text{offline Merkle-rooted PUF auth (zero CRP DB)} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-digital-materials",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Digital Materials",
+      "title": "Digital Cellular Solids & Discrete Lattice Error Correction",
+      "subtitle": "Zero cumulative placement error & reversible voxel mass\u2013stiffness scaling (Cheung 2012; Popescu 2007; Jenett 2020)",
+      "file": "lean_demos/cba_innovations/CbaDigitalMaterials.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_DigMat_SnapUnique",
+        "Stored.Cba_DigMat_ZeroAccumulation",
+        "Stored.Cba_DigMat_LoadBudget",
+        "Stored.Cba_DigMat_ReversibleCount",
+        "Stored.Cba_DigMat_AssemblyCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} |\\delta_i| < \\frac{p}{2} &\\implies \\text{snap-fit resets error to } 0 \\text{ at every joint} \\\\ \\epsilon_{\\text{digital}}(N) = \\epsilon_0 \\ll N\\,\\epsilon_0 &= \\epsilon_{\\text{analog}}(N), \\quad N_{\\text{asm}} + N_{\\text{spare}} = N_{\\text{tot}} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-aqufp-zeptojoule",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Zeptojoule AQFP",
+      "title": "Zeptojoule Computing: Adiabatic Quantum Flux Parametron (AQFP)",
+      "subtitle": "Inverse-time adiabatic dissipation, bit-serial register parity & cryo wall-plug advantage (Blackburn et al., 2024\u20132026)",
+      "file": "lean_demos/cba_innovations/CbaAqufpZeptojoule.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Aqfp_AdiabaticScale",
+        "Stored.Cba_Aqfp_BitSerialParity",
+        "Stored.Cba_Aqfp_FourPhaseOverlap",
+        "Stored.Cba_Aqfp_CryoWallPlugWin",
+        "Stored.Cba_Aqfp_ZeptojouleCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\tau_2 > \\tau_1 > 0 &\\implies E_{\\text{diss}}(\\tau_2) = \\frac{E_0 \\tau_0}{\\tau_2} < \\frac{E_0 \\tau_0}{\\tau_1} = E_{\\text{diss}}(\\tau_1) \\\\ P_{\\text{wall}} = \\text{COP}^{-1}\\,P_{\\text{cold}} < P_{\\text{CMOS}}, &\\quad \\text{parity}(\\text{rot}(s)) = \\text{parity}(s) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-asynchronous-logic-automata",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Async Logic Automata",
+      "title": "Asynchronous Logic Automata: Clock-Free Systolic Computing",
+      "subtitle": "Local handshake token conservation, zero global-clock skew & systolic MAC invariants (Dalrymple 2008; Greenwald 2010)",
+      "file": "lean_demos/cba_innovations/CbaAsynchronousLogicAutomata.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Ala_TokenConserved",
+        "Stored.Cba_Ala_LocalSkewWin",
+        "Stored.Cba_Ala_BackpressureBound",
+        "Stored.Cba_Ala_SystolicMacStep",
+        "Stored.Cba_Ala_SystolicCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} n_{\\text{inflight}} + n_{\\text{delivered}} &= n_{\\text{emitted}}, \\quad 0 \\le q \\le Q_{\\max} \\\\ d_{\\text{local}} < L\\,d_{\\text{local}} = d_{\\text{global}}, &\\quad \\text{acc}_{k+1} = \\text{acc}_k + a_k b_k \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-microfluidic-bubble-logic",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Bubble Logic",
+      "title": "Microfluidic Bubble Logic: Mass-Conserving Matter + Bit Gates",
+      "subtitle": "Dual AND/OR bubble conservation, hydrodynamic routing & toggle flip-flop parity (Prakash & Gershenfeld, Science 2007)",
+      "file": "lean_demos/cba_innovations/CbaMicrofluidicBubbleLogic.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Bub_AndOrConserves",
+        "Stored.Cba_Bub_HydroRouting",
+        "Stored.Cba_Bub_PayloadConserved",
+        "Stored.Cba_Bub_TogglePeriod2",
+        "Stored.Cba_Bub_UniversalCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\mathbb{I}[a] + \\mathbb{I}[b] &= \\mathbb{I}[a \\land b] + \\mathbb{I}[a \\lor b] \\quad (\\text{exact bubble conservation}) \\\\ R_{\\text{occ}} > R_{\\text{empty}} &\\implies Q_{\\text{empty}} > Q_{\\text{occ}}, \\quad s_{n+2} = s_n \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-kirigami-resch-shells",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Kirigami Shells",
+      "title": "Kirigami Corrugations & Resch Tessellations: Flat-Foldable Stiff Shells",
+      "subtitle": "Kawasaki flat-foldability, Euler gluing invariance & folded-plate stiffness gain (Parra Rubio, Demaine, Tachi, Gershenfeld)",
+      "file": "lean_demos/cba_innovations/CbaKirigamiReschShells.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Kiri_KawasakiFlat",
+        "Stored.Cba_Kiri_EulerTileGlue",
+        "Stored.Cba_Kiri_StiffnessGain",
+        "Stored.Cba_Kiri_ShellBearing",
+        "Stored.Cba_Kiri_ShellCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\alpha_1 + \\alpha_3 &= \\alpha_2 + \\alpha_4 = 180^\\circ \\quad (\\text{Kawasaki flat-foldability}) \\\\ h > t > 0 \\implies 12\\,t h^2 > t^3, &\\quad V' - E' + F' = V - E + F \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-electropermanent-magnets",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 EPM Actuators",
+      "title": "Electropermanent Magnetic Connectors & Zero-Static-Power Latching",
+      "subtitle": "Dual-magnet flux cancellation, 4\u00d7 quadratic hold force & energy dominance (Ara Knaian PhD 2010)",
+      "file": "lean_demos/cba_innovations/CbaElectropermanentMagnets.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Epm_FluxStates",
+        "Stored.Cba_Epm_ForceQuadratic",
+        "Stored.Cba_Epm_EnergyBreakeven",
+        "Stored.Cba_Epm_CoilThermalSafe",
+        "Stored.Cba_Epm_DockingCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\Phi_{\\text{on}} = \\Phi_H + \\Phi_S = 2\\Phi, &\\quad \\Phi_{\\text{off}} = \\Phi_H - \\Phi_S = 0 \\\\ F_{\\text{on}} \\propto \\Phi_{\\text{on}}^2 = 4\\Phi^2, &\\quad E_{\\text{pulse}} < P_{\\text{hold}}\\,T \\;\\;(T > T_{\\text{be}}) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-relative-robots-maxl",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Relative Robots",
+      "title": "Recursive Robotic Lattice Assemblers & Distributed MAXL Control",
+      "subtitle": "Exponential recursive parallelism, collision-free voxel reservations & bounded-accel trajectories (Smith 2026; Read 2026)",
+      "file": "lean_demos/cba_innovations/CbaRelativeRobotsMaxl.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Rob_LatticeStep",
+        "Stored.Cba_Rob_RecursiveExp",
+        "Stored.Cba_Rob_DisjointZones",
+        "Stored.Cba_Rob_MaxlAccelBound",
+        "Stored.Cba_Rob_SwarmBuildCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} k \\ge 2 &\\implies 2^k > k + 1 \\quad (\\text{recursive swarm outpaces linear gantry}) \\\\ |v_{n+1} - v_n| \\le a_{\\max}\\,\\Delta t, &\\quad Z_A \\cap Z_B = \\emptyset \\implies \\text{collision-free lattice build} \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-nmr-quantum-search",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 NMR Quantum",
+      "title": "Bulk-Spin NMR Quantum Computing & 1-Query Grover Search",
+      "subtitle": "Exact 4-state amplitude amplification, unitary norm invariance & pseudopure signal isolation (Gershenfeld & Chuang, 1997\u20131998)",
+      "file": "lean_demos/cba_innovations/CbaNmrQuantumSearch.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_Nmr_Grover1Query",
+        "Stored.Cba_Nmr_UnitaryNorm",
+        "Stored.Cba_Nmr_PseudopureCancel",
+        "Stored.Cba_Nmr_CoherenceBudget",
+        "Stored.Cba_Nmr_QuantumSearchCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} \\mathbf{a}_0 = (1,1,1,1) &\\xrightarrow{O} (-1,1,1,1) \\xrightarrow{D:\\; 2\\bar{a}-a_i} (2,0,0,0) \\quad (100\\% \\text{ in 1 query}) \\\\ \\|\\mathbf{a}_1\\|_2^2 = 2^2 + 0 + 0 + 0 &= 4 = \\|\\mathbf{a}_0\\|_2^2, \\quad N_{\\text{gates}}\\,t_g < T_2 \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    },
+    {
+      "id": "cba-internet0-pan",
+      "category": "cba-innovations",
+      "figure": "CBA \u00b7 Internet 0 & PAN",
+      "title": "Internet 0 Physical Packets & Near-Field Intra-Body PAN",
+      "subtitle": "Big-bit reflection immunity, 1/r\u00b3 near-field privacy dropoff & harvested-energy balance (Krikorian 2004; Zimmerman 1996)",
+      "file": "lean_demos/cba_innovations/CbaInternet0Pan.lean",
+      "theorem_count": 5,
+      "theorems": [
+        "Stored.Cba_I0_BigBitImmunity",
+        "Stored.Cba_I0_EndToEndSlot",
+        "Stored.Cba_Pan_CubicPrivacy",
+        "Stored.Cba_Pan_HarvestBalance",
+        "Stored.Cba_I0_PanPhysicalCert"
+      ],
+      "equation_latex": "$$\\begin{aligned} v_{\\text{prop}}\\,T_{\\text{bit}} > 2 L_{\\text{link}} &\\implies \\text{Internet 0 big-bit reflection immunity} \\\\ r_2 \\ge 2 r_1 > 0 \\implies r_2^3 \\ge 8 r_1^3 &\\implies E_{\\text{near}}(r_2) \\le \\tfrac{1}{8} E_{\\text{near}}(r_1) \\end{aligned}$$",
+      "live_url": "https://vbm.gigalean.org"
+    }
+  ]
+}
