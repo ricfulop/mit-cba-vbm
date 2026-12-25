@@ -1,0 +1,54 @@
+name = "vbm-lean-demos"
+version = "0.1.0"
+defaultTargets = [
+  "aerospace",
+  "ai_safety",
+  "biomed",
+  "cba_innovations",
+  "energy",
+  "gnc_orbital",
+  "hardware",
+  "paper_and_core",
+  "physics",
+  "zk_finance_rf",
+]
+
+[[lean_lib]]
+name = "aerospace"
+globs = ["aerospace.+"]
+
+[[lean_lib]]
+name = "ai_safety"
+globs = ["ai_safety.+"]
+
+[[lean_lib]]
+name = "biomed"
+globs = ["biomed.+"]
+
+[[lean_lib]]
+name = "cba_innovations"
+globs = ["cba_innovations.+"]
+
+[[lean_lib]]
+name = "energy"
+globs = ["energy.+"]
+
+[[lean_lib]]
+name = "gnc_orbital"
+globs = ["gnc_orbital.+"]
+
+[[lean_lib]]
+name = "hardware"
+globs = ["hardware.+"]
+
+[[lean_lib]]
+name = "paper_and_core"
+globs = ["paper_and_core.+"]
+
+[[lean_lib]]
+name = "physics"
+globs = ["physics.+"]
+
+[[lean_lib]]
+name = "zk_finance_rf"
+globs = ["zk_finance_rf.+"]

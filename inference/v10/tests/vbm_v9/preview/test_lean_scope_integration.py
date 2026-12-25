@@ -1,4 +1,4 @@
-"""Self-contained live Lean 4.36.0 + vbm_v9.preview integration test.
+"""Self-contained live Lean 4.37.1 + vbm_v9.preview integration test.
 
 Compiles an inline synthetic PreviewProbe.lean tactic and a real three-hop
 compiled .olean DAG in a disposable tmp_path (zero external artifact
@@ -6,7 +6,7 @@ dependencies), then exercises:
 - warm-memo + pre-probe ancestor disk rejection on real compiled .olean files
 - real Lean preview_local closed and no_match events served through
   adapter.serve(..., details=False/True) preserving full stored statements
-- cross-process SQLite WAL withdrawal while a live Lean 4.36.0 worker still
+- cross-process SQLite WAL withdrawal while a live Lean 4.37.1 worker still
   holds all three imported modules open in memory
 - cross-worker cache eviction, WorkerScopeGuard lease invalidation without
   signaling the worker PID, and surviving block preservation after unlinking
@@ -209,7 +209,7 @@ def _parse_preview_events(log: str) -> list[dict]:
 
 @pytest.mark.skipif(
     not DEFAULT_LEAN36.is_file(),
-    reason="local Lean 4.36.0 toolchain unavailable",
+    reason="local Lean 4.37.1 toolchain unavailable",
 )
 def test_real_lean436_three_hop_dag_serve_withdrawal_and_worker_invalidation(
     tmp_path: Path,
@@ -313,7 +313,7 @@ theorem pilotNoMatch : True := by
         probe_olean_sha = file_sha256(tmp_path / "PreviewProbe.olean")
         build = BuildIdentity(
             lean_commit=lean_commit,
-            toolchain="leanprover/lean4:v4.36.0",
+            toolchain="leanprover/lean4:v4.37.1",
             base_manifest_sha256=probe_olean_sha,
             imported_builds=(("PreviewProbe", probe_olean_sha),),
         )

@@ -786,7 +786,7 @@ end ScopeFixture
 
 @pytest.mark.skipif(
     not _NATIVE_BINS_AVAILABLE,
-    reason=f"Native pool test requires Lean binaries in {BIN_DIR} and Lean 4.36.0 at {LEAN_BIN}",
+    reason=f"Native pool test requires Lean binaries in {BIN_DIR} and Lean 4.37.1 at {LEAN_BIN}",
 )
 def test_native_pool_pid_changes_after_controller_and_cross_connection_withdrawal(
     tmp_path: Path,

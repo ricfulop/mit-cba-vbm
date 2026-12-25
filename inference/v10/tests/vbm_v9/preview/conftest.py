@@ -90,7 +90,7 @@ def seed_synthetic_block(
 def default_build() -> BuildIdentity:
     return BuildIdentity(
         lean_commit=vbm_store.LEAN_COMMIT,
-        toolchain="leanprover/lean4:v4.36.0",
+        toolchain="leanprover/lean4:v4.37.1",
         base_manifest_sha256="a" * 64,
         imported_builds=(("Init.Data.Nat.Dvd", "b" * 64),),
     )

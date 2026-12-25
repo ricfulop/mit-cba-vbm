@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build native Lean 4.36.0 VBM v9 verifier binaries on macOS arm64 or Linux aarch64 (DGX Spark).
+# Build native Lean 4.37.1 VBM v9 verifier binaries on macOS arm64 or Linux aarch64 (DGX Spark).
 # Usage: ./scripts/build_lean_daemons.sh [OUT_BIN_DIR] [WORK_PARENT_DIR]
 set -euo pipefail
 
@@ -16,11 +16,11 @@ fi
 
 OUT_BIN="${1:-${VBM_V9_BIN_DIR:-$HOME/.local/share/vbm/v9-bin}}"
 WORK_PARENT="${2:-${TMPDIR:-/tmp}}"
-LEAN_SYSROOT="${VBM_V9_SYSROOT:-${LEAN_SYSROOT:-$HOME/.elan/toolchains/leanprover--lean4---v4.36.0}}"
-EXPECTED_LEAN_COMMIT="611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+LEAN_SYSROOT="${VBM_V9_SYSROOT:-${LEAN_SYSROOT:-$HOME/.elan/toolchains/leanprover--lean4---v4.37.1}}"
+EXPECTED_LEAN_COMMIT="6be762c4573d467cf3159beda61a8e74cc269a36"
 
 if [[ ! -d "$LEAN_SYSROOT" || ! -x "$LEAN_SYSROOT/bin/lean" || ! -x "$LEAN_SYSROOT/bin/lake" ]]; then
-  echo "ERROR: Lean 4.36.0 binaries not found at $LEAN_SYSROOT/bin" >&2
+  echo "ERROR: Lean 4.37.1 binaries not found at $LEAN_SYSROOT/bin" >&2
   exit 1
 fi
 LEAN_SYSROOT="$(cd "$LEAN_SYSROOT" && pwd)"

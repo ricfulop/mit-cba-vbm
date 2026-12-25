@@ -1241,7 +1241,7 @@ def test_v9_version_ua_defaults_and_env_resolution(tmp_path, monkeypatch):
     assert not hasattr(vbm_v9, "VbmV8Controller")
     assert not hasattr(vbm_v9, "VbmV8Status")
 
-    assert DEFAULT_SYSROOT == Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0"
+    assert DEFAULT_SYSROOT == Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.37.1"
     assert DEFAULT_BIN_DIR == Path.home() / ".local" / "share" / "vbm" / "v9-bin"
 
     monkeypatch.delenv("VBM_V9_SYSROOT", raising=False)
@@ -1456,7 +1456,7 @@ def test_build_lean_daemons_script_validates_commit_and_preserves_parent_dir(tmp
     (bad_sysroot / "bin").mkdir(parents=True)
     bad_lean = bad_sysroot / "bin" / "lean"
     bad_lean.write_text(
-        "#!/usr/bin/env bash\necho 'Lean (version 4.36.0, commit 0000000000000000000000000000000000000000, Release)'\n",
+        "#!/usr/bin/env bash\necho 'Lean (version 4.37.1, commit 0000000000000000000000000000000000000000, Release)'\n",
         encoding="utf-8",
     )
     bad_lean.chmod(0o755)
@@ -1480,7 +1480,7 @@ def test_build_lean_daemons_script_validates_commit_and_preserves_parent_dir(tmp
     (good_sysroot / "bin").mkdir(parents=True)
     good_lean = good_sysroot / "bin" / "lean"
     good_lean.write_text(
-        f"#!/usr/bin/env bash\necho 'Lean (version 4.36.0, arm64, commit {LEAN_COMMIT}, Release)'\n",
+        f"#!/usr/bin/env bash\necho 'Lean (version 4.37.1, arm64, commit {LEAN_COMMIT}, Release)'\n",
         encoding="utf-8",
     )
     good_lean.chmod(0o755)

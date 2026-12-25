@@ -1,0 +1,98 @@
+name: Lean 4.37.1 & turbo-lean Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-lean-demos:
+    name: Verify 89 lean_demos (543 theorems)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install bubblewrap, elan (v4.37.1), and turbo-lean
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --no-modify-path --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.local/bin"
+          TMPD=$(mktemp -d)
+          curl -fsSL https://github.com/lfglabs-dev/turbo-lean/releases/download/turbo-lean-bin/turbo-lean-x86_64-linux.tar.gz -o "$TMPD/tl.tar.gz"
+          curl -fsSL https://github.com/lfglabs-dev/turbo-lean/releases/download/turbo-lean-bin/turbo-lean-x86_64-linux.tar.gz.sha256 -o "$TMPD/tl.sha256"
+          (cd "$TMPD" && awk '{print $1 "  tl.tar.gz"}' tl.sha256 | sha256sum -c -)
+          tar -xzf "$TMPD/tl.tar.gz" -C "$TMPD"
+          cp "$(find "$TMPD" -type f -name turbo-lean | head -n 1)" "$HOME/.local/bin/turbo-lean"
+          chmod +x "$HOME/.local/bin/turbo-lean"
+          rm -rf "$TMPD"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Hydrate rolling CAS cache & run audited build on lean_demos
+        working-directory: lean_demos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          turbo-lean --no-telemetry cache pull || true
+          turbo-lean --no-telemetry build --audit
+
+      - name: Publish updated rolling CAS cache on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: lean_demos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: turbo-lean --no-telemetry cache push || true
+
+  verify-vbm-v10:
+    name: Build & test VBM v10 daemons (Lean 4.37.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install bubblewrap, elan (v4.37.1), turbo-lean, and pytest
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --no-modify-path --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.local/bin"
+          TMPD=$(mktemp -d)
+          curl -fsSL https://github.com/lfglabs-dev/turbo-lean/releases/download/turbo-lean-bin/turbo-lean-x86_64-linux.tar.gz -o "$TMPD/tl.tar.gz"
+          curl -fsSL https://github.com/lfglabs-dev/turbo-lean/releases/download/turbo-lean-bin/turbo-lean-x86_64-linux.tar.gz.sha256 -o "$TMPD/tl.sha256"
+          (cd "$TMPD" && awk '{print $1 "  tl.tar.gz"}' tl.sha256 | sha256sum -c -)
+          tar -xzf "$TMPD/tl.tar.gz" -C "$TMPD"
+          cp "$(find "$TMPD" -type f -name turbo-lean | head -n 1)" "$HOME/.local/bin/turbo-lean"
+          chmod +x "$HOME/.local/bin/turbo-lean"
+          rm -rf "$TMPD"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          pip install -q pytest
+
+      - name: Audited turbo-lean build & native daemon tests
+        working-directory: inference/v10
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          (cd lean_v8 && turbo-lean --no-telemetry cache pull || true)
+          (cd lean_v8 && turbo-lean --no-telemetry build --audit)
+          VBM_V9_BIN_DIR="$PWD/.ci-bin" ./scripts/build_lean_daemons.sh
+          VBM_V9_BIN_DIR="$PWD/.ci-bin" PYTHONPATH="$PWD" pytest -q tests/
+
+      - name: Publish rolling CAS cache on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: inference/v10/lean_v8
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: turbo-lean --no-telemetry cache push || true

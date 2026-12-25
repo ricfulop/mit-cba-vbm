@@ -15,3 +15,7 @@ supplementary.log
 supplementary.out
 .DS_Store
 .env
+.lake/
+.test-bin/
+.ci-bin/
+*.tlpack

@@ -1,6 +1,6 @@
 # MIT CBA VBM Interactive Demo Formalizations (`lean_demos/`)
 
-All **89 interactive demos** (**543 kernel-verified Lean 4.36.0 theorems**, zero `sorry`, zero custom axioms) from [`vbm.gigalean.org`](https://vbm.gigalean.org), exported as standalone `.lean` files for public indexing on [`gigalean.org`](https://gigalean.org).
+All **89 interactive demos** (**543 kernel-verified Lean 4.37.1 theorems**, zero `sorry`, zero custom axioms) from [`vbm.gigalean.org`](https://vbm.gigalean.org), exported as standalone `.lean` files for public indexing on [`gigalean.org`](https://gigalean.org).
 
 | Category | Demos | Verified Theorems | Directory |
 | :--- | :---: | :---: | :--- |

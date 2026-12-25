@@ -78,7 +78,7 @@ def _make_fixture_repo(
             False,
         ),
         "lean_v8/lakefile.toml": ('name = "vbm-v8"\nversion = "0.1.0"\n', False),
-        "lean_v8/lean-toolchain": ("leanprover/lean4:v4.36.0\n", False),
+        "lean_v8/lean-toolchain": ("leanprover/lean4:v4.37.1\n", False),
         "lean_v8/VbmV8.lean": ("import VbmV8.Common\n", False),
         "lean_v8/VbmV8/Common.lean": ('def vbmTag : String := "v8-wire"\n', False),
         "tests/vbm_v9/test_runtime_smoke.py": (

@@ -1,6 +1,6 @@
 """Phase 0 parity and adversarial soundness integration tests for VBM v9 Track A.
 
-Auto-discovered by pytest when compiled Lean 4.36.0 binaries exist in DEFAULT_BIN_DIR
+Auto-discovered by pytest when compiled Lean 4.37.1 binaries exist in DEFAULT_BIN_DIR
 (or VBM_V9_BIN_DIR). Tests exact dev.7 receipt parity (Ten.lean + 7 composition forms),
 cascading withdrawal with zero surviving .olean rebuilds, and all 9 adversarial probes.
 """
@@ -57,7 +57,7 @@ pytestmark = pytest.mark.skipif(
     not _BINS_AVAILABLE,
     reason=(
         "Phase 0 integration tests require compiled Lean binaries in "
-        f"{BIN_DIR} and Lean 4.36.0 at {LEAN_BIN}"
+        f"{BIN_DIR} and Lean 4.37.1 at {LEAN_BIN}"
     ),
 )
 

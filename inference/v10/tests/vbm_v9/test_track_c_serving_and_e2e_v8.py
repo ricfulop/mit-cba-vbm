@@ -162,7 +162,7 @@ def _compile_e2e_fixture(tmp_path: Path) -> tuple[Path, list[Path], str]:
 
 @pytest.mark.skipif(
     not _BINS_AVAILABLE,
-    reason=f"Native E2E test requires Lean binaries in {BIN_DIR} and Lean 4.36.0 at {LEAN_BIN}",
+    reason=f"Native E2E test requires Lean binaries in {BIN_DIR} and Lean 4.37.1 at {LEAN_BIN}",
 )
 def test_full_v9_offline_end_to_end_tracks_a_b_c(tmp_path):
     """Offline native E2E: sealed L0 catalog -> Track A T0 daemons -> VbmV9Controller ->
@@ -284,7 +284,7 @@ def test_full_v9_offline_end_to_end_tracks_a_b_c(tmp_path):
 )
 @pytest.mark.skipif(
     not _BINS_AVAILABLE,
-    reason=f"Native E2E test requires Lean binaries in {BIN_DIR} and Lean 4.36.0 at {LEAN_BIN}",
+    reason=f"Native E2E test requires Lean binaries in {BIN_DIR} and Lean 4.37.1 at {LEAN_BIN}",
 )
 def test_full_v8_end_to_end_tracks_a_b_c(tmp_path):
     """End-to-end: Live GigaLean discovery -> TieredPublicCatalog -> Track A T0 daemons ->
