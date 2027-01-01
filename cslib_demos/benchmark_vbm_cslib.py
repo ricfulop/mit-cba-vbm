@@ -34,7 +34,63 @@ from vbm.store import Committer, SQLiteBlockStore
 
 CSLIB_DEMOS_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = CSLIB_DEMOS_DIR / "catalog.json"
-MANIFEST_PATH = CSLIB_DEMOS_DIR / "MANIFEST.json"
+
+_TOPLEVEL_BOUNDARY_RE = re.compile(
+    r"^(?:(?:private|protected|noncomputable|partial|unsafe)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|inductive|structure|class|instance|axiom|end\s+|/-|/--)",
+    re.MULTILINE,
+)
+
+
+def strip_lean_comments(source: str) -> str:
+    """Strip nested Lean block comments (`/- ... -/`) and line comments (`-- ...`)."""
+    out: list[str] = []
+    i = 0
+    n = len(source)
+    block_depth = 0
+    in_str = False
+    while i < n:
+        ch = source[i]
+        nxt = source[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                out.append(" ")
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        if in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        if ch == "-" and nxt == "-":
+            while i < n and source[i] != "\n":
+                i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
 
 _DOMAIN_INDEX = {
     "automata": 0,
@@ -56,7 +112,7 @@ def _domain_embedding(domain: str, theorem_idx: int, dim: int = 16) -> list[floa
 class T0CslibSourceVerifier:
     """Offline T0 verifier confirming each CSLib block comes from a sorry-free `cslib_demos` Lean module."""
 
-    _FORBIDDEN_RE = re.compile(r"\b(?:sorry|admit|axiom)\b")
+    _FORBIDDEN_RE = re.compile(r"\b(?:sorry|admit|axiom|native_decide)\b")
 
     def __init__(self, toolchain: str, cslib_rev: str) -> None:
         self.toolchain = toolchain
@@ -65,8 +121,9 @@ class T0CslibSourceVerifier:
     def check(self, draft: BlockDraft, _deps: list[Block]) -> tuple[bool, Evidence | str]:
         if draft.spec.get("mode") != "cslib_lean_theorem":
             return False, "not a cslib_lean_theorem draft"
-        if self._FORBIDDEN_RE.search(draft.artifact_text):
-            return False, "forbidden sorry/admit/axiom token in Lean artifact"
+        cleaned = strip_lean_comments(draft.artifact_text)
+        if self._FORBIDDEN_RE.search(cleaned):
+            return False, "forbidden sorry/admit/axiom/native_decide token in Lean artifact"
         ev = Evidence(
             tier=Tier.T0_LEAN_KERNEL,
             checker="lean4+cslib",
@@ -79,14 +136,27 @@ class T0CslibSourceVerifier:
         return True, ev
 
 
-def _extract_theorem_snippet(source: str, short_name: str) -> str:
-    pat = re.compile(rf"(?:theorem|lemma)\s+{re.escape(short_name)}\b[^\n]*")
+def extract_theorem_snippet(source: str, short_name: str) -> str:
+    """Extract the full declaration (header + proof body) for `short_name` up to the next top-level item."""
+    pat = re.compile(
+        rf"^(?:(?:private|protected)\s+)?(?:theorem|lemma)\s+{re.escape(short_name)}\b",
+        re.MULTILINE,
+    )
     m = pat.search(source)
     if not m:
-        return f"theorem {short_name} : Prop"
+        raise ValueError(f"Theorem {short_name!r} not found in Lean source")
     start = m.start()
-    end = min(len(source), start + 360)
+    next_m = _TOPLEVEL_BOUNDARY_RE.search(source, m.end())
+    end = next_m.start() if next_m else len(source)
     return source[start:end].strip()
+
+
+def _extract_formal_statement(snippet: str) -> str:
+    """Extract the full declaration signature (up to `:=` or `where`) as a normalized single line."""
+    cleaned = strip_lean_comments(snippet)
+    m = re.search(r":=|\bwhere\b", cleaned)
+    header = cleaned[: m.start()] if m else cleaned
+    return re.sub(r"\s+", " ", header).strip()
 
 
 def run_cslib_vbm_benchmark(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]:
@@ -144,11 +214,15 @@ def run_cslib_vbm_benchmark(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]
 
         for t_idx, full_thm in enumerate(demo["theorems"]):
             short_name = full_thm.rsplit(".", 1)[-1]
-            snippet = _extract_theorem_snippet(src_text, short_name)
+            snippet = extract_theorem_snippet(src_text, short_name)
             deps: list[NodeKey] = []
             for p_name in edge_parents.get(full_thm, []):
-                if p_name in theorem_keys:
-                    deps.append(theorem_keys[p_name])
+                if p_name not in theorem_keys:
+                    raise ValueError(
+                        f"Non-topological dag_edges order in {demo['id']}: parent {p_name!r} "
+                        f"must appear before child {full_thm!r}"
+                    )
+                deps.append(theorem_keys[p_name])
             if not deps:
                 # Attach directly to the domain's CSLib module root(s)
                 if "bisim" in short_name.lower() or "slotrefines" in short_name.lower() or "traceeq" in short_name.lower():
@@ -158,14 +232,15 @@ def run_cslib_vbm_benchmark(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]
 
             alt_proofs: list[list[NodeKey]] = []
             if full_thm == "CslibDemos.Concurrency.twoSlot_traceEq_abstract":
-                # Alternative direct trace-equivalence proof depending only on LTS.Basic (survives Bisimulation retraction)
+                # Synthetic alternative direct-trace proof rooted at LTS.Basic (independent of LTS.Bisimulation;
+                # models surviving a Bisimulation-module retraction via a direct TraceEq/LTS.Basic proof path).
                 alt_proofs = [[alt_lts_key]]
 
             draft = BlockDraft(
                 name=full_thm,
                 kind="theorem",
                 nl_claim=f"{demo['title']} — {short_name} ({short_name.replace('_', ' ')}) [{domain}]",
-                formal_statement=snippet.splitlines()[0],
+                formal_statement=_extract_formal_statement(snippet),
                 interface={"module": demo["module"], "domain": domain},
                 artifact_text=snippet,
                 depends_on=deps,
@@ -225,6 +300,7 @@ def run_cslib_vbm_benchmark(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]
     trace_thm_key = theorem_keys["CslibDemos.Concurrency.twoSlot_traceEq_abstract"]
     mutex_safe_key = theorem_keys["CslibDemos.Concurrency.mutex_safety_invariant"]
     auth_key = theorem_keys["CslibDemos.Automata.authGate_accepts_valid_session"]
+    handshake_key = theorem_keys["CslibDemos.Protocols.handshake_complete_execution"]
     sort_key = theorem_keys["CslibDemos.Algorithms.twoShardSort_time_bound"]
 
     return {
@@ -246,6 +322,7 @@ def run_cslib_vbm_benchmark(catalog_path: Path = CATALOG_PATH) -> dict[str, Any]
             "trace_eq_survived_via_alt": trace_thm_key in report.survived_via_alt,
             "mutex_safety_unaffected": store.get_block(mutex_safe_key[0]).status == "active",
             "automata_unaffected": store.get_block(auth_key[0]).status == "active",
+            "protocols_unaffected": store.get_block(handshake_key[0]).status == "active",
             "algorithms_unaffected": store.get_block(sort_key[0]).status == "active",
         },
     }
@@ -261,6 +338,7 @@ def main() -> int:
     assert ret["trace_eq_survived_via_alt"] is True
     assert ret["mutex_safety_unaffected"] is True
     assert ret["automata_unaffected"] is True
+    assert ret["protocols_unaffected"] is True
     assert ret["algorithms_unaffected"] is True
     return 0
 

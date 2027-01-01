@@ -12,7 +12,7 @@ four core computer-science domains:
 | Automata / Access Control | `CslibDemos.Automata.CsAuthGateDfa` | `Cslib.Automata.DA.FinAcc`, `Acceptor.Accepts`, `FLTS.mtr` | 6 |
 | Concurrency / Refinement | `CslibDemos.Concurrency.CsMutexLts` | `Cslib.LTS`, `LTS.MTr`, `LTS.IsTerminal`, `LTS.IsBisimulation`, `LTS.Bisimilarity`, `LTS.TraceEq` | 7 |
 | Process Calculi / Protocols | `CslibDemos.Protocols.CsHandshakeCcs` | `Cslib.CCS.Process`, `CCS.Act`, `CCS.Tr`, `CCS.lts`, `CCS.Terminated` | 8 |
-| Verified Algorithms / Cost | `CslibDemos.Algorithms.CsVerifiedMergeSort` | `Cslib.Algorithms.Lean.TimeM`, `TimeM.mergeSort`, `mergeSort_correct`, `mergeSort_time`, `TimeM.merge` | 6 |
+| Verified Algorithms / Cost | `CslibDemos.Algorithms.CsVerifiedMergeSort` | `Cslib.Algorithms.Lean.TimeM`, `TimeM.mergeSort`, `mergeSort_sorted`, `mergeSort_perm`, `mergeSort_time`, `TimeM.merge` | 6 |
 
 ## Building & Axiom Audit
 

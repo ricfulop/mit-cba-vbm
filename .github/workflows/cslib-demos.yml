@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "cslib_demos/**"
+      - "vbm/**"
       - "tests/test_cslib_demos.py"
       - ".github/workflows/cslib-demos.yml"
   pull_request:
     paths:
       - "cslib_demos/**"
+      - "vbm/**"
       - "tests/test_cslib_demos.py"
       - ".github/workflows/cslib-demos.yml"
   workflow_dispatch:
@@ -17,10 +19,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: cslib-demos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   verify-cslib-demos:
     name: Build, Axiom-Audit & Benchmark cslib_demos (27 theorems)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +42,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
           "$HOME/.elan/bin/lean" --version
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          pip install -q pytest numpy sympy mpmath networkx
+          pip install -q pytest numpy networkx
 
       - name: Restore cached Lake packages & CSLib .olean build
         uses: actions/cache@v4
@@ -43,7 +50,7 @@ jobs:
           path: |
             cslib_demos/.lake/packages
             cslib_demos/.lake/build
-          key: cslib-demos-${{ runner.os }}-${{ hashFiles('cslib_demos/lean-toolchain', 'cslib_demos/lake-manifest.json') }}
+          key: cslib-demos-${{ runner.os }}-${{ hashFiles('cslib_demos/lean-toolchain', 'cslib_demos/lakefile.toml', 'cslib_demos/lake-manifest.json') }}
           restore-keys: |
             cslib-demos-${{ runner.os }}-
 
@@ -51,6 +58,7 @@ jobs:
         working-directory: cslib_demos
         run: |
           lake exe cache get || true
+          rm -rf "$HOME/.cache/mathlib"
           lake build
 
       - name: Strict kernel axiom audit (27/27 theorems, zero sorryAx)

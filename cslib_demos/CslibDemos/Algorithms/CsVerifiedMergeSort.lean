@@ -4,8 +4,8 @@ import Cslib.Algorithms.Lean.MergeSort.MergeSort
 # VBM CSLib Demo 4: Resource-Bounded Verified Sorting Pipeline
 
 Composes `Cslib.Algorithms.Lean.TimeM`, `Cslib.Algorithms.Lean.TimeM.mergeSort`,
-`mergeSort_correct`, `mergeSort_time`, `sorted_merge`, and `merge_time` into
-reusable VBM-style algorithm certificates:
+`mergeSort_sorted`, `mergeSort_perm`, `mergeSort_time`, `sorted_merge`,
+`merge_perm`, and `merge_time` into reusable VBM-style algorithm certificates:
 
 1. `SortCertificate` & `mergeSort_vbm_certificate`: unified functional +
    comparison-cost certificate (`IsSorted`, `Perm`, length, and `≤ n * ⌈log₂ n⌉`).
@@ -42,13 +42,14 @@ theorem mergeSort_head_is_min {α : Type} [LinearOrder α]
     (xs : List α) (h : α) (tl : List α)
     (heq : (mergeSort xs).ret = h :: tl) :
     ∀ x ∈ xs, h ≤ x := by
+  have hcert := mergeSort_vbm_certificate xs
   intro x hx
   have hmem : x ∈ h :: tl := by
     rw [← heq]
-    exact (mergeSort_perm xs).mem_iff.mpr hx
+    exact hcert.perm.mem_iff.mpr hx
   have hpair : List.Pairwise (· ≤ ·) (h :: tl) := by
     rw [← heq]
-    exact mergeSort_sorted xs
+    exact hcert.sorted
   rcases List.mem_cons.mp hmem with rfl | hxtl
   · exact le_rfl
   · exact (List.pairwise_cons.mp hpair).1 x hxtl
@@ -59,7 +60,8 @@ theorem mergeSort_within_budget {α : Type} [LinearOrder α]
     (xs : List α) (N B : ℕ)
     (hlen : xs.length ≤ N) (hbud : N * Nat.clog 2 N ≤ B) :
     (mergeSort xs).time ≤ B := by
-  have htime : (mergeSort xs).time ≤ xs.length * Nat.clog 2 xs.length := mergeSort_time xs
+  have htime : (mergeSort xs).time ≤ xs.length * Nat.clog 2 xs.length :=
+    (mergeSort_vbm_certificate xs).costBound
   have hclog : Nat.clog 2 xs.length ≤ Nat.clog 2 N := Nat.clog_monotone 2 hlen
   have hmul : xs.length * Nat.clog 2 xs.length ≤ N * Nat.clog 2 N :=
     Nat.mul_le_mul hlen hclog
@@ -75,7 +77,7 @@ def twoShardSort {α : Type} [LinearOrder α] (xs ys : List α) : TimeM ℕ (Lis
 theorem twoShardSort_sorted {α : Type} [LinearOrder α] (xs ys : List α) :
     IsSorted (twoShardSort xs ys).ret := by
   simpa [twoShardSort, TimeM.ret_bind] using
-    sorted_merge (mergeSort_sorted xs) (mergeSort_sorted ys)
+    sorted_merge (mergeSort_vbm_certificate xs).sorted (mergeSort_vbm_certificate ys).sorted
 
 /-- Functional correctness (element conservation) of the composed two-shard pipeline. -/
 theorem twoShardSort_perm {α : Type} [LinearOrder α] (xs ys : List α) :
@@ -84,7 +86,7 @@ theorem twoShardSort_perm {α : Type} [LinearOrder α] (xs ys : List α) :
       ((mergeSort xs).ret ++ (mergeSort ys).ret) :=
     merge_perm (mergeSort xs).ret (mergeSort ys).ret
   have happ : ((mergeSort xs).ret ++ (mergeSort ys).ret).Perm (xs ++ ys) :=
-    (mergeSort_perm xs).append (mergeSort_perm ys)
+    (mergeSort_vbm_certificate xs).perm.append (mergeSort_vbm_certificate ys).perm
   simpa [twoShardSort, TimeM.ret_bind] using hm.trans happ
 
 /-- Exact comparison-cost upper bound for the composed two-shard pipeline. -/
@@ -93,12 +95,14 @@ theorem twoShardSort_time_bound {α : Type} [LinearOrder α] (xs ys : List α) :
       xs.length * Nat.clog 2 xs.length +
       ys.length * Nat.clog 2 ys.length +
       (xs.length + ys.length) := by
-  have htx : (mergeSort xs).time ≤ xs.length * Nat.clog 2 xs.length := mergeSort_time xs
-  have hty : (mergeSort ys).time ≤ ys.length * Nat.clog 2 ys.length := mergeSort_time ys
+  have hcx := mergeSort_vbm_certificate xs
+  have hcy := mergeSort_vbm_certificate ys
+  have htx : (mergeSort xs).time ≤ xs.length * Nat.clog 2 xs.length := hcx.costBound
+  have hty : (mergeSort ys).time ≤ ys.length * Nat.clog 2 ys.length := hcy.costBound
   have htm : (merge (mergeSort xs).ret (mergeSort ys).ret).time ≤
       (mergeSort xs).ret.length + (mergeSort ys).ret.length :=
     merge_time (mergeSort xs).ret (mergeSort ys).ret
-  rw [mergeSort_same_length xs, mergeSort_same_length ys] at htm
+  rw [hcx.sameLength, hcy.sameLength] at htm
   change (mergeSort xs).time +
       ((mergeSort ys).time + (merge (mergeSort xs).ret (mergeSort ys).ret).time) ≤ _
   omega
