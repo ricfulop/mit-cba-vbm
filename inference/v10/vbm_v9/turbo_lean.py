@@ -19,6 +19,7 @@ with ``/tmp -> /private/tmp``). Gracefully degrades when ``turbo-lean`` is not i
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 import json
 import os
@@ -30,6 +31,8 @@ import subprocess
 import tempfile
 import time
 from typing import Any
+
+from .cslib import CslibOverlay, discover_cslib_overlay
 
 DEFAULT_LEAN_TOOLCHAIN = "leanprover/lean4:v4.37.1"
 _MODULE_IDENT_RE = re.compile(r"^[A-Z][A-Za-z0-9_]*$")
@@ -385,11 +388,53 @@ class TurboLeanGate:
         *,
         cache_dir: str | Path | None = None,
         toolchain: str = DEFAULT_LEAN_TOOLCHAIN,
+        lean_paths: Sequence[str | Path] | None = None,
+        cslib_overlay: CslibOverlay | str | Path | None = None,
     ) -> None:
         self._binary = binary or find_turbo_lean_binary()
         self._cache_dir = str(cache_dir) if cache_dir else (os.environ.get("TURBO_LEAN_HOME") or None)
         self._toolchain = toolchain
+        self._cslib_overlay: CslibOverlay | None = None
+        if isinstance(cslib_overlay, CslibOverlay):
+            self._cslib_overlay = cslib_overlay
+        elif cslib_overlay is not None:
+            self._cslib_overlay = discover_cslib_overlay(
+                cslib_overlay,
+                lean_toolchain=toolchain,
+                require_toolchain_match=False,
+            )
+        merged_lp: list[Path] = [Path(p) for p in (lean_paths or ())]
+        if self._cslib_overlay is not None:
+            seen = {p.resolve() for p in merged_lp}
+            for ov_p in self._cslib_overlay.lean_paths:
+                if ov_p.resolve() not in seen:
+                    seen.add(ov_p.resolve())
+                    merged_lp.append(ov_p)
+        self._lean_paths: tuple[Path, ...] = tuple(merged_lp)
         self._version_cache: str | None = None
+
+    def _merge_lean_path_env(
+        self,
+        *,
+        lean_paths: Sequence[str | Path] | None = None,
+        extra_env: dict[str, str] | None = None,
+    ) -> dict[str, str] | None:
+        combined: list[str] = []
+        seen: set[str] = set()
+        for p in (*(lean_paths or ()), *self._lean_paths):
+            sp = str(Path(p))
+            if sp and sp not in seen:
+                seen.add(sp)
+                combined.append(sp)
+        out = dict(extra_env) if extra_env else {}
+        if combined:
+            existing = out.get("LEAN_PATH") or os.environ.get("LEAN_PATH", "")
+            for part in existing.split(os.pathsep):
+                if part and part not in seen:
+                    seen.add(part)
+                    combined.append(part)
+            out["LEAN_PATH"] = os.pathsep.join(combined)
+        return out or None
 
     @property
     def binary(self) -> str | None:
@@ -701,6 +746,7 @@ class TurboLeanGate:
         project_dir: str | Path | None = None,
         decl: str | None = None,
         budget_ms: int = 3000,
+        lean_paths: Sequence[str | Path] | None = None,
         timeout_s: float = 20.0,
     ) -> FalsifyOutcome:
         """Run Lean-kernel-certified counterexample refuter on a conjecture."""
@@ -730,7 +776,12 @@ class TurboLeanGate:
                 cmd.extend(["--decl", decl])
             cmd.append(str(target))
 
-            rc, out, err, elapsed_ms = self._run(cmd, cwd=run_cwd, timeout_s=timeout_s)
+            rc, out, err, elapsed_ms = self._run(
+                cmd,
+                cwd=run_cwd,
+                timeout_s=timeout_s,
+                extra_env=self._merge_lean_path_env(lean_paths=lean_paths),
+            )
             raw = _parse_json_output(out, err)
             verdict = str(raw.get("verdict") or ("error" if rc != 0 and not raw else "unknown")).lower()
             falsified = verdict == "falsified"
@@ -766,6 +817,7 @@ class TurboLeanGate:
         project_dir: str | Path,
         decl: str | None = None,
         untrusted: bool = False,
+        lean_paths: Sequence[str | Path] | None = None,
         timeout_s: float = 60.0,
     ) -> CheckOutcome:
         if not self.available():
@@ -778,7 +830,12 @@ class TurboLeanGate:
             if untrusted:
                 cmd.extend(["--mode", "untrusted"])
             cmd.append(str(file_path))
-            rc, out, err, elapsed_ms = self._run(cmd, cwd=project_dir, timeout_s=timeout_s)
+            rc, out, err, elapsed_ms = self._run(
+                cmd,
+                cwd=project_dir,
+                timeout_s=timeout_s,
+                extra_env=self._merge_lean_path_env(lean_paths=lean_paths),
+            )
             raw = _parse_json_output(out, err)
             ok = bool(raw.get("ok", rc == 0)) if raw else (rc == 0)
             err_msg = None if ok else (str(raw.get("error") or err.strip() or out.strip())[:600] or None)

@@ -12,8 +12,15 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 import os
+from pathlib import Path
 from typing import Any
 
+from .cslib import (
+    CslibOverlay,
+    discover_cslib_overlay,
+    module_hints_cslib,
+    serialize_lake_manifest,
+)
 from .lean_pool import TrialOutcome, VbmLeanVerifierPool, execute_trial_local_path
 from .public_catalog import PublicEntry, SearchPageResult, TieredPublicCatalog
 from .serving import DEFAULT_SPARK_PROFILE, ServingProfile, get_serving_profile
@@ -51,6 +58,10 @@ class VbmV9Status:
     turbo_lean_version: str = ""
     turbo_lean_bwrap: bool = False
     turbo_lean_wired: bool = False
+    cslib_overlay_dir: str | None = None
+    cslib_overlay_ready: bool = False
+    cslib_rev: str | None = None
+    prefer_cslib: bool | None = None
 
 
 class VbmV9Controller:
@@ -71,6 +82,10 @@ class VbmV9Controller:
         turbo_falsify_pre_probe: bool = False,
         turbo_falsify_on_fail: bool = True,
         turbo_quarantine: bool = False,
+        prefer_cslib: bool | None = None,
+        lake_manifest: str | Path | Mapping[str, Any] | None = None,
+        domain: str | None = None,
+        cslib_overlay_dir: str | Path | None = None,
     ) -> None:
         self.pool = pool
         self.store = store
@@ -81,17 +96,60 @@ class VbmV9Controller:
             else get_serving_profile(serving_profile)
         )
         self.telemetry_writer = telemetry_writer
+        pool_overlay: CslibOverlay | None = getattr(pool, "cslib_overlay", None)
+        if pool_overlay is None and cslib_overlay_dir is not None:
+            pool_overlay = discover_cslib_overlay(cslib_overlay_dir)
+        self.cslib_overlay: CslibOverlay | None = pool_overlay
+
         if enable_turbo_lean is None:
             env_flag = (os.environ.get("VBM_TURBO_LEAN_GATE") or "").strip().lower()
             enable_turbo_lean = (turbo_lean_gate is not None) or env_flag in ("1", "true", "yes", "on")
         if enable_turbo_lean and turbo_lean_gate is None:
-            turbo_lean_gate = TurboLeanGate()
+            turbo_lean_gate = TurboLeanGate(
+                lean_paths=(getattr(pool, "lean_paths", None) if pool_overlay is not None else None),
+                cslib_overlay=pool_overlay,
+            )
         self.turbo_lean_gate: TurboLeanGate | None = turbo_lean_gate if enable_turbo_lean else None
         self.turbo_spec_audit = bool(turbo_spec_audit)
         self.turbo_reject_trivial = bool(turbo_reject_trivial)
         self.turbo_falsify_pre_probe = bool(turbo_falsify_pre_probe)
         self.turbo_falsify_on_fail = bool(turbo_falsify_on_fail)
         self.turbo_quarantine = bool(turbo_quarantine)
+
+        self.prefer_cslib: bool | None = (
+            prefer_cslib
+            if prefer_cslib is not None
+            else getattr(catalog, "prefer_cslib", None)
+        )
+        self.domain: str | None = (
+            domain if domain is not None else getattr(catalog, "default_domain", None)
+        )
+        if lake_manifest is not None:
+            self.lake_manifest_json: str | None = serialize_lake_manifest(lake_manifest)
+        elif getattr(catalog, "lake_manifest_json", None):
+            self.lake_manifest_json = catalog.lake_manifest_json
+        elif self.cslib_overlay is not None and self.cslib_overlay.lake_manifest_path is not None:
+            self.lake_manifest_json = serialize_lake_manifest(
+                self.cslib_overlay.lake_manifest_path
+            )
+        else:
+            self.lake_manifest_json = None
+
+    def _effective_cslib_params(
+        self,
+        *,
+        domain: str | None = None,
+        prefer_cslib: bool | None = None,
+        lake_manifest: str | Path | Mapping[str, Any] | None = None,
+    ) -> tuple[str | None, bool | None, str | None]:
+        eff_domain = domain if domain is not None else self.domain
+        eff_prefer = prefer_cslib if prefer_cslib is not None else self.prefer_cslib
+        eff_manifest = (
+            serialize_lake_manifest(lake_manifest)
+            if lake_manifest is not None
+            else self.lake_manifest_json
+        )
+        return eff_domain, eff_prefer, eff_manifest
 
     def discover_public(
         self,
@@ -101,6 +159,10 @@ class VbmV9Controller:
         held: Sequence[str] = (),
         use_gigalean: bool = True,
         repo: str | None = None,
+        domain: str | None = None,
+        prefer_cslib: bool | None = None,
+        lake_manifest: str | Path | Mapping[str, Any] | None = None,
+        use_hybrid: bool = False,
         limit: int = 6,
     ) -> tuple[SearchPageResult, tuple[PublicEntry, ...]]:
         """Run L0 local page search + optional L1 live GigaLean discovery (strictly held-filtered)."""
@@ -109,8 +171,20 @@ class VbmV9Controller:
         )
         l1_hits: tuple[PublicEntry, ...] = ()
         if use_gigalean and self.catalog.mode == "hybrid_live":
+            eff_domain, eff_prefer, eff_manifest = self._effective_cslib_params(
+                domain=domain,
+                prefer_cslib=prefer_cslib,
+                lake_manifest=lake_manifest,
+            )
             l1_hits = self.catalog.discover_gigalean(
-                query, held=held, repo=repo, limit=limit
+                query,
+                held=held,
+                repo=repo,
+                domain=eff_domain,
+                prefer_cslib=eff_prefer,
+                lake_manifest=eff_manifest,
+                use_hybrid=use_hybrid,
+                limit=limit,
             )
         return l0_page, l1_hits
 
@@ -121,10 +195,24 @@ class VbmV9Controller:
         held: Sequence[str] = (),
         allow_remote: bool = True,
         repo: str | None = None,
+        domain: str | None = None,
+        prefer_cslib: bool | None = None,
+        lake_manifest: str | Path | Mapping[str, Any] | None = None,
     ) -> list[PublicEntry]:
         """Resolve one or more missing public names via L0 O(1) lookup + batched L1 GigaLean."""
+        eff_domain, eff_prefer, eff_manifest = self._effective_cslib_params(
+            domain=domain,
+            prefer_cslib=prefer_cslib,
+            lake_manifest=lake_manifest,
+        )
         return self.catalog.resolve_missing(
-            missing_names, held=held, allow_remote=allow_remote, repo=repo
+            missing_names,
+            held=held,
+            allow_remote=allow_remote,
+            repo=repo,
+            domain=eff_domain,
+            prefer_cslib=eff_prefer,
+            lake_manifest=eff_manifest,
         )
 
     def prove_and_admit(
@@ -285,10 +373,15 @@ class VbmV9Controller:
         *,
         ident: str = "vbm_goal",
         policy: str = "default",
+        base_import: str | None = None,
     ) -> SpecAuditOutcome:
         """Run turbo-lean anti-vacuity / tautology audit on a statement or Lean snippet."""
-        gate = self.turbo_lean_gate or TurboLeanGate()
-        snippet = statement_to_theorem_snippet(statement, ident=ident)
+        gate = self.turbo_lean_gate or TurboLeanGate(
+            lean_paths=(getattr(self.pool, "lean_paths", None) if self.cslib_overlay is not None else None),
+            cslib_overlay=self.cslib_overlay,
+        )
+        imp = base_import if module_hints_cslib(base_import) else None
+        snippet = statement_to_theorem_snippet(statement, ident=ident, import_header=imp)
         return gate.audit_spec(snippet, policy=policy)
 
     def falsify_conjecture(
@@ -297,11 +390,21 @@ class VbmV9Controller:
         *,
         ident: str = "vbm_goal",
         budget_ms: int = 3000,
+        base_import: str | None = None,
     ) -> FalsifyOutcome:
         """Run turbo-lean Lean-kernel-certified counterexample search on a statement or snippet."""
-        gate = self.turbo_lean_gate or TurboLeanGate()
-        snippet = statement_to_theorem_snippet(statement, ident=ident)
-        return gate.falsify(snippet, budget_ms=budget_ms)
+        gate = self.turbo_lean_gate or TurboLeanGate(
+            lean_paths=(getattr(self.pool, "lean_paths", None) if self.cslib_overlay is not None else None),
+            cslib_overlay=self.cslib_overlay,
+        )
+        imp = base_import if module_hints_cslib(base_import) else None
+        snippet = statement_to_theorem_snippet(statement, ident=ident, import_header=imp)
+        lp = (
+            getattr(self.pool, "lean_paths", None)
+            if (self.cslib_overlay is not None or module_hints_cslib(base_import))
+            else None
+        )
+        return gate.falsify(snippet, budget_ms=budget_ms, lean_paths=lp)
 
     def quarantine_verify(
         self,
@@ -365,10 +468,19 @@ class VbmV9Controller:
         current_allowed: Sequence[str] = (),
         held: Sequence[str] = (),
         repo: str | None = None,
+        domain: str | None = None,
+        prefer_cslib: bool | None = None,
+        lake_manifest: str | Path | Mapping[str, Any] | None = None,
         max_queries: int = 10,
         allow_remote: bool = True,
+        use_gigalean_subgoal_rpc: bool | None = None,
     ) -> tuple[list[PublicEntry], int]:
         """P1: Mid-proof subgoal-triggered public lemma retrieval (held-filtered, circuit-breaker protected)."""
+        eff_domain, eff_prefer, eff_manifest = self._effective_cslib_params(
+            domain=domain,
+            prefer_cslib=prefer_cslib,
+            lake_manifest=lake_manifest,
+        )
         return self.catalog.subgoal_retrieve(
             goal_statement,
             stuck_subgoal=stuck_subgoal,
@@ -376,8 +488,12 @@ class VbmV9Controller:
             current_allowed=current_allowed,
             held=held,
             repo=repo,
+            domain=eff_domain,
+            prefer_cslib=eff_prefer,
+            lake_manifest=eff_manifest,
             max_queries=max_queries,
             allow_remote=allow_remote,
+            use_gigalean_subgoal_rpc=use_gigalean_subgoal_rpc,
         )
 
     def verify_speculative_helper(
@@ -477,4 +593,16 @@ class VbmV9Controller:
             turbo_lean_version=probe_gate.version() if tl_avail else "",
             turbo_lean_bwrap=probe_gate.has_bwrap() if tl_avail else False,
             turbo_lean_wired=self.turbo_lean_gate is not None and tl_avail,
+            cslib_overlay_dir=(
+                str(self.cslib_overlay.root) if self.cslib_overlay is not None else None
+            ),
+            cslib_overlay_ready=(
+                bool(self.cslib_overlay.has_cslib_olean)
+                if self.cslib_overlay is not None
+                else False
+            ),
+            cslib_rev=(
+                self.cslib_overlay.cslib_rev if self.cslib_overlay is not None else None
+            ),
+            prefer_cslib=self.prefer_cslib,
         )
