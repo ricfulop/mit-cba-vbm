@@ -25,11 +25,12 @@ from typing import Any, Literal
 
 from .cslib import (
     CSLIB_REPO,
+    is_cslib_core_repo,
     module_hints_cslib,
     resolve_prefer_cslib,
     serialize_lake_manifest,
 )
-from .gigalean_client import GigaLeanClient, GigaLeanHit
+from .gigalean_client import GigaLeanClient, GigaLeanHit, StaleSnapshotError
 from .v10 import extract_missing_lemma_queries
 
 CatalogMode = Literal["hybrid_live", "sealed_offline"]
@@ -362,8 +363,10 @@ class TieredPublicCatalog:
             and allow_remote
             and self.mode == "hybrid_live"
             and self.gigalean is not None
-            and not self.remote_circuit_open
         ):
+            if self.remote_circuit_open:
+                self._remote_fallback_count += 1
+                return resolved
             eff_domain, eff_prefer, eff_manifest = self._resolve_cslib_ctx(
                 domain=domain,
                 prefer_cslib=prefer_cslib,
@@ -391,6 +394,8 @@ class TieredPublicCatalog:
                     exclude_private=True,
                 )
                 self._record_remote_success()
+            except StaleSnapshotError:
+                raise
             except Exception:
                 self._record_remote_failure()
                 return resolved
@@ -401,7 +406,13 @@ class TieredPublicCatalog:
                     and item.qualified_name not in held_set
                 ):
                     item_repo = item.repo or eff_repo
-                    is_cslib = item_repo.strip().lower() == CSLIB_REPO
+                    repo_low = item_repo.strip().lower()
+                    is_mathlib = repo_low in (
+                        "leanprover/lean4",
+                        "leanprover-community/mathlib4",
+                        "leanprover-community/batteries",
+                    )
+                    is_cslib = is_cslib_core_repo(item_repo)
                     resolved.append(
                         PublicEntry(
                             name=item.qualified_name,
@@ -412,8 +423,9 @@ class TieredPublicCatalog:
                             trust_tier="T5_GIGALEAN_HINT",
                             snapshot_id=batch_res.snapshot_id,
                             head_sha=item.head_sha,
+                            is_mathlib_core=is_mathlib,
                             is_cslib_core=is_cslib,
-                            is_foundation_core=is_cslib,
+                            is_foundation_core=is_mathlib or (is_cslib and cslib_active),
                         )
                     )
         return resolved
@@ -440,6 +452,8 @@ class TieredPublicCatalog:
         `domain`, and inline `lake_manifest` through both local query extraction and remote
         single-RTT `gigalean_subgoal_retrieve` calls. Returns `(entries, query_count)`.
         """
+        if int(max_queries) <= 0:
+            return [], 0
         eff_domain, eff_prefer, eff_manifest = self._resolve_cslib_ctx(
             domain=domain,
             prefer_cslib=prefer_cslib,
@@ -496,32 +510,39 @@ class TieredPublicCatalog:
         resolved_names = {e.name for e in entries}
         unresolved = [q for q in queries if q not in resolved_names]
 
-        should_call_subgoal_rpc = (
-            can_use_subgoal_rpc
-            and not self.remote_circuit_open
-            and (
-                use_gigalean_subgoal_rpc is True
-                or (
-                    use_gigalean_subgoal_rpc is None
-                    and (
-                        cslib_active
-                        or bool(unresolved)
-                        or (not queries and bool((goal_statement or "").strip() or (stuck_subgoal or "").strip()))
-                    )
+        has_context_text = bool(
+            (goal_statement or "").strip()
+            or (stuck_subgoal or "").strip()
+            or failed_blob.strip()
+        )
+        wants_subgoal_rpc = can_use_subgoal_rpc and (
+            use_gigalean_subgoal_rpc is True
+            or (
+                use_gigalean_subgoal_rpc is None
+                and (
+                    cslib_active
+                    or bool(unresolved)
+                    or (not queries and has_context_text)
                 )
             )
         )
         query_count = len(queries)
-        if should_call_subgoal_rpc:
-            eff_repo = repo
-            if eff_repo is None and not cslib_active and self.default_repo != "leanprover/lean4":
+        if wants_subgoal_rpc and self.remote_circuit_open:
+            self._remote_fallback_count += 1
+            return entries, query_count
+        if wants_subgoal_rpc:
+            if repo is not None:
+                eff_repo: str | None = repo
+            elif self.default_repo != "leanprover/lean4":
                 eff_repo = self.default_repo
+            else:
+                eff_repo = None
             try:
                 rpc_res = subgoal_rpc(
                     goal_statement=goal_statement,
                     diagnostic=stuck_subgoal,
                     failed_code=failed_blob,
-                    queries=unresolved or queries or None,
+                    queries=unresolved or None,
                     max_queries=max(1, min(16, int(max_queries))),
                     repo=eff_repo,
                     domain=eff_domain,
@@ -530,6 +551,8 @@ class TieredPublicCatalog:
                     exclude_private=True,
                 )
                 self._record_remote_success()
+            except StaleSnapshotError:
+                raise
             except Exception:
                 self._record_remote_failure()
                 return entries, query_count
@@ -593,17 +616,27 @@ class TieredPublicCatalog:
             eff_repo = self.default_repo
 
         manifest_sig = (
-            hashlib.sha256(eff_manifest.encode("utf-8")).hexdigest()[:12]
+            hashlib.sha256(eff_manifest.encode("utf-8")).hexdigest()
             if eff_manifest
             else ""
         )
+        eff_domain_norm = (eff_domain or "").strip().lower()
+        eff_prefer_mathlib: bool | None = (
+            (True if prefer_mathlib is None else bool(prefer_mathlib))
+            if use_hybrid
+            else (bool(prefer_mathlib) if prefer_mathlib is not None else None)
+        )
+        eff_limit = max(1, int(limit))
+        prev_pin = self.gigalean.pinned_snapshot_id
         cache_key = (
-            self.gigalean.pinned_snapshot_id,
+            prev_pin,
             eff_repo or "",
-            eff_domain or "",
+            eff_domain_norm,
+            eff_prefer_mathlib,
             eff_prefer,
             manifest_sig,
             bool(use_hybrid),
+            eff_limit,
             query.strip(),
         )
         cached = self._remote_cache.get(cache_key)
@@ -612,7 +645,7 @@ class TieredPublicCatalog:
             entries = cached
         elif self.remote_circuit_open:
             self._remote_fallback_count += 1
-            return tuple(self._score_local(query, held_set)[:limit])
+            return tuple(self._score_local(query, held_set)[:eff_limit])
         else:
             try:
                 if use_hybrid and callable(getattr(self.gigalean, "hybrid_search", None)):
@@ -620,12 +653,12 @@ class TieredPublicCatalog:
                         query,
                         domain=eff_domain,
                         repo=eff_repo,
-                        prefer_mathlib=True if prefer_mathlib is None else bool(prefer_mathlib),
+                        prefer_mathlib=bool(eff_prefer_mathlib),
                         prefer_cslib=eff_prefer,
                         lake_manifest=eff_manifest,
                         exclude_private=True,
                         include_upstream=False,
-                        limit=limit,
+                        limit=eff_limit,
                     )
                     self._record_remote_success()
                     seen_names: set[str] = set()
@@ -640,12 +673,12 @@ class TieredPublicCatalog:
                         "repo": eff_repo,
                         "exclude_private": True,
                         "include_upstream": False,
-                        "limit": limit,
+                        "limit": eff_limit,
                     }
                     if eff_domain is not None:
                         search_kwargs["domain"] = eff_domain
-                    if prefer_mathlib is not None:
-                        search_kwargs["prefer_mathlib"] = bool(prefer_mathlib)
+                    if eff_prefer_mathlib is not None:
+                        search_kwargs["prefer_mathlib"] = eff_prefer_mathlib
                     if eff_prefer is not None:
                         search_kwargs["prefer_cslib"] = bool(eff_prefer)
                     if eff_manifest is not None:
@@ -654,23 +687,33 @@ class TieredPublicCatalog:
                     self._record_remote_success()
                     raw_hits = list(res.hits)
                     snap_id = res.snapshot_id
+            except StaleSnapshotError:
+                raise
             except Exception:
                 self._record_remote_failure()
-                return tuple(self._score_local(query, held_set)[:limit])
+                return tuple(self._score_local(query, held_set)[:eff_limit])
+            if prev_pin is not None and snap_id is not None and snap_id != prev_pin:
+                raise StaleSnapshotError(
+                    f"GigaLean snapshot drifted during discover_gigalean: "
+                    f"pinned={prev_pin!r}, live={snap_id!r}"
+                )
             built = [
                 self._hit_to_entry(h, snap_id)
                 for h in raw_hits
                 if h.name and not getattr(h, "is_private", False)
             ]
             entries = tuple(built)
+            write_snap = self.gigalean.pinned_snapshot_id
             self._remote_cache[
                 (
-                    snap_id,
+                    write_snap,
                     eff_repo or "",
-                    eff_domain or "",
+                    eff_domain_norm,
+                    eff_prefer_mathlib,
                     eff_prefer,
                     manifest_sig,
                     bool(use_hybrid),
+                    eff_limit,
                     query.strip(),
                 )
             ] = entries
@@ -686,7 +729,7 @@ class TieredPublicCatalog:
                 out.append(local)
             else:
                 out.append(entry)
-        return tuple(out[:limit])
+        return tuple(out[:eff_limit])
 
     @staticmethod
     def _hit_to_entry(hit: GigaLeanHit, snapshot_id: str | None) -> PublicEntry:

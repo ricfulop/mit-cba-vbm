@@ -451,7 +451,7 @@ class GigaLeanClient:
             sorry_free = bool(sorry_free_raw) if isinstance(sorry_free_raw, bool) else None
             is_mathlib = bool(h.get("is_mathlib_core", False))
             is_cslib = bool(h.get("is_cslib_core", False))
-            is_foundation = bool(h.get("is_foundation_core", is_mathlib or is_cslib))
+            is_foundation = bool(h.get("is_foundation_core", is_mathlib))
             hits.append(
                 GigaLeanHit(
                     name=name,
@@ -643,7 +643,21 @@ class GigaLeanClient:
             default_repo=repo or "",
             exclude_private=exclude_private,
         )
-        per_q = tuple(r for r in (data.get("results") or []) if isinstance(r, dict))
+        raw_per_q = data.get("results") or []
+        per_q_list: list[dict[str, Any]] = []
+        for r in raw_per_q:
+            if not isinstance(r, dict):
+                continue
+            if exclude_private and isinstance(r.get("hits"), list):
+                filtered_hits = [
+                    h
+                    for h in r["hits"]
+                    if not (isinstance(h, dict) and bool(h.get("is_private", False)))
+                ]
+                per_q_list.append({**r, "hits": filtered_hits})
+            else:
+                per_q_list.append(dict(r))
+        per_q = tuple(per_q_list)
         resp_prefer_cslib = (
             bool(data["prefer_cslib"]) if isinstance(data.get("prefer_cslib"), bool) else None
         )

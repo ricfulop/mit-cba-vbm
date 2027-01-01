@@ -63,11 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     p_qs.add_argument("--domain", default=None, help="Optional canonical GigaLean domain slug")
     p_qs.add_argument(
         "--prefer-cslib",
-        nargs="?",
-        const="true",
         default="auto",
         choices=("auto", "true", "false"),
-        help="Override leanprover/cslib core boosting (default: auto; bare flag enables true)",
+        help="Override leanprover/cslib core boosting: auto (default), true, or false",
     )
     p_qs.add_argument(
         "--lake-manifest",
@@ -85,11 +83,9 @@ def main(argv: list[str] | None = None) -> int:
     p_gh.add_argument("--domain", default=None)
     p_gh.add_argument(
         "--prefer-cslib",
-        nargs="?",
-        const="true",
         default="auto",
         choices=("auto", "true", "false"),
-        help="Override leanprover/cslib core boosting (default: auto; bare flag enables true)",
+        help="Override leanprover/cslib core boosting: auto (default), true, or false",
     )
     p_gh.add_argument(
         "--lake-manifest",
@@ -111,11 +107,9 @@ def main(argv: list[str] | None = None) -> int:
     p_gs.add_argument("--domain", default=None)
     p_gs.add_argument(
         "--prefer-cslib",
-        nargs="?",
-        const="true",
         default="auto",
         choices=("auto", "true", "false"),
-        help="Override leanprover/cslib core boosting (default: auto; bare flag enables true)",
+        help="Override leanprover/cslib core boosting: auto (default), true, or false",
     )
     p_gs.add_argument(
         "--lake-manifest",

@@ -26,7 +26,12 @@ from pathlib import Path
 import re
 from typing import Any
 
-from .protocol import DEFAULT_LEAN_TOOLCHAIN, normalize_lean_toolchain, resolve_sysroot
+from .protocol import (
+    DEFAULT_LEAN_TOOLCHAIN,
+    normalize_lean_toolchain,
+    resolve_sysroot,
+    toolchain_from_sysroot,
+)
 
 CSLIB_REPO = "leanprover/cslib"
 CSLIB_CORE_REPOS: frozenset[str] = frozenset({"leanprover/cslib"})
@@ -145,7 +150,7 @@ def serialize_lake_manifest(
     doc = load_lake_manifest_dict(lake_manifest, strict=True)
     if doc is None:
         return None
-    compact = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+    compact = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     size = len(compact.encode("utf-8"))
     if size > max_bytes:
         raise ValueError(
@@ -292,42 +297,50 @@ def _dir_has_module_olean(lib_dir: Path, root_mod: str) -> bool:
     return False
 
 
+def _is_dangling_symlink(path: Path) -> bool:
+    return path.is_symlink() and not path.exists()
+
+
 def _overlay_links_intact(packages_dir: Path) -> bool:
-    """Return False if any package symlink inside `.lake/packages` is dangling."""
+    """Return False if any package or build-lib symlink inside `.lake/packages` is dangling."""
+    if _is_dangling_symlink(packages_dir):
+        return False
     if not packages_dir.exists():
-        return not packages_dir.is_symlink()
-    if packages_dir.is_symlink() and not packages_dir.is_dir():
+        return True
+    if not packages_dir.is_dir():
         return False
     try:
         for entry in packages_dir.iterdir():
-            if entry.is_symlink() and not entry.exists():
+            if _is_dangling_symlink(entry):
                 return False
             if entry.is_dir():
                 for child in entry.iterdir():
-                    if child.is_symlink() and not child.exists():
+                    if _is_dangling_symlink(child):
                         return False
-                lake_dir = entry / ".lake"
-                if lake_dir.is_symlink() and not lake_dir.exists():
-                    return False
-                if lake_dir.is_dir():
-                    build_dir = lake_dir / "build"
-                    if build_dir.is_symlink() and not build_dir.exists():
+                for sub in (
+                    entry / ".lake",
+                    entry / ".lake" / "build",
+                    entry / ".lake" / "build" / "lib",
+                    entry / ".lake" / "build" / "lib" / "lean",
+                ):
+                    if _is_dangling_symlink(sub):
                         return False
     except OSError:
         return False
     return True
 
 
-def _resolve_packages_dir(root: Path, manifest_doc: Mapping[str, Any] | None) -> Path:
+def _resolve_packages_dir(root: Path, manifest_doc: Mapping[str, Any] | None) -> tuple[Path, Path]:
     rel = ".lake/packages"
     if manifest_doc and isinstance(manifest_doc.get("packagesDir"), str):
         cand_rel = manifest_doc["packagesDir"].strip()
         if cand_rel:
             rel = cand_rel
-    p = (root / rel).resolve()
-    if not p.is_relative_to(root):
+    raw_p = root / rel
+    resolved_p = raw_p.resolve()
+    if not resolved_p.is_relative_to(root):
         raise ValueError(f"lake-manifest packagesDir escapes overlay root: {rel!r}")
-    return p
+    return raw_p, resolved_p
 
 
 @dataclass(frozen=True)
@@ -385,7 +398,7 @@ def _inspect_overlay_candidate(root: Path) -> CslibOverlay | None:
             has_cslib_olean=True,
             has_mathlib_olean=_dir_has_module_olean(root, "Mathlib"),
             packages_dir=None,
-            lake_manifest_path=manifest_path if manifest_path.is_file() else None,
+            lake_manifest_path=manifest_path if manifest_doc is not None else None,
             lean_toolchain=lean_tc,
             cslib_rev=manifest_cslib_rev(manifest_doc) if manifest_doc else None,
             mathlib_rev=manifest_mathlib_rev(manifest_doc) if manifest_doc else None,
@@ -393,16 +406,31 @@ def _inspect_overlay_candidate(root: Path) -> CslibOverlay | None:
         )
 
     # Case 2: Lake workspace or GigaLean pre-warmed CSLib pool
-    packages_dir = _resolve_packages_dir(root, manifest_doc)
+    for top_link in (
+        root / ".lake",
+        root / ".lake" / "build",
+        root / ".lake" / "build" / "lib",
+        root / ".lake" / "build" / "lib" / "lean",
+    ):
+        if _is_dangling_symlink(top_link):
+            raise FileNotFoundError(
+                f"CSLib overlay at {root} has dangling symlink at {top_link}"
+            )
+
+    raw_packages_dir, packages_dir = _resolve_packages_dir(root, manifest_doc)
     root_build_lib = root / ".lake" / "build" / "lib" / "lean"
-    has_lake_layout = root_build_lib.is_dir() or packages_dir.is_dir()
+    has_lake_layout = (
+        root_build_lib.is_dir()
+        or packages_dir.is_dir()
+        or raw_packages_dir.is_symlink()
+    )
     if not has_lake_layout:
         return None
 
-    if packages_dir.exists() or packages_dir.is_symlink():
-        if not _overlay_links_intact(packages_dir):
+    if raw_packages_dir.exists() or raw_packages_dir.is_symlink():
+        if not _overlay_links_intact(raw_packages_dir):
             raise FileNotFoundError(
-                f"CSLib overlay at {root} has dangling symlink(s) under {packages_dir}"
+                f"CSLib overlay at {root} has dangling symlink(s) under {raw_packages_dir}"
             )
 
     ordered_paths: list[Path] = []
@@ -456,7 +484,7 @@ def _inspect_overlay_candidate(root: Path) -> CslibOverlay | None:
         has_cslib_olean=cslib_lib is not None,
         has_mathlib_olean=has_mathlib,
         packages_dir=packages_dir if packages_dir.is_dir() else None,
-        lake_manifest_path=manifest_path if manifest_path.is_file() else None,
+        lake_manifest_path=manifest_path if manifest_doc is not None else None,
         lean_toolchain=lean_tc,
         cslib_rev=manifest_cslib_rev(manifest_doc) if manifest_doc else None,
         mathlib_rev=manifest_mathlib_rev(manifest_doc) if manifest_doc else None,
@@ -511,14 +539,14 @@ def discover_cslib_overlay(
                 continue
             if cand is None or (require_cslib_olean and not cand.has_cslib_olean):
                 continue
-            if expected_tc and require_toolchain_match and cand.lean_toolchain:
-                if cand.lean_toolchain.lower() != expected_tc.lower():
+            if expected_tc and require_toolchain_match:
+                if not cand.lean_toolchain or cand.lean_toolchain.lower() != expected_tc.lower():
                     continue
             rev_score = 0
             if wanted_rev:
                 if cand.cslib_rev and cand.cslib_rev.lower().startswith(wanted_rev):
                     rev_score = 2
-                elif f"__cslib_{wanted_rev[:12]}" in child.name.lower():
+                elif cand.cslib_rev is None and f"__cslib_{wanted_rev[:12]}" in child.name.lower():
                     rev_score = 1
                 else:
                     continue
@@ -541,16 +569,12 @@ def discover_cslib_overlay(
             + (f" matching cslib_rev={wanted_rev}" if wanted_rev else "")
         )
 
-    if (
-        expected_tc
-        and require_toolchain_match
-        and chosen.lean_toolchain
-        and chosen.lean_toolchain.lower() != expected_tc.lower()
-    ):
-        raise ValueError(
-            f"CSLib overlay toolchain mismatch: overlay {chosen.root} is pinned to "
-            f"{chosen.lean_toolchain!r}, expected {expected_tc!r}"
-        )
+    if expected_tc and require_toolchain_match:
+        if not chosen.lean_toolchain or chosen.lean_toolchain.lower() != expected_tc.lower():
+            raise ValueError(
+                f"CSLib overlay toolchain mismatch: overlay {chosen.root} is pinned to "
+                f"{chosen.lean_toolchain!r}, expected {expected_tc!r}"
+            )
 
     if wanted_rev:
         rev_matches = (
@@ -575,12 +599,17 @@ def build_lean_paths_with_cslib(
     *,
     sysroot: str | Path | None = None,
     include_sysroot: bool = False,
-    lean_toolchain: str | None = DEFAULT_LEAN_TOOLCHAIN,
+    lean_toolchain: str | None = None,
     require_toolchain_match: bool = True,
 ) -> tuple[Path, ...]:
     """Merge caller `lean_paths` with a CSLib overlay while keeping local paths first and sysroot last."""
     resolved_sysroot = resolve_sysroot(sysroot)
     sysroot_lib = (resolved_sysroot / "lib" / "lean").resolve()
+    eff_toolchain = (
+        lean_toolchain
+        if lean_toolchain is not None
+        else toolchain_from_sysroot(resolved_sysroot)
+    )
 
     eff_overlay: CslibOverlay | None
     if overlay is None:
@@ -590,7 +619,7 @@ def build_lean_paths_with_cslib(
     else:
         eff_overlay = discover_cslib_overlay(
             overlay,
-            lean_toolchain=lean_toolchain,
+            lean_toolchain=eff_toolchain,
             require_toolchain_match=require_toolchain_match,
         )
 

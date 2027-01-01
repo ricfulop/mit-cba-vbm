@@ -22,6 +22,7 @@ from .cslib import (
     serialize_lake_manifest,
 )
 from .lean_pool import TrialOutcome, VbmLeanVerifierPool, execute_trial_local_path
+from .protocol import toolchain_from_sysroot
 from .public_catalog import PublicEntry, SearchPageResult, TieredPublicCatalog
 from .serving import DEFAULT_SPARK_PROFILE, ServingProfile, get_serving_profile
 from .store import IncrementalVbmStore, WithdrawReport
@@ -98,7 +99,10 @@ class VbmV9Controller:
         self.telemetry_writer = telemetry_writer
         pool_overlay: CslibOverlay | None = getattr(pool, "cslib_overlay", None)
         if pool_overlay is None and cslib_overlay_dir is not None:
-            pool_overlay = discover_cslib_overlay(cslib_overlay_dir)
+            pool_overlay = discover_cslib_overlay(
+                cslib_overlay_dir,
+                lean_toolchain=toolchain_from_sysroot(getattr(pool, "sysroot", None)),
+            )
         self.cslib_overlay: CslibOverlay | None = pool_overlay
 
         if enable_turbo_lean is None:
@@ -129,9 +133,12 @@ class VbmV9Controller:
         elif getattr(catalog, "lake_manifest_json", None):
             self.lake_manifest_json = catalog.lake_manifest_json
         elif self.cslib_overlay is not None and self.cslib_overlay.lake_manifest_path is not None:
-            self.lake_manifest_json = serialize_lake_manifest(
-                self.cslib_overlay.lake_manifest_path
-            )
+            try:
+                self.lake_manifest_json = serialize_lake_manifest(
+                    self.cslib_overlay.lake_manifest_path
+                )
+            except (OSError, ValueError):
+                self.lake_manifest_json = None
         else:
             self.lake_manifest_json = None
 
@@ -414,7 +421,10 @@ class VbmV9Controller:
         require_sandbox: bool = False,
     ) -> QuarantineReport:
         """Run full turbo-lean sandboxed quarantine + signed VerificationReceipt check."""
-        gate = self.turbo_lean_gate or TurboLeanGate()
+        gate = self.turbo_lean_gate or TurboLeanGate(
+            lean_paths=(getattr(self.pool, "lean_paths", None) if self.cslib_overlay is not None else None),
+            cslib_overlay=self.cslib_overlay,
+        )
         return gate.quarantine_verify_snippet(
             lean_code,
             run_falsify=run_falsify,
@@ -580,6 +590,13 @@ class VbmV9Controller:
         )
         probe_gate = self.turbo_lean_gate or TurboLeanGate()
         tl_avail = probe_gate.available()
+        pool_paths = {Path(p).resolve() for p in getattr(self.pool, "lean_paths", ())}
+        overlay_wired_on_pool = (
+            self.cslib_overlay is not None
+            and self.cslib_overlay.has_cslib_olean
+            and self.cslib_overlay.cslib_lib_dir is not None
+            and self.cslib_overlay.cslib_lib_dir.resolve() in pool_paths
+        )
         return VbmV9Status(
             serving_profile=self.serving_profile.name,
             serving_profile_sha256=self.serving_profile.profile_sha256(),
@@ -596,11 +613,7 @@ class VbmV9Controller:
             cslib_overlay_dir=(
                 str(self.cslib_overlay.root) if self.cslib_overlay is not None else None
             ),
-            cslib_overlay_ready=(
-                bool(self.cslib_overlay.has_cslib_olean)
-                if self.cslib_overlay is not None
-                else False
-            ),
+            cslib_overlay_ready=overlay_wired_on_pool,
             cslib_rev=(
                 self.cslib_overlay.cslib_rev if self.cslib_overlay is not None else None
             ),

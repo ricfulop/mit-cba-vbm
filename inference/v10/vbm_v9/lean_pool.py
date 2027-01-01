@@ -517,10 +517,9 @@ class VbmLeanVerifierPool:
         resolved_overlay: CslibOverlay | None = cslib_overlay
         if resolved_overlay is not None:
             expected_tc = toolchain_from_sysroot(self.sysroot)
-            if (
-                require_cslib_toolchain_match
-                and resolved_overlay.lean_toolchain
-                and resolved_overlay.lean_toolchain.lower() != expected_tc.lower()
+            if require_cslib_toolchain_match and (
+                not resolved_overlay.lean_toolchain
+                or resolved_overlay.lean_toolchain.lower() != expected_tc.lower()
             ):
                 raise ValueError(
                     f"CSLib overlay toolchain mismatch: overlay {resolved_overlay.root} is pinned to "

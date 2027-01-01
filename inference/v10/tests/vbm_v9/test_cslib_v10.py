@@ -30,6 +30,7 @@ from vbm_v9 import (
     GigaLeanTiming,
     IncrementalVbmStore,
     PublicEntry,
+    StaleSnapshotError,
     TieredPublicCatalog,
     TurboLeanGate,
     VbmLeanVerifierPool,
@@ -49,6 +50,7 @@ from vbm_v9 import (
     resolve_sysroot,
     serialize_lake_manifest,
     source_hints_cslib,
+    statement_to_theorem_snippet,
 )
 from vbm_v9 import cli as vbm_cli
 from vbm_v9.protocol import DEFAULT_LEAN_TOOLCHAIN, LEAN_COMMIT
@@ -890,10 +892,11 @@ def test_cli_cslib_overlay_status_and_gigalean_subcommands(
         vbm_cli.main(
             [
                 "gigalean-search",
+                "--prefer-cslib",
+                "true",
                 "Bisimilar",
                 "--domain",
                 "computer-science-verification",
-                "--prefer-cslib",
                 "--lake-manifest",
                 str(manifest_file),
             ]
@@ -901,6 +904,7 @@ def test_cli_cslib_overlay_status_and_gigalean_subcommands(
         == 0
     )
     search_out = json.loads(capsys.readouterr().out)
+    assert stub.type_search_calls[-1]["query"] == "Bisimilar"
     assert stub.type_search_calls[-1]["prefer_cslib"] is True
     assert stub.type_search_calls[-1]["domain"] == "computer-science-verification"
     assert stub.type_search_calls[-1]["lake_manifest"] == str(manifest_file)
@@ -910,9 +914,9 @@ def test_cli_cslib_overlay_status_and_gigalean_subcommands(
         vbm_cli.main(
             [
                 "gigalean-hybrid",
-                "FinAcc",
                 "--prefer-cslib",
                 "false",
+                "FinAcc",
                 "--lake-manifest",
                 str(manifest_file),
             ]
@@ -920,6 +924,7 @@ def test_cli_cslib_overlay_status_and_gigalean_subcommands(
         == 0
     )
     hyb_out = json.loads(capsys.readouterr().out)
+    assert stub.hybrid_calls[-1]["query"] == "FinAcc"
     assert stub.hybrid_calls[-1]["prefer_cslib"] is False
     assert hyb_out["cslib_core_count"] == 1
 
@@ -945,13 +950,234 @@ def test_cli_cslib_overlay_status_and_gigalean_subcommands(
 
 
 # ---------------------------------------------------------------------------
+# 5b. Adversarial review regression tests (all blocking + hardening checks)
+# ---------------------------------------------------------------------------
+
+
+def test_adversarial_regressions_overlay_symlinks_toolchain_and_nan(tmp_path: Path):
+    # 1. serialize_lake_manifest rejects NaN/Infinity (allow_nan=False)
+    with pytest.raises(ValueError):
+        serialize_lake_manifest({"packages": [], "bad": float("nan")})
+
+    # 2. Dangling .lake/packages symlink pointing INSIDE overlay root must be caught
+    ws_in_sym = tmp_path / "dangling_inside"
+    (ws_in_sym / "lean-toolchain").parent.mkdir(parents=True)
+    (ws_in_sym / "lean-toolchain").write_text(f"{DEFAULT_LEAN_TOOLCHAIN}\n", encoding="utf-8")
+    (ws_in_sym / ".lake" / "build" / "lib" / "lean").mkdir(parents=True)
+    (ws_in_sym / ".lake" / "build" / "lib" / "lean" / "Cslib.olean").write_bytes(b"cslib")
+    (ws_in_sym / ".lake" / "packages").symlink_to(ws_in_sym / ".lake" / "nonexistent_pkgs")
+    with pytest.raises(FileNotFoundError, match="dangling symlink"):
+        discover_cslib_overlay(ws_in_sym, lean_toolchain=DEFAULT_LEAN_TOOLCHAIN)
+
+    # 3. Dangling .lake/build/lib/lean symlink inside a package must be caught
+    ws_deep_sym = _make_lake_cslib_workspace(tmp_path / "dangling_deep")
+    deep_lib = ws_deep_sym / ".lake" / "packages" / "aesop" / ".lake" / "build" / "lib"
+    deep_lib.mkdir(parents=True)
+    (deep_lib / "lean").symlink_to(tmp_path / "missing_lean_lib")
+    with pytest.raises(FileNotFoundError, match="dangling symlink"):
+        discover_cslib_overlay(ws_deep_sym, lean_toolchain=DEFAULT_LEAN_TOOLCHAIN)
+
+    # 4. require_toolchain_match=True fails CLOSED when lean-toolchain is missing (None)
+    direct_no_tc = tmp_path / "direct_no_tc"
+    (direct_no_tc / "Cslib").mkdir(parents=True)
+    (direct_no_tc / "Cslib" / "Init.olean").write_bytes(b"cslib")
+    with pytest.raises(ValueError, match="toolchain mismatch"):
+        discover_cslib_overlay(
+            direct_no_tc, lean_toolchain=DEFAULT_LEAN_TOOLCHAIN, require_toolchain_match=True
+        )
+    ov_no_tc = discover_cslib_overlay(
+        direct_no_tc, lean_toolchain=DEFAULT_LEAN_TOOLCHAIN, require_toolchain_match=False
+    )
+    assert ov_no_tc.lean_toolchain is None
+
+    # VbmLeanVerifierPool also rejects missing lean_toolchain when require_cslib_toolchain_match=True
+    bin_dir = _make_stub_daemon_binaries(tmp_path / "bin_tc")
+    sysroot = tmp_path / "leanprover--lean4---v4.37.1"
+    (sysroot / "lib" / "lean").mkdir(parents=True)
+    with pytest.raises(ValueError, match="toolchain mismatch"):
+        VbmLeanVerifierPool(
+            elab_mod="Init",
+            kernel_base_mods=["Init"],
+            manifest_sha256="0" * 64,
+            lean_paths=[sysroot / "lib" / "lean"],
+            bin_dir=bin_dir,
+            sysroot=sysroot,
+            cslib_overlay=ov_no_tc,
+            require_cslib_toolchain_match=True,
+        )
+
+
+def test_adversarial_regressions_multi_import_and_word_boundary():
+    # Comma-separated base_import must emit one `import <Mod>` line per module and drop bare Init
+    snip = statement_to_theorem_snippet(
+        "∀ n : Nat, n = n",
+        ident="demo_thm",
+        import_header="Init, Cslib.Algorithms.Lean.TimeM, Cslib.LTS, Cslib.LTS",
+    )
+    lines = [ln for ln in snip.splitlines() if ln.strip()]
+    assert lines[0] == "import Cslib.Algorithms.Lean.TimeM"
+    assert lines[1] == "import Cslib.LTS"
+    assert lines[2].startswith("theorem demo_thm")
+    assert "import Init" not in snip
+
+    # Word-boundary matching: "SUCCESS" / "ACCESS" must NOT trigger "CCS" hints
+    qs = extract_missing_lemma_queries(
+        goal_statement="∀ x, SUCCESS x = ACCESS x",
+        domain="computer-science-verification",
+        prefer_cslib=True,
+    )
+    assert all(not q.startswith("Cslib.CCS") for q in qs)
+    qs_ccs = extract_missing_lemma_queries(
+        goal_statement="∀ p : CCS.Process, p = p",
+        domain="computer-science-verification",
+        prefer_cslib=True,
+    )
+    assert "Cslib.CCS.Process" in qs_ccs
+
+
+def test_adversarial_regressions_catalog_cache_subgoal_and_stale_snapshot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    stub = _StubGigaLean()
+    local = [
+        PublicEntry(name="Cslib.Algorithms.Lean.TimeM.pure", statement="def pure"),
+        PublicEntry(name="Cslib.Algorithms.Lean.TimeM.bind", statement="def bind"),
+        PublicEntry(name="Cslib.Algorithms.Lean.TimeM.tick", statement="def tick"),
+    ]
+    cat = TieredPublicCatalog(
+        local,
+        mode="hybrid_live",
+        gigalean=stub,  # type: ignore[arg-type]
+        default_repo="org/custom-repo",
+        default_domain="computer-science-verification",
+    )
+
+    # 1. Cache key isolates prefer_mathlib and limit
+    cat.discover_gigalean("Bisimilar", prefer_mathlib=False, limit=1)
+    cat.discover_gigalean("Bisimilar", prefer_mathlib=True, limit=1)
+    cat.discover_gigalean("Bisimilar", prefer_mathlib=True, limit=6)
+    assert len(stub.type_search_calls) == 3
+
+    # Identical call hits cache
+    cat.discover_gigalean("Bisimilar", prefer_mathlib=True, limit=6)
+    assert len(stub.type_search_calls) == 3
+    assert stub.stats.cache_hits == 1
+
+    # 2. Snapshot drift during discover_gigalean fails closed with StaleSnapshotError
+    def _drifted_type_search(query: str, **kwargs: Any) -> GigaLeanSearchResult:
+        return GigaLeanSearchResult(
+            query=query,
+            snapshot_id="snap-drifted-999",
+            hits=(),
+            timing=GigaLeanTiming(wall_ms=1.0, snapshot_id="snap-drifted-999"),
+        )
+
+    monkeypatch.setattr(stub, "type_search", _drifted_type_search)
+    with pytest.raises(StaleSnapshotError):
+        cat.discover_gigalean("NewQueryAfterDrift", limit=4)
+
+    # 3. subgoal_retrieve: max_queries=0 makes ZERO remote RPCs
+    before_sub = len(stub.subgoal_calls)
+    res_zero, nq_zero = cat.subgoal_retrieve(
+        "∀ a, (TimeM.pure a).time = 0", max_queries=0, prefer_cslib=True
+    )
+    assert res_zero == [] and nq_zero == 0
+    assert len(stub.subgoal_calls) == before_sub
+
+    # 4. subgoal_retrieve: when all extracted queries are already in L0, do NOT re-send them on wire;
+    #    also preserve custom default_repo even when cslib_active=True
+    cat.subgoal_retrieve(
+        "∀ a, (TimeM.pure a).time = 0",
+        prefer_cslib=True,
+        max_queries=3,
+    )
+    assert len(stub.subgoal_calls) == before_sub + 1
+    assert stub.subgoal_calls[-1]["queries"] is None
+    assert stub.subgoal_calls[-1]["repo"] == "org/custom-repo"
+
+    # 5. GigaLeanClient type_search_batch filters private hits in per-query results & propagates StaleSnapshotError
+    def _fake_batch_mcp(self: GigaLeanClient, tool_name: str, arguments: dict[str, Any]):
+        if arguments.get("snapshot_id") == "snap-stale":
+            raise StaleSnapshotError("stale_snapshot")
+        timing = GigaLeanTiming(wall_ms=1.0, snapshot_id="snap-1")
+        return {
+            "snapshot_id": "snap-1",
+            "merged_hits": [
+                {"name": "Cslib.Foo", "repo": CSLIB_REPO, "is_cslib_core": True, "is_private": False},
+                {"name": "Cslib._priv", "repo": CSLIB_REPO, "is_cslib_core": True, "is_private": True},
+            ],
+            "results": [
+                {
+                    "query": "Cslib",
+                    "hits": [
+                        {"name": "Cslib.Foo", "is_private": False},
+                        {"name": "Cslib._priv", "is_private": True},
+                    ],
+                }
+            ],
+        }, timing
+
+    monkeypatch.setattr(GigaLeanClient, "_mcp", _fake_batch_mcp)
+    with GigaLeanClient(offline=False) as gl:
+        bres = gl.type_search_batch(["Cslib"], exclude_private=True)
+        assert [h.name for h in bres.merged_hits] == ["Cslib.Foo"]
+        # is_foundation_core omitted -> defaults safely to is_mathlib_core (False), not is_cslib_core
+        assert bres.merged_hits[0].is_foundation_core is False
+        assert [h["name"] for h in bres.results[0]["hits"]] == ["Cslib.Foo"]
+
+        with pytest.raises(StaleSnapshotError):
+            gl.type_search_batch(["Cslib"], snapshot_id="snap-stale")
+        with pytest.raises(StaleSnapshotError):
+            gl.hybrid_search("Cslib", snapshot_id="snap-stale")
+        with pytest.raises(StaleSnapshotError):
+            gl.subgoal_retrieve(goal_statement="x", snapshot_id="snap-stale")
+
+    # 6. Controller tolerates corrupt overlay lake-manifest.json and reports cslib_overlay_ready=False
+    #    when overlay was NOT wired onto pool.lean_paths
+    ws_corrupt = _make_lake_cslib_workspace(tmp_path / "ws_corrupt")
+    (ws_corrupt / "lake-manifest.json").write_text("{corrupt json", encoding="utf-8")
+    bin_dir = _make_stub_daemon_binaries(tmp_path / "bin_ctrl")
+    sysroot = tmp_path / "leanprover--lean4---v4.37.1"
+    (sysroot / "lib" / "lean").mkdir(parents=True)
+    unwired_pool = VbmLeanVerifierPool(
+        elab_mod="Init",
+        kernel_base_mods=["Init"],
+        manifest_sha256="0" * 64,
+        lean_paths=[sysroot / "lib" / "lean"],
+        bin_dir=bin_dir,
+        sysroot=sysroot,
+    )
+    store = IncrementalVbmStore(tmp_path / "ctrl_corrupt.db", stored_dir=tmp_path / "ctrl_stored")
+    ctrl = VbmV9Controller(
+        pool=unwired_pool,
+        store=store,
+        catalog=TieredPublicCatalog([], mode="sealed_offline"),
+        cslib_overlay_dir=ws_corrupt,
+    )
+    assert ctrl.lake_manifest_json is None
+    assert ctrl.status().cslib_overlay_ready is False
+    store.close()
+
+
+# ---------------------------------------------------------------------------
 # 6. Optional Live Native Lean 4.37.1 CSLib Overlay E2E Verification
 # ---------------------------------------------------------------------------
 
 _CSLIB_DEMOS_DIR = REPO_ROOT / "cslib_demos"
 _CSLIB_DEMOS_BUILT = (
-    _CSLIB_DEMOS_DIR / ".lake" / "packages" / "cslib" / ".lake" / "build" / "lib" / "lean"
-).is_dir()
+    _CSLIB_DEMOS_DIR
+    / ".lake"
+    / "packages"
+    / "cslib"
+    / ".lake"
+    / "build"
+    / "lib"
+    / "lean"
+    / "Cslib"
+    / "Algorithms"
+    / "Lean"
+    / "TimeM.olean"
+).is_file()
 
 
 def _native_bins_ready() -> bool:

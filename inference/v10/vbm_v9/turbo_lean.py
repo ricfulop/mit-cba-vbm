@@ -208,12 +208,19 @@ def statement_to_theorem_snippet(
         binder_str = (" " + " ".join(binders)) if binders else ""
         snippet = f"theorem {clean_name}{binder_str} : {body} := {proof}"
 
-    if import_header and import_header.strip() and import_header.strip() != "Init":
-        hdr = import_header.strip()
-        if not hdr.startswith("import "):
-            hdr = f"import {hdr}"
-        if not snippet.lstrip().startswith("import "):
-            snippet = f"{hdr}\n\n{snippet}"
+    if import_header and import_header.strip():
+        import_lines: list[str] = []
+        seen_mods: set[str] = set()
+        for chunk in re.split(r"[\r\n,]+", import_header):
+            mod = chunk.strip()
+            if mod.startswith("import "):
+                mod = mod[7:].strip()
+            if not mod or mod == "Init" or mod in seen_mods:
+                continue
+            seen_mods.add(mod)
+            import_lines.append(f"import {mod}")
+        if import_lines and not snippet.lstrip().startswith("import "):
+            snippet = "\n".join(import_lines) + "\n\n" + snippet
     return snippet if snippet.endswith("\n") else snippet + "\n"
 
 
@@ -390,6 +397,7 @@ class TurboLeanGate:
         toolchain: str = DEFAULT_LEAN_TOOLCHAIN,
         lean_paths: Sequence[str | Path] | None = None,
         cslib_overlay: CslibOverlay | str | Path | None = None,
+        require_cslib_toolchain_match: bool = True,
     ) -> None:
         self._binary = binary or find_turbo_lean_binary()
         self._cache_dir = str(cache_dir) if cache_dir else (os.environ.get("TURBO_LEAN_HOME") or None)
@@ -401,7 +409,7 @@ class TurboLeanGate:
             self._cslib_overlay = discover_cslib_overlay(
                 cslib_overlay,
                 lean_toolchain=toolchain,
-                require_toolchain_match=False,
+                require_toolchain_match=require_cslib_toolchain_match,
             )
         merged_lp: list[Path] = [Path(p) for p in (lean_paths or ())]
         if self._cslib_overlay is not None:
@@ -420,19 +428,26 @@ class TurboLeanGate:
         extra_env: dict[str, str] | None = None,
     ) -> dict[str, str] | None:
         combined: list[str] = []
-        seen: set[str] = set()
-        for p in (*(lean_paths or ()), *self._lean_paths):
-            sp = str(Path(p))
-            if sp and sp not in seen:
-                seen.add(sp)
-                combined.append(sp)
+        sysroot_tail: list[str] = []
+        seen: set[Path] = set()
+        raw_entries: list[str] = [str(Path(p)) for p in (*(lean_paths or ()), *self._lean_paths)]
         out = dict(extra_env) if extra_env else {}
-        if combined:
+        if raw_entries:
             existing = out.get("LEAN_PATH") or os.environ.get("LEAN_PATH", "")
-            for part in existing.split(os.pathsep):
-                if part and part not in seen:
-                    seen.add(part)
-                    combined.append(part)
+            raw_entries.extend(part for part in existing.split(os.pathsep) if part)
+            for raw in raw_entries:
+                if not raw:
+                    continue
+                p = Path(raw)
+                rp = p.resolve()
+                if rp in seen:
+                    continue
+                seen.add(rp)
+                if rp.name == "lean" and rp.parent.name == "lib" and (rp / "Init.olean").is_file():
+                    sysroot_tail.append(str(p))
+                else:
+                    combined.append(str(p))
+            combined.extend(sysroot_tail)
             out["LEAN_PATH"] = os.pathsep.join(combined)
         return out or None
 

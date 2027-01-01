@@ -637,7 +637,8 @@ def extract_missing_lemma_queries(
         for nm in _CSLIB_QUALIFIED_PUBLIC_RE.findall(inspect_text):
             _add(nm)
         for token, lemma_names in CSLIB_SUBGOAL_HINTS:
-            if token in inspect_text or token in failed_blob:
+            pat = rf"\b{re.escape(token)}\b"
+            if re.search(pat, inspect_text) or re.search(pat, failed_blob):
                 for nm in lemma_names:
                     _add(nm)
 
