@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "catalog_id": "vbm-cslib-demos",
+  "title": "MIT CBA VBM × CSLib Interactive Verification Demos",
+  "description": "Kernel-verified computer science VBM blocks built directly atop leanprover/cslib (v4.37.1) across automata, concurrency/LTS refinement, CCS protocols, and cost-certified TimeM algorithms.",
+  "portal_url": "https://vbm.gigalean.org",
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "cslib_repo": "leanprover/cslib",
+    "cslib_tag": "v4.37.1",
+    "cslib_rev": "96d264a41f1584f752bfc3f1542e13349eed8526",
+    "mathlib_rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+  },
+  "assurance": {
+    "tier": "T0_LEAN_KERNEL",
+    "zero_sorry": true,
+    "standard_axioms_only": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "total_demos": 4,
+    "total_theorems": 27
+  },
+  "demos": [
+    {
+      "id": "cs-auth-gate-dfa",
+      "title": "Zero-Trust MFA & Revocation Gate (Deterministic Automaton)",
+      "domain": "automata",
+      "gigalean_domain": "computer-science-verification",
+      "module": "CslibDemos.Automata.CsAuthGateDfa",
+      "file": "CslibDemos/Automata/CsAuthGateDfa.lean",
+      "summary": "Models an MFA-gated session controller as a Cslib.Automata.DA.FinAcc automaton, proving irreversible token revocation, mandatory MFA enforcement, and logout/re-authentication recovery.",
+      "cslib_imports": [
+        "Cslib.Computability.Automata.DA.Basic"
+      ],
+      "cslib_primitives": [
+        "Cslib.Automata.DA.FinAcc",
+        "Acceptor.Accepts",
+        "FLTS.mtr"
+      ],
+      "theorem_count": 6,
+      "theorems": [
+        "CslibDemos.Automata.authGate_revoked_absorbing",
+        "CslibDemos.Automata.authGate_step_revoke",
+        "CslibDemos.Automata.authGate_rejects_after_revoke",
+        "CslibDemos.Automata.authGate_requires_mfa",
+        "CslibDemos.Automata.authGate_accepts_valid_session",
+        "CslibDemos.Automata.authGate_logout_reauth_accepted"
+      ],
+      "dag_edges": [
+        [
+          "CslibDemos.Automata.authGate_revoked_absorbing",
+          "CslibDemos.Automata.authGate_rejects_after_revoke"
+        ],
+        [
+          "CslibDemos.Automata.authGate_step_revoke",
+          "CslibDemos.Automata.authGate_rejects_after_revoke"
+        ]
+      ]
+    },
+    {
+      "id": "cs-mutex-lts",
+      "title": "Mutual-Exclusion Lock Safety & Two-Slot Refinement (LTS & Bisimulation)",
+      "domain": "concurrency",
+      "gigalean_domain": "computer-science-verification",
+      "module": "CslibDemos.Concurrency.CsMutexLts",
+      "file": "CslibDemos/Concurrency/CsMutexLts.lean",
+      "summary": "Formalizes a two-client mutex as a Cslib.LTS with global multistep safety, deadlock freedom, and a bisimulation + trace-equivalence proof showing a concrete two-slot implementation refines an abstract lock.",
+      "cslib_imports": [
+        "Cslib.Foundations.Semantics.LTS.Basic",
+        "Cslib.Foundations.Semantics.LTS.Bisimulation"
+      ],
+      "cslib_primitives": [
+        "Cslib.LTS",
+        "LTS.MTr",
+        "LTS.IsTerminal",
+        "LTS.IsBisimulation",
+        "LTS.Bisimilarity",
+        "LTS.TraceEq"
+      ],
+      "theorem_count": 7,
+      "theorems": [
+        "CslibDemos.Concurrency.mutex_step_preserves_safe",
+        "CslibDemos.Concurrency.mutex_mtr_preserves_safe",
+        "CslibDemos.Concurrency.mutex_safety_invariant",
+        "CslibDemos.Concurrency.mutex_deadlock_free",
+        "CslibDemos.Concurrency.slotRefines_isBisimulation",
+        "CslibDemos.Concurrency.twoSlot_bisimilar_abstract",
+        "CslibDemos.Concurrency.twoSlot_traceEq_abstract"
+      ],
+      "dag_edges": [
+        [
+          "CslibDemos.Concurrency.mutex_step_preserves_safe",
+          "CslibDemos.Concurrency.mutex_mtr_preserves_safe"
+        ],
+        [
+          "CslibDemos.Concurrency.mutex_mtr_preserves_safe",
+          "CslibDemos.Concurrency.mutex_safety_invariant"
+        ],
+        [
+          "CslibDemos.Concurrency.mutex_safety_invariant",
+          "CslibDemos.Concurrency.mutex_deadlock_free"
+        ],
+        [
+          "CslibDemos.Concurrency.slotRefines_isBisimulation",
+          "CslibDemos.Concurrency.twoSlot_bisimilar_abstract"
+        ],
+        [
+          "CslibDemos.Concurrency.slotRefines_isBisimulation",
+          "CslibDemos.Concurrency.twoSlot_traceEq_abstract"
+        ]
+      ]
+    },
+    {
+      "id": "cs-handshake-ccs",
+      "title": "Restricted Request/Ack Handshake Protocol (CCS Process Calculus)",
+      "domain": "protocols",
+      "gigalean_domain": "computer-science-verification",
+      "module": "CslibDemos.Protocols.CsHandshakeCcs",
+      "file": "CslibDemos/Protocols/CsHandshakeCcs.lean",
+      "summary": "Models a client-server request/acknowledge handshake with channel restriction in Cslib.CCS, proving full end-to-end execution, termination, and channel-sealing non-leakage.",
+      "cslib_imports": [
+        "Cslib.Languages.CCS.Semantics"
+      ],
+      "cslib_primitives": [
+        "Cslib.CCS.Process",
+        "CCS.Act",
+        "CCS.Tr",
+        "CCS.lts",
+        "CCS.Terminated"
+      ],
+      "theorem_count": 8,
+      "theorems": [
+        "CslibDemos.Protocols.handshake_step_req",
+        "CslibDemos.Protocols.handshake_step_ack",
+        "CslibDemos.Protocols.handshake_step_done",
+        "CslibDemos.Protocols.handshake_complete_execution",
+        "CslibDemos.Protocols.doneSystem_terminated",
+        "CslibDemos.Protocols.doneSystem_isTerminal",
+        "CslibDemos.Protocols.handshake_first_action_must_be_tau",
+        "CslibDemos.Protocols.handshake_seals_internal_req"
+      ],
+      "dag_edges": [
+        [
+          "CslibDemos.Protocols.handshake_step_req",
+          "CslibDemos.Protocols.handshake_complete_execution"
+        ],
+        [
+          "CslibDemos.Protocols.handshake_step_ack",
+          "CslibDemos.Protocols.handshake_complete_execution"
+        ],
+        [
+          "CslibDemos.Protocols.handshake_step_done",
+          "CslibDemos.Protocols.handshake_complete_execution"
+        ],
+        [
+          "CslibDemos.Protocols.doneSystem_terminated",
+          "CslibDemos.Protocols.doneSystem_isTerminal"
+        ],
+        [
+          "CslibDemos.Protocols.handshake_first_action_must_be_tau",
+          "CslibDemos.Protocols.handshake_seals_internal_req"
+        ]
+      ]
+    },
+    {
+      "id": "cs-verified-mergesort",
+      "title": "Cost-Certified MergeSort & Two-Shard Merge (TimeM Monad)",
+      "domain": "algorithms",
+      "gigalean_domain": "computer-science-verification",
+      "module": "CslibDemos.Algorithms.CsVerifiedMergeSort",
+      "file": "CslibDemos/Algorithms/CsVerifiedMergeSort.lean",
+      "summary": "Composes CSLib's TimeM.mergeSort and TimeM.merge into a two-shard verified sorting pipeline, simultaneously certifying sortedness, permutation preservation, head minimality, and exact step-count bounds.",
+      "cslib_imports": [
+        "Cslib.Algorithms.Lean.MergeSort.MergeSort"
+      ],
+      "cslib_primitives": [
+        "Cslib.Algorithms.Lean.TimeM",
+        "TimeM.mergeSort",
+        "TimeM.merge",
+        "mergeSort_sorted",
+        "mergeSort_perm",
+        "mergeSort_time"
+      ],
+      "theorem_count": 6,
+      "theorems": [
+        "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+        "CslibDemos.Algorithms.mergeSort_head_is_min",
+        "CslibDemos.Algorithms.mergeSort_within_budget",
+        "CslibDemos.Algorithms.twoShardSort_sorted",
+        "CslibDemos.Algorithms.twoShardSort_perm",
+        "CslibDemos.Algorithms.twoShardSort_time_bound"
+      ],
+      "dag_edges": [
+        [
+          "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+          "CslibDemos.Algorithms.mergeSort_head_is_min"
+        ],
+        [
+          "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+          "CslibDemos.Algorithms.mergeSort_within_budget"
+        ],
+        [
+          "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+          "CslibDemos.Algorithms.twoShardSort_sorted"
+        ],
+        [
+          "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+          "CslibDemos.Algorithms.twoShardSort_perm"
+        ],
+        [
+          "CslibDemos.Algorithms.mergeSort_vbm_certificate",
+          "CslibDemos.Algorithms.twoShardSort_time_bound"
+        ]
+      ]
+    }
+  ]
+}

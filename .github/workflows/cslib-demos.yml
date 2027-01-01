@@ -1,0 +1,100 @@
+name: VBM CSLib Demos Verification (Lean 4.37.1)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cslib_demos/**"
+      - "vbm/**"
+      - "tests/test_cslib_demos.py"
+      - ".github/workflows/cslib-demos.yml"
+  pull_request:
+    paths:
+      - "cslib_demos/**"
+      - "vbm/**"
+      - "tests/test_cslib_demos.py"
+      - ".github/workflows/cslib-demos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cslib-demos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify-cslib-demos:
+    name: Build, Axiom-Audit & Benchmark cslib_demos (27 theorems)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan (Lean 4.37.1) and Python deps
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --no-modify-path --default-toolchain leanprover/lean4:v4.37.1
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          "$HOME/.elan/bin/lean" --version
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          pip install -q pytest numpy networkx
+
+      - name: Restore cached Lake packages & CSLib .olean build
+        uses: actions/cache@v4
+        with:
+          path: |
+            cslib_demos/.lake/packages
+            cslib_demos/.lake/build
+          key: cslib-demos-${{ runner.os }}-${{ hashFiles('cslib_demos/lean-toolchain', 'cslib_demos/lakefile.toml', 'cslib_demos/lake-manifest.json') }}
+          restore-keys: |
+            cslib-demos-${{ runner.os }}-
+
+      - name: Hydrate Mathlib cache & build cslib_demos
+        working-directory: cslib_demos
+        run: |
+          lake exe cache get || true
+          rm -rf "$HOME/.cache/mathlib"
+          lake build
+
+      - name: Strict kernel axiom audit (27/27 theorems, zero sorryAx)
+        working-directory: cslib_demos
+        run: |
+          lake env lean AxiomAudit.lean | tee /tmp/cslib_axiom_audit.txt
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          manifest = json.loads(Path("MANIFEST.json").read_text(encoding="utf-8"))
+          expected = [t for d in manifest["demos"] for t in d["theorems"]]
+          out = Path("/tmp/cslib_axiom_audit.txt").read_text(encoding="utf-8")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+
+          found = {}
+          for line in out.splitlines():
+              m_none = re.match(r"^'([^']+)' does not depend on any axioms$", line.strip())
+              if m_none:
+                  found[m_none.group(1)] = []
+                  continue
+              m_dep = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]$", line.strip())
+              if m_dep:
+                  axs = [a.strip() for a in m_dep.group(2).split(",") if a.strip()]
+                  found[m_dep.group(1)] = axs
+
+          missing = [t for t in expected if t not in found]
+          bad = {t: [a for a in axs if a not in allowed] for t, axs in found.items() if any(a not in allowed for a in axs)}
+          print(f"Audited {len(found)}/{len(expected)} theorems; missing={len(missing)}, bad={len(bad)}")
+          if missing or bad:
+              print("MISSING:", missing)
+              print("DISALLOWED AXIOMS:", bad)
+              sys.exit(1)
+          PY
+
+      - name: Run VBM CSLib catalog & continual-learning benchmark tests
+        run: |
+          PYTHONPATH="$PWD" pytest -q tests/test_cslib_demos.py
+          PYTHONPATH="$PWD" python3 cslib_demos/benchmark_vbm_cslib.py

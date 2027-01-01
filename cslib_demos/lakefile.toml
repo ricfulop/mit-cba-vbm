@@ -1,0 +1,11 @@
+name = "vbm-cslib-demos"
+version = "0.1.0"
+defaultTargets = ["CslibDemos"]
+
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "96d264a41f1584f752bfc3f1542e13349eed8526"
+
+[[lean_lib]]
+name = "CslibDemos"
